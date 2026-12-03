@@ -5,6 +5,17 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="text-scale" content="scale" />
 		<meta name="referrer" content="strict-origin-when-cross-origin" />
+		<meta name="color-scheme" content="light dark" />
+		<!-- Applies saved display settings before the first paint. Its hash is in the CSP (vite.config.ts). -->
+		<script>
+			try {
+				var t = localStorage.getItem('color-scheme'),
+					m = localStorage.getItem('motion');
+				if (t === 'light' || t === 'dark')
+					document.querySelector('meta[name="color-scheme"]').content = t;
+				if (m === 'full' || m === 'reduce') document.documentElement.dataset.motion = m;
+			} catch (e) {}
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

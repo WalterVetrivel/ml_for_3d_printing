@@ -51,12 +51,21 @@ Before the first end-to-end run, install the browser: `npx playwright install ch
 ```
 data/              lab datasets (simulated), the source of truth for site data
 e2e/               Playwright end-to-end and accessibility tests
-scripts/           word check and personal data check
+scripts/           word check, personal data check and CSP hashes
 src/routes/        one folder per page
-src/lib/           shared components, content and helpers
-static/            files copied as they are (robots.txt)
+src/lib/components/shell/         page frame: menus, header, footer, back to top
+src/lib/components/ui/            cards, buttons, tooltips, pop-ups, tabs, quiz and more
+src/lib/components/charts/        small SVG charts with a table view
+src/lib/components/illustrations/ line illustrations
+src/lib/styles/    design tokens (colours, type, spacing, motion)
+src/lib/client/    browser code: display settings and tooltips
+static/            files copied as they are (robots.txt, social.png)
 .github/workflows/ CI for pull requests, deploy to GitHub Pages from main
 ```
+
+## Style guide
+
+Every component and its states are on an unlisted page: `/styleguide/` (for example <http://localhost:5173/styleguide/>). It is not in the menu and search engines are asked not to list it.
 
 ## How the work is planned
 

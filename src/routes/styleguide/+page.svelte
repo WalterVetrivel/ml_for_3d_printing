@@ -1,13 +1,408 @@
 <script lang="ts">
-	import Placeholder from '#lib/components/Placeholder.svelte';
-</script>
+	import Brain from '@lucide/svelte/icons/brain';
+	import Database from '@lucide/svelte/icons/database';
+	import Printer from '@lucide/svelte/icons/printer';
+	import Sparkles from '@lucide/svelte/icons/sparkles';
+	import Page from '#lib/components/shell/Page.svelte';
+	import Section from '#lib/components/shell/Section.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import LinkButton from '#lib/components/ui/LinkButton.svelte';
+	import IconButton from '#lib/components/ui/IconButton.svelte';
+	import GlassCard from '#lib/components/ui/GlassCard.svelte';
+	import Toggletip from '#lib/components/ui/Toggletip.svelte';
+	import GlossaryTerm from '#lib/components/ui/GlossaryTerm.svelte';
+	import Modal from '#lib/components/ui/Modal.svelte';
+	import Callout from '#lib/components/ui/Callout.svelte';
+	import ExamplePair from '#lib/components/ui/ExamplePair.svelte';
+	import Toggle from '#lib/components/ui/Toggle.svelte';
+	import Slider from '#lib/components/ui/Slider.svelte';
+	import Tabs from '#lib/components/ui/Tabs.svelte';
+	import Quiz from '#lib/components/ui/Quiz.svelte';
+	import DataTable from '#lib/components/ui/DataTable.svelte';
+	import XYChart from '#lib/components/charts/XYChart.svelte';
+	import BarChart from '#lib/components/charts/BarChart.svelte';
+	import PrinterIllustration from '#lib/components/illustrations/PrinterIllustration.svelte';
+	import DataToModelIllustration from '#lib/components/illustrations/DataToModelIllustration.svelte';
+	import { pageHref } from '#lib/paths.ts';
 
-<!-- Unlisted page: not in the menu and not indexed. Phase 2 fills it with every component. -->
-<Placeholder
-	link={{
-		path: 'styleguide/',
+	const link = {
+		path: 'styleguide/' as const,
 		title: 'Style guide',
 		description: 'Every component of the site in all its states, for review.'
-	}}
-	noindex
-/>
+	};
+
+	const sections = [
+		{ id: 'colours', title: 'Colours' },
+		{ id: 'type', title: 'Text styles' },
+		{ id: 'buttons', title: 'Buttons' },
+		{ id: 'cards', title: 'Cards' },
+		{ id: 'extra-info', title: 'Tooltips and pop-ups' },
+		{ id: 'notes', title: 'Notes and comparisons' },
+		{ id: 'controls', title: 'Controls' },
+		{ id: 'tabs', title: 'Tabs' },
+		{ id: 'quiz', title: 'Quiz' },
+		{ id: 'tables', title: 'Tables' },
+		{ id: 'charts', title: 'Charts' },
+		{ id: 'illustrations', title: 'Illustrations' }
+	];
+
+	const swatches = [
+		'ink-strong',
+		'ink',
+		'muted',
+		'primary',
+		'accent',
+		'accent-text',
+		'data-1',
+		'data-2',
+		'data-3',
+		'success',
+		'danger'
+	];
+
+	let notify = $state(true);
+	let temperature = $state(210);
+	let speed = $state(60);
+
+	const tabs = [
+		{ id: 'regression', label: 'Regression' },
+		{ id: 'classification', label: 'Classification' },
+		{ id: 'clustering', label: 'Clustering' }
+	];
+
+	type PrintRow = {
+		id: string;
+		nozzle: number;
+		speed: number;
+		layer: number | null;
+		result: string;
+	};
+	const rows: PrintRow[] = [
+		{ id: 'P-001', nozzle: 205, speed: 50, layer: 0.2, result: 'Pass' },
+		{ id: 'P-002', nozzle: 215, speed: 70, layer: 0.28, result: 'Fail' },
+		{ id: 'P-003', nozzle: 210, speed: 60, layer: null, result: 'Pass' },
+		{ id: 'P-004', nozzle: 198, speed: 45, layer: 0.12, result: 'Pass' }
+	];
+
+	const strength = [
+		{ x: 10, y: 21 },
+		{ x: 15, y: 24 },
+		{ x: 20, y: 27.5 },
+		{ x: 25, y: 29 },
+		{ x: 30, y: 33 },
+		{ x: 40, y: 37 },
+		{ x: 50, y: 41 },
+		{ x: 60, y: 43.5 }
+	];
+	const pla = strength.map((p) => ({ x: p.x, y: p.y }));
+	const petg = strength.map((p) => ({ x: p.x, y: p.y * 0.85 + 2 }));
+	const abs = strength.map((p) => ({ x: p.x, y: p.y * 0.75 + 1 }));
+</script>
+
+<Page {link} {sections} noindex>
+	{#snippet lead()}
+		<p>
+			Every part of the site in one place, in both colour themes. This page is not in the menu and
+			search engines do not list it.
+		</p>
+	{/snippet}
+
+	<Section id="colours" title="Colours">
+		<p>Colours from the slide deck. Each one has a light and a dark version.</p>
+		<ul class="swatches">
+			{#each swatches as name (name)}
+				<li><span class="swatch sw-{name}"></span><code>--{name}</code></li>
+			{/each}
+		</ul>
+	</Section>
+
+	<Section id="type" title="Text styles">
+		<div class="prose">
+			<h3>Heading level 3 in Poppins</h3>
+			<p>
+				Body text uses Nunito at 17 pixels with relaxed line spacing, so long passages stay easy to
+				read. Links look <a href="#type">like this</a>, and <strong>bold text</strong> stands out.
+				Code looks like <code>model.fit(X, y)</code>.
+			</p>
+			<h4>Heading level 4</h4>
+			<ul>
+				<li>Lists have clear spacing.</li>
+				<li>Each item has room to breathe.</li>
+			</ul>
+		</div>
+	</Section>
+
+	<Section id="buttons" title="Buttons">
+		<div class="cluster">
+			<Button>Train the model</Button>
+			<Button variant="secondary">Reset</Button>
+			<Button variant="ghost">Skip</Button>
+			<Button size="small">Small</Button>
+			<Button disabled>Disabled</Button>
+			<IconButton label="Shuffle the data" icon={Sparkles} />
+		</div>
+		<div class="cluster">
+			<LinkButton href={pageHref('playground/')}>Open the playground</LinkButton>
+			<LinkButton
+				href="https://scikit-learn.org/stable/"
+				variant="secondary"
+				external
+				target="_blank"
+			>
+				scikit-learn docs
+			</LinkButton>
+		</div>
+	</Section>
+
+	<Section id="cards" title="Cards">
+		<div class="grid-auto">
+			<GlassCard title="What is ML" icon={Brain} href={pageHref('what-is-ml/')} tone="primary">
+				<p>A card that links to a page. The whole card is clickable.</p>
+			</GlassCard>
+			<GlassCard title="Data for ML" icon={Database}>
+				<p>A plain card with an icon.</p>
+			</GlassCard>
+			<GlassCard title="In 3D printing" icon={Printer} tone="accent">
+				<p>A card with the accent edge.</p>
+				{#snippet footer()}
+					<Button size="small" variant="secondary">An action</Button>
+				{/snippet}
+			</GlassCard>
+		</div>
+	</Section>
+
+	<Section id="extra-info" title="Tooltips and pop-ups">
+		<p>
+			A <GlossaryTerm term="feature">
+				One input column that the model learns from, such as nozzle temperature.
+			</GlossaryTerm> is shown with a dotted line. Hover, focus or tap it to read the meaning.
+		</p>
+		<p>
+			Small "i" buttons add a short note
+			<Toggletip label="More about layer height">
+				Layer height is how thick each printed layer is, usually between 0.1 and 0.3 mm.
+			</Toggletip>
+			next to a word.
+		</p>
+		<div class="cluster">
+			<Modal title="How a model learns">
+				{#snippet trigger()}Read more in a pop-up{/snippet}
+				<p>
+					The model looks at many past prints. For each one it knows the settings and the result. It
+					finds the pattern that links them.
+				</p>
+				<p>Press Escape, click outside, or use the close button to go back.</p>
+			</Modal>
+		</div>
+	</Section>
+
+	<Section id="notes" title="Notes and comparisons">
+		<Callout>A note gives extra detail that is useful but not required.</Callout>
+		<Callout kind="tip">A tip suggests a better way to do something.</Callout>
+		<Callout kind="warning">A warning points out a common mistake.</Callout>
+		<Callout kind="printing">This box links an idea to 3D printing.</Callout>
+		<ExamplePair leftTitle="Traditional program" rightTitle="Machine learning">
+			{#snippet left()}
+				<p>You write the rules. The computer applies them to data.</p>
+			{/snippet}
+			{#snippet right()}
+				<p>You give examples. The computer finds the rules.</p>
+			{/snippet}
+		</ExamplePair>
+	</Section>
+
+	<Section id="controls" title="Controls">
+		<div class="controls glass">
+			<Toggle label="Show the trend line" bind:checked={notify} />
+			<Slider
+				label="Nozzle temperature"
+				min={180}
+				max={240}
+				bind:value={temperature}
+				format={(v) => `${v} °C`}
+				description="PLA usually prints between 190 and 220 °C."
+			/>
+			<Slider
+				label="Print speed"
+				min={20}
+				max={120}
+				step={5}
+				bind:value={speed}
+				format={(v) => `${v} mm/s`}
+			/>
+		</div>
+	</Section>
+
+	<Section id="tabs" title="Tabs">
+		<Tabs label="Types of learning" {tabs}>
+			{#snippet panel(tab: { id: string; label: string })}
+				{#if tab.id === 'regression'}
+					<p>Regression predicts a number, such as the tensile strength of a part.</p>
+				{:else if tab.id === 'classification'}
+					<p>Classification predicts a group, such as pass or fail.</p>
+				{:else}
+					<p>Clustering finds groups in data that has no labels.</p>
+				{/if}
+			{/snippet}
+		</Tabs>
+	</Section>
+
+	<Section id="quiz" title="Quiz">
+		<Quiz
+			id="styleguide-demo"
+			question="A model predicts the tensile strength of a part in MPa. What kind of task is this?"
+			options={[
+				{
+					text: 'Regression',
+					correct: true,
+					explain: 'Strength is a number, so this is regression.'
+				},
+				{
+					text: 'Classification',
+					explain: 'Classification predicts a group. Strength is a number.'
+				},
+				{ text: 'Clustering', explain: 'Clustering has no target to predict. Here we have one.' }
+			]}
+		/>
+	</Section>
+
+	<Section id="tables" title="Tables">
+		<DataTable
+			caption="Four sample prints (one has a missing value)"
+			columns={[
+				{ key: 'id', label: 'Print' },
+				{ key: 'nozzle', label: 'Nozzle (°C)', numeric: true },
+				{ key: 'speed', label: 'Speed (mm/s)', numeric: true },
+				{ key: 'layer', label: 'Layer (mm)', numeric: true },
+				{ key: 'result', label: 'Result' }
+			]}
+			{rows}
+			highlight={(row: PrintRow) => row.layer === null}
+		/>
+	</Section>
+
+	<Section id="charts" title="Charts">
+		<XYChart
+			title="Infill and tensile strength"
+			summary="Strength rises with infill for all three materials. PLA is the strongest."
+			xLabel="Infill (%)"
+			yLabel="Strength (MPa)"
+			series={[
+				{ name: 'PLA', points: pla },
+				{ name: 'PETG', points: petg },
+				{ name: 'ABS', points: abs }
+			]}
+			lines={[{ name: 'Trend (PLA)', from: [10, 21.5], to: [60, 44] }]}
+		/>
+		<XYChart
+			title="Nozzle temperature over one print"
+			summary="The temperature settles near 210 °C after about two minutes."
+			xLabel="Time (min)"
+			yLabel="Temperature (°C)"
+			kind="line"
+			yDomain={[190, 220]}
+			series={[
+				{
+					name: 'Nozzle',
+					points: [0, 1, 2, 3, 4, 5, 6, 7, 8].map((t) => ({
+						x: t,
+						y: 210 - 18 * Math.exp(-t) + (t % 2 ? 0.6 : -0.4)
+					}))
+				}
+			]}
+		/>
+		<BarChart
+			title="Failed prints by cause"
+			summary="Warping causes the most failures in this simulated data."
+			valueLabel="Failed prints"
+			decimals={0}
+			highlight={['Warping']}
+			bars={[
+				{ label: 'Warping', value: 18 },
+				{ label: 'Stringing', value: 11 },
+				{ label: 'Layer shift', value: 7 },
+				{ label: 'Nozzle clog', value: 4 }
+			]}
+		/>
+	</Section>
+
+	<Section id="illustrations" title="Illustrations">
+		<div class="illustrations">
+			<GlassCard>
+				<PrinterIllustration label="A 3D printer printing a part layer by layer" />
+			</GlassCard>
+			<GlassCard>
+				<DataToModelIllustration label="Data goes into a model, and a prediction comes out" />
+			</GlassCard>
+		</div>
+	</Section>
+</Page>
+
+<style>
+	.swatches {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+		gap: var(--space-3);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.swatches li {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+		font-size: var(--step--1);
+	}
+	.swatch {
+		inline-size: 2rem;
+		block-size: 2rem;
+		border-radius: var(--radius);
+		border: 1px solid var(--line);
+	}
+	.sw-ink-strong {
+		background: var(--ink-strong);
+	}
+	.sw-ink {
+		background: var(--ink);
+	}
+	.sw-muted {
+		background: var(--muted);
+	}
+	.sw-primary {
+		background: var(--primary);
+	}
+	.sw-accent {
+		background: var(--accent);
+	}
+	.sw-accent-text {
+		background: var(--accent-text);
+	}
+	.sw-data-1 {
+		background: var(--data-1);
+	}
+	.sw-data-2 {
+		background: var(--data-2);
+	}
+	.sw-data-3 {
+		background: var(--data-3);
+	}
+	.sw-success {
+		background: var(--success);
+	}
+	.sw-danger {
+		background: var(--danger);
+	}
+	.controls {
+		display: grid;
+		gap: var(--space-5);
+		padding: var(--space-5);
+	}
+	.illustrations {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+		gap: var(--space-4);
+	}
+	.illustrations :global(svg) {
+		margin-inline: auto;
+	}
+</style>

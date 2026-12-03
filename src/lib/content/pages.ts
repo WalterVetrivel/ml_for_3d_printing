@@ -48,3 +48,6 @@ export const pages: readonly PageLink[] = [
 ];
 
 export const siteName = 'ML for 3D Printing';
+
+/** Where the site is published. Social cards need full URLs. */
+export const siteOrigin = 'https://waltervetrivel.github.io';

@@ -1,5 +1,6 @@
-/* Phase 1 base styles only. The design system arrives in phase 2. */
-@layer reset, base;
+@layer reset, tokens, base, components, utilities;
+
+@import './lib/styles/tokens.css' layer(tokens);
 
 @layer reset {
 	*,
@@ -7,33 +8,393 @@
 	*::after {
 		box-sizing: border-box;
 	}
-	body {
+	body,
+	h1,
+	h2,
+	h3,
+	h4,
+	p,
+	figure,
+	blockquote,
+	dl,
+	dd {
 		margin: 0;
+	}
+	img,
+	svg,
+	video,
+	canvas {
+		display: block;
+		max-inline-size: 100%;
+	}
+	img {
+		block-size: auto;
+	}
+	input,
+	button,
+	textarea,
+	select {
+		font: inherit;
+		color: inherit;
+	}
+	button {
+		cursor: pointer;
 	}
 }
 
 @layer base {
 	:root {
-		color-scheme: light;
-		font-family: system-ui, sans-serif;
+		font-family: var(--font-body);
 		font-size: 100%;
-		line-height: 1.6;
-		color: #2b3550;
-		background: #f9fafd;
+		/* Keeps the fallback font the same visual size while the web fonts load. */
+		font-size-adjust: from-font;
+		line-height: 1.65;
+		color: var(--ink);
+		background: var(--bg-2);
+		accent-color: var(--primary);
+		/* Lets the back to top button react to the page scroll position. */
+		container-type: scroll-state;
+		scroll-padding-block-start: calc(var(--topbar-height) + var(--space-4));
+		-webkit-text-size-adjust: none;
+		text-size-adjust: none;
 	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		:root:not([data-motion='reduce']) {
+			scroll-behavior: smooth;
+		}
+	}
+	:root[data-motion='full'] {
+		scroll-behavior: smooth;
+	}
+
+	body {
+		display: flex;
+		flex-direction: column;
+		min-block-size: 100svh;
+		font-size: var(--step-0);
+		background:
+			radial-gradient(60rem 40rem at 0% 0%, var(--bg-1), transparent 70%),
+			radial-gradient(50rem 36rem at 100% 100%, var(--bg-3), transparent 70%), var(--bg-2);
+		background-attachment: fixed;
+		/* Colour changes are not motion, so they keep their timing when motion is reduced. */
+		transition:
+			background-color var(--dur) var(--ease),
+			color var(--dur) var(--ease);
+	}
+
 	.app {
 		display: contents;
 	}
-	a {
-		color: #22409a;
+
+	h1,
+	h2,
+	h3,
+	h4 {
+		font-family: var(--font-heading);
+		color: var(--ink-strong);
+		line-height: 1.25;
+		font-weight: 600;
+		text-wrap: balance;
 	}
+	h1 {
+		font-size: var(--step-4);
+		font-weight: 700;
+	}
+	h2 {
+		font-size: var(--step-3);
+	}
+	h3 {
+		font-size: var(--step-2);
+	}
+	h4 {
+		font-size: var(--step-1);
+	}
+	p,
+	li {
+		text-wrap: pretty;
+	}
+	strong,
+	b {
+		font-weight: 800;
+	}
+	code,
+	kbd {
+		font-family: var(--font-mono);
+		font-size: 0.9em;
+		padding: 0.1em 0.3em;
+		border-radius: var(--radius-small);
+		background: var(--primary-soft);
+	}
+
+	a {
+		color: var(--primary);
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.2em;
+		transition:
+			color var(--dur-fast) var(--ease),
+			text-decoration-thickness var(--dur-fast) var(--ease);
+	}
+	a:hover {
+		text-decoration-thickness: 2px;
+	}
+
 	:focus-visible {
-		outline: 3px solid #22409a;
+		outline: 3px solid var(--primary);
 		outline-offset: 2px;
 	}
-	@media (prefers-reduced-motion: no-preference) {
-		:root {
-			scroll-behavior: smooth;
+	[tabindex='-1']:focus:not(:focus-visible) {
+		outline: none;
+	}
+
+	::selection {
+		background: var(--primary);
+		color: var(--on-primary);
+	}
+
+	hr {
+		border: 0;
+		border-block-start: 1px solid var(--line);
+		margin-block: var(--space-6);
+	}
+
+	/* Modal dialogs: stop scrolling from reaching the page behind them. */
+	dialog:modal {
+		overscroll-behavior: contain;
+	}
+	dialog::backdrop {
+		overflow: hidden;
+		overscroll-behavior: contain;
+	}
+
+	/* Popovers stay hidden until a polyfill or the browser shows them. */
+	@supports not selector(:popover-open) {
+		[popover]:not(.\:popover-open) {
+			display: none;
 		}
+	}
+}
+
+@layer components {
+	/*
+	 * Frosted glass surface. Without backdrop-filter, or when the person asks for less
+	 * transparency, it becomes a solid surface so text contrast never depends on what is behind.
+	 */
+	.glass {
+		background: var(--glass-solid);
+		border: 1px solid var(--glass-border);
+		border-radius: var(--radius);
+		box-shadow: var(--shadow);
+	}
+	@supports (backdrop-filter: blur(1px)) {
+		.glass {
+			background: var(--glass);
+			backdrop-filter: blur(16px) saturate(1.3);
+		}
+	}
+	@media (prefers-reduced-transparency: reduce) {
+		.glass {
+			background: var(--glass-solid);
+			backdrop-filter: none;
+		}
+	}
+	@media (forced-colors: active) {
+		.glass {
+			border-color: CanvasText;
+		}
+	}
+
+	/* Buttons. Button.svelte and LinkButton.svelte use these classes. */
+	.button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: var(--space-2);
+		min-block-size: 2.75rem;
+		padding: var(--space-2) var(--space-4);
+		border: 1px solid transparent;
+		border-radius: var(--radius);
+		font-family: var(--font-heading);
+		font-weight: 500;
+		font-size: var(--step-0);
+		line-height: 1.2;
+		text-decoration: none;
+		transition:
+			background-color var(--dur-fast) var(--ease),
+			border-color var(--dur-fast) var(--ease),
+			color var(--dur-fast) var(--ease),
+			box-shadow var(--dur-fast) var(--ease),
+			translate var(--dur-fast) var(--ease),
+			scale var(--dur-fast) var(--ease);
+		&:hover {
+			translate: 0 var(--lift);
+			box-shadow: var(--shadow);
+		}
+		&:active {
+			translate: 0;
+			scale: var(--press);
+			box-shadow: none;
+		}
+		&:disabled,
+		&[aria-disabled='true'] {
+			opacity: 0.55;
+			cursor: not-allowed;
+			translate: 0;
+			box-shadow: none;
+		}
+	}
+	.button-primary {
+		background: var(--primary);
+		color: var(--on-primary);
+		&:hover {
+			background: light-dark(#1b3480, #a9bdf5);
+		}
+	}
+	.button-secondary {
+		background: var(--surface);
+		border-color: var(--control-border);
+		color: var(--primary);
+		&:hover {
+			background: var(--primary-soft);
+		}
+	}
+	.button-ghost {
+		background: transparent;
+		color: var(--primary);
+		&:hover {
+			background: var(--primary-soft);
+			box-shadow: none;
+		}
+	}
+	.button-small {
+		min-block-size: 2.25rem;
+		padding: var(--space-1) var(--space-3);
+		font-size: var(--step--1);
+	}
+	@media (forced-colors: active) {
+		.button {
+			border-color: ButtonText;
+		}
+	}
+
+	.icon-button {
+		display: inline-grid;
+		place-items: center;
+		inline-size: 2.75rem;
+		block-size: 2.75rem;
+		padding: 0;
+		border: 1px solid transparent;
+		border-radius: var(--radius);
+		background: transparent;
+		color: var(--ink-strong);
+		transition:
+			background-color var(--dur-fast) var(--ease),
+			scale var(--dur-fast) var(--ease);
+		&:hover,
+		&:is(:interest-source, .interest-source) {
+			background: var(--primary-soft);
+		}
+		&:active {
+			scale: var(--press);
+		}
+	}
+
+	/*
+	 * Tooltips and toggletips (popover="hint"). Placed next to the trigger where anchor
+	 * positioning works, otherwise shown as a bar at the bottom of the screen.
+	 */
+	[interestfor] {
+		--interest-delay-start: 0.3s;
+		--interest-delay-end: 0.25s;
+		interest-delay-start: var(--interest-delay-start);
+		interest-delay-end: var(--interest-delay-end);
+	}
+	.tooltip {
+		max-inline-size: min(22rem, calc(100vw - 2rem));
+		padding: var(--space-2) var(--space-3);
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		background: var(--glass-solid);
+		color: var(--ink);
+		font-size: var(--step--1);
+		line-height: 1.5;
+		box-shadow: var(--shadow-raised);
+		transition:
+			opacity var(--dur-fast) var(--ease-out),
+			display var(--dur-fast) allow-discrete,
+			overlay var(--dur-fast) allow-discrete;
+		@starting-style {
+			opacity: 0;
+		}
+		& :is(strong, b) {
+			color: var(--ink-strong);
+		}
+	}
+	@supports (position-area: block-end) {
+		.tooltip {
+			inset: auto;
+			margin: var(--space-2);
+			position-area: block-end;
+			position-try-fallbacks: flip-block, flip-inline;
+		}
+	}
+	@supports not (position-area: block-end) {
+		.tooltip {
+			position: fixed;
+			inset: auto var(--space-4) var(--space-4) var(--space-4);
+			inline-size: auto;
+			max-inline-size: none;
+			margin: 0;
+		}
+	}
+
+	/* Long-form text inside a section. */
+	.prose {
+		max-inline-size: var(--measure);
+		& > * + * {
+			margin-block-start: var(--space-4);
+		}
+		& :is(h2, h3, h4) {
+			margin-block-start: var(--space-6);
+		}
+		& :is(ul, ol) {
+			padding-inline-start: var(--space-5);
+		}
+		& li + li {
+			margin-block-start: var(--space-2);
+		}
+	}
+	.lead {
+		font-size: var(--step-1);
+		color: var(--ink);
+		max-inline-size: 60ch;
+	}
+}
+
+@layer utilities {
+	.visually-hidden:not(:focus, :active) {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+		border: 0;
+	}
+	.stack > * + * {
+		margin-block-start: var(--stack-space, var(--space-4));
+	}
+	.cluster {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--cluster-space, var(--space-3));
+		align-items: center;
+	}
+	.grid-auto {
+		display: grid;
+		gap: var(--space-4);
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--grid-min, 16rem)), 1fr));
 	}
 }

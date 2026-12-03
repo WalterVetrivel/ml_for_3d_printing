@@ -148,13 +148,19 @@
 		font-size: var(--step--1);
 	}
 	.glossary {
-		display: grid;
-		gap: var(--space-3);
 		margin: 0;
 	}
 	.glossary div {
-		padding-block-end: var(--space-3);
+		padding-block: var(--space-3);
 		border-block-end: 1px solid var(--line);
+		break-inside: avoid;
+	}
+	/* Two columns on wide screens, read down then across, so A to Z still flows. */
+	@media (width >= 64rem) {
+		.glossary {
+			columns: 2;
+			column-gap: var(--space-6);
+		}
 	}
 	dt {
 		font-weight: 700;

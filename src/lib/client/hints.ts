@@ -223,6 +223,16 @@ export function startHints(): () => void {
 		cleanups.push(() => document.removeEventListener('beforetoggle', toAuto, true));
 	}
 
+	// Escape closes every open hint (WCAG 1.4.13), whichever way it was opened. Browsers differ
+	// on whether Escape closes a hint opened by a click while its trigger also has interest.
+	const onEscape = (event: KeyboardEvent) => {
+		if (event.key !== 'Escape') return;
+		for (const hint of document.querySelectorAll<HTMLElement>('[popover="hint"]:popover-open'))
+			hint.hidePopover();
+	};
+	document.addEventListener('keydown', onEscape, true);
+	cleanups.push(() => document.removeEventListener('keydown', onEscape, true));
+
 	if (!('interestForElement' in HTMLButtonElement.prototype)) cleanups.push(interestFallback());
 
 	return () => cleanups.forEach((fn) => fn());

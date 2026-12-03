@@ -104,6 +104,36 @@ export const glossary = {
 		term: 'cross-validation',
 		definition:
 			'Splitting the data into several parts and testing on each part in turn, then averaging the scores.'
+	},
+	underfitting: {
+		term: 'underfitting',
+		definition: 'When a model is too simple to catch the pattern, so it does badly on all data.'
+	},
+	overfitting: {
+		term: 'overfitting',
+		definition:
+			'When a model learns the noise in its training data, so it does well there but badly on new data.'
+	},
+	'confusion-matrix': {
+		term: 'confusion matrix',
+		definition:
+			'A table that counts right and wrong answers of a classifier, split by the real class.'
+	},
+	precision: {
+		term: 'precision',
+		definition: 'Of the cases the model called positive, the share that really were.'
+	},
+	recall: {
+		term: 'recall',
+		definition: 'Of the real positive cases, the share the model found.'
+	},
+	mae: {
+		term: 'MAE',
+		definition: 'Mean absolute error: the average size of a miss, in the unit of the label.'
+	},
+	'decision-boundary': {
+		term: 'decision boundary',
+		definition: 'The line where a classifier switches from one class to the other.'
 	}
 } as const satisfies Record<string, GlossaryEntry>;
 

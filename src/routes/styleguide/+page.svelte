@@ -28,6 +28,12 @@
 	import FeatureLabelPicker from '#lib/interactives/FeatureLabelPicker.svelte';
 	import SurvivorPlane from '#lib/interactives/SurvivorPlane.svelte';
 	import SplitGrid from '#lib/interactives/SplitGrid.svelte';
+	import FitTheLine from '#lib/interactives/FitTheLine.svelte';
+	import ClassifyAPrint from '#lib/interactives/ClassifyAPrint.svelte';
+	import KMeansStepper from '#lib/interactives/KMeansStepper.svelte';
+	import AnomalySlider from '#lib/interactives/AnomalySlider.svelte';
+	import FitDegree from '#lib/interactives/FitDegree.svelte';
+	import ConfusionMatrix from '#lib/components/charts/ConfusionMatrix.svelte';
 	import type { QuizQuestion } from '#lib/content/quizzes.ts';
 	import DataTable from '#lib/components/ui/DataTable.svelte';
 	import XYChart from '#lib/components/charts/XYChart.svelte';
@@ -96,6 +102,7 @@
 		'data-1',
 		'data-2',
 		'data-3',
+		'data-4',
 		'success',
 		'danger'
 	];
@@ -370,6 +377,12 @@
 				{ label: 'Nozzle clog', value: 4 }
 			]}
 		/>
+		<ConfusionMatrix
+			caption="Confusion matrix (illustrative)"
+			counts={{ tp: 15, fn: 5, fp: 8, tn: 72 }}
+			positive="Disease"
+			negative="Healthy"
+		/>
 	</Section>
 
 	<Section id="illustrations" title="Illustrations">
@@ -400,6 +413,16 @@
 		<SurvivorPlane />
 		<h3>Train and test split</h3>
 		<SplitGrid />
+		<h3>Fit the line</h3>
+		<FitTheLine />
+		<h3>Classify a print</h3>
+		<ClassifyAPrint />
+		<h3>K-means stepper</h3>
+		<KMeansStepper />
+		<h3>Anomaly slider</h3>
+		<AnomalySlider />
+		<h3>Underfitting and overfitting</h3>
+		<FitDegree />
 	</Section>
 </Page>
 
@@ -450,6 +473,9 @@
 	}
 	.sw-data-3 {
 		background: var(--data-3);
+	}
+	.sw-data-4 {
+		background: var(--data-4);
 	}
 	.sw-success {
 		background: var(--success);

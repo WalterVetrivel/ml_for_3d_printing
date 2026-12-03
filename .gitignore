@@ -30,3 +30,6 @@ vite.config.ts.timestamp-*
 
 # Made from data/*.csv by scripts/build-data.ts
 /src/lib/data/generated/
+
+# Python environment for scripts/sklearn_reference.py
+.venv

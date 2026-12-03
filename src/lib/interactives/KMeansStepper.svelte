@@ -102,46 +102,49 @@
 	$effect(() => () => clearTimeout(timer));
 </script>
 
-<div class="kmeans">
-	<div class="panel glass sticky-controls">
-		<div onchange={changeK}>
-			<Slider label="Number of groups (k)" bind:value={k} min={2} max={4} />
+<div class="kmeans chart-host">
+	<div class="chart-layout">
+		<div class="panel glass sticky-controls">
+			<div onchange={changeK}>
+				<Slider label="Number of groups (k)" bind:value={k} min={2} max={4} />
+			</div>
+			<div class="buttons">
+				<button type="button" class="button button-primary" onclick={next} aria-disabled={settled}>
+					<StepForward aria-hidden="true" size={18} /> Step
+				</button>
+				<button type="button" class="button button-secondary" onclick={run} aria-disabled={settled}>
+					<Play aria-hidden="true" size={18} /> Run to the end
+				</button>
+				<button type="button" class="button button-ghost" onclick={reset}>
+					<RotateCcw aria-hidden="true" size={18} /> Start again
+				</button>
+			</div>
+			<p class="status" role="status">
+				{message || `${k} centres placed. No job belongs to a group yet.`}
+			</p>
 		</div>
-		<div class="buttons">
-			<button type="button" class="button button-primary" onclick={next} aria-disabled={settled}>
-				<StepForward aria-hidden="true" size={18} /> Step
-			</button>
-			<button type="button" class="button button-secondary" onclick={run} aria-disabled={settled}>
-				<Play aria-hidden="true" size={18} /> Run to the end
-			</button>
-			<button type="button" class="button button-ghost" onclick={reset}>
-				<RotateCcw aria-hidden="true" size={18} /> Start again
-			</button>
-		</div>
-		<p class="status" role="status">
-			{message || `${k} centres placed. No job belongs to a group yet.`}
-		</p>
-	</div>
-
-	<XYChart
-		title="{printJobs.length} print jobs by layer height and speed"
-		summary="Crosses mark the group centres. Press Step to watch K-means find the groups."
-		xLabel="Layer height (mm)"
-		yLabel="Print speed (mm/s)"
-		{series}
-		decimals={2}
-	>
-		{#snippet overlay(s: Scales)}
-			<g class="centres" aria-hidden="true">
-				{#each centres as c, j (j)}
-					<g class="centre s{j}" transform="translate({s.x(c[0])} {s.y(c[1])})">
-						<path d="M-9 -9 9 9 M-9 9 9 -9" class="halo" />
-						<path d="M-9 -9 9 9 M-9 9 9 -9" class="cross" />
+		<div class="chart-side">
+			<XYChart
+				title="{printJobs.length} print jobs by layer height and speed"
+				summary="Crosses mark the group centres. Press Step to watch K-means find the groups."
+				xLabel="Layer height (mm)"
+				yLabel="Print speed (mm/s)"
+				{series}
+				decimals={2}
+			>
+				{#snippet overlay(s: Scales)}
+					<g class="centres" aria-hidden="true">
+						{#each centres as c, j (j)}
+							<g class="centre s{j}" transform="translate({s.x(c[0])} {s.y(c[1])})">
+								<path d="M-9 -9 9 9 M-9 9 9 -9" class="halo" />
+								<path d="M-9 -9 9 9 M-9 9 9 -9" class="cross" />
+							</g>
+						{/each}
 					</g>
-				{/each}
-			</g>
-		{/snippet}
-	</XYChart>
+				{/snippet}
+			</XYChart>
+		</div>
+	</div>
 </div>
 
 <style>

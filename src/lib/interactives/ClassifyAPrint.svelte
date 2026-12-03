@@ -65,83 +65,86 @@
 	const pct = (v: number) => `${Math.round(v * 100)} %`;
 </script>
 
-<div class="classify">
-	<div class="panel glass sticky-controls">
-		<p class="hint">Tap the chart to place a new print, or use the sliders.</p>
-		<div class="sliders">
-			<Slider
-				label="Print speed"
-				bind:value={speed}
-				min={30}
-				max={110}
-				format={(v) => `${v} mm/s`}
-			/>
-			<Slider
-				label="Nozzle temperature"
-				bind:value={temp}
-				min={190}
-				max={240}
-				format={(v) => `${v} °C`}
-			/>
-		</div>
-		<p class="answer" aria-live="polite">
-			A print at {speed} mm/s and {temp} °C is <strong>{verdict}</strong>. Chance of failing:
-			{pct(chance)}.
-		</p>
-	</div>
-
-	<XYChart
-		title="Print speed and nozzle temperature of {train.length} training prints"
-		summary="Fast, hot prints tend to fail. The dashed line is the boundary the model learned; prints above it are predicted to fail."
-		xLabel="Print speed (mm/s)"
-		yLabel="Nozzle temperature (°C)"
-		{series}
-		{xDomain}
-		{yDomain}
-		decimals={0}
-		onpick={pick}
-	>
-		{#snippet overlay(s: Scales)}
-			{@const y0 = boundaryTemp(xDomain[0])}
-			{@const y1 = boundaryTemp(xDomain[1])}
-			<g aria-hidden="true">
-				<clipPath id="{id}-clip">
-					<rect x={s.left} y={s.top} width={s.right - s.left} height={s.bottom - s.top} />
-				</clipPath>
-				<line
-					class="boundary"
-					clip-path="url(#{id}-clip)"
-					x1={s.x(xDomain[0])}
-					y1={s.y(y0)}
-					x2={s.x(xDomain[1])}
-					y2={s.y(y1)}
+<div class="classify chart-host">
+	<div class="chart-layout">
+		<div class="panel glass sticky-controls">
+			<p class="hint">Tap the chart to place a new print, or use the sliders.</p>
+			<div class="sliders">
+				<Slider
+					label="Print speed"
+					bind:value={speed}
+					min={30}
+					max={110}
+					format={(v) => `${v} mm/s`}
 				/>
-				<g class="new-print" class:fail={chance >= threshold}>
-					<circle cx={s.x(speed)} cy={s.y(temp)} r="11" />
-					<text x={s.x(speed)} y={s.y(temp)} text-anchor="middle" dominant-baseline="central">
-						?
-					</text>
-				</g>
-			</g>
-		{/snippet}
-	</XYChart>
+				<Slider
+					label="Nozzle temperature"
+					bind:value={temp}
+					min={190}
+					max={240}
+					format={(v) => `${v} °C`}
+				/>
+			</div>
+			<p class="answer" aria-live="polite">
+				A print at {speed} mm/s and {temp} °C is <strong>{verdict}</strong>. Chance of failing:
+				{pct(chance)}.
+			</p>
+		</div>
+		<div class="chart-side">
+			<XYChart
+				title="Print speed and nozzle temperature of {train.length} training prints"
+				summary="Fast, hot prints tend to fail. The dashed line is the boundary the model learned; prints above it are predicted to fail."
+				xLabel="Print speed (mm/s)"
+				yLabel="Nozzle temperature (°C)"
+				{series}
+				{xDomain}
+				{yDomain}
+				decimals={0}
+				onpick={pick}
+			>
+				{#snippet overlay(s: Scales)}
+					{@const y0 = boundaryTemp(xDomain[0])}
+					{@const y1 = boundaryTemp(xDomain[1])}
+					<g aria-hidden="true">
+						<clipPath id="{id}-clip">
+							<rect x={s.left} y={s.top} width={s.right - s.left} height={s.bottom - s.top} />
+						</clipPath>
+						<line
+							class="boundary"
+							clip-path="url(#{id}-clip)"
+							x1={s.x(xDomain[0])}
+							y1={s.y(y0)}
+							x2={s.x(xDomain[1])}
+							y2={s.y(y1)}
+						/>
+						<g class="new-print" class:fail={chance >= threshold}>
+							<circle cx={s.x(speed)} cy={s.y(temp)} r="11" />
+							<text x={s.x(speed)} y={s.y(temp)} text-anchor="middle" dominant-baseline="central">
+								?
+							</text>
+						</g>
+					</g>
+				{/snippet}
+			</XYChart>
 
-	<div class="panel glass">
-		<Slider
-			label="Threshold"
-			bind:value={threshold}
-			min={0.1}
-			max={0.9}
-			step={0.05}
-			format={pct}
-			description="A print counts as a predicted failure when its chance of failing is at least this. A lower threshold catches more failures but raises more false alarms."
-		/>
-		<ConfusionMatrix
-			caption="Results on {test.length} test prints the model did not see"
-			{counts}
-			positive="Fail"
-			negative="Pass"
-		/>
+			<div class="panel glass">
+				<Slider
+					label="Threshold"
+					bind:value={threshold}
+					min={0.1}
+					max={0.9}
+					step={0.05}
+					format={pct}
+					description="A print counts as a predicted failure when its chance of failing is at least this. A lower threshold catches more failures but raises more false alarms."
+				/>
+				<ConfusionMatrix
+					caption="Results on {test.length} test prints the model did not see"
+					{counts}
+					positive="Fail"
+					negative="Pass"
+				/>
+			</div>
+		</div>
 	</div>
 </div>
 

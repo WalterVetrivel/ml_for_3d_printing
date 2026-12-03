@@ -110,7 +110,7 @@ test.describe('Home', () => {
 		await page.goto('');
 		const paths = page.getByRole('list').filter({ hasText: 'About 10 minutes' });
 		await expect(paths.getByRole('link')).toHaveText([
-			'1. What is ML',
+			'1. What is ML?',
 			'2. Data for ML',
 			'3. Training ML models'
 		]);

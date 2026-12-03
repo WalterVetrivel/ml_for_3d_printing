@@ -80,62 +80,65 @@
 	}
 </script>
 
-<div class="fit-degree">
-	<div class="panel glass sticky-controls">
-		<Slider
-			label="Model flexibility (polynomial degree)"
-			bind:value={degree}
-			min={1}
-			max={12}
-			description="1 is a straight line. Higher numbers let the curve bend more."
-		/>
-		<div class="result" aria-live="polite">
-			<p class="verdict"><strong>{verdict}.</strong> {explain}</p>
-			<dl class="errors">
-				<div>
-					<dt>Training error (RMSE)</dt>
-					<dd>
-						<span class="bar train" {@attach setBar(() => trainError)}></span>
-						{trainError.toFixed(2)}
-					</dd>
-				</div>
-				<div>
-					<dt>Test error (RMSE)</dt>
-					<dd>
-						<span class="bar test" {@attach setBar(() => testError)}></span>
-						{testError.toFixed(2)}
-					</dd>
-				</div>
-			</dl>
+<div class="fit-degree chart-host">
+	<div class="chart-layout">
+		<div class="panel glass sticky-controls">
+			<Slider
+				label="Model flexibility (polynomial degree)"
+				bind:value={degree}
+				min={1}
+				max={12}
+				description="1 is a straight line. Higher numbers let the curve bend more."
+			/>
+			<div class="result" aria-live="polite">
+				<p class="verdict"><strong>{verdict}.</strong> {explain}</p>
+				<dl class="errors">
+					<div>
+						<dt>Training error (RMSE)</dt>
+						<dd>
+							<span class="bar train" {@attach setBar(() => trainError)}></span>
+							{trainError.toFixed(2)}
+						</dd>
+					</div>
+					<div>
+						<dt>Test error (RMSE)</dt>
+						<dd>
+							<span class="bar test" {@attach setBar(() => testError)}></span>
+							{testError.toFixed(2)}
+						</dd>
+					</div>
+				</dl>
+			</div>
+			<p class="note">Warning sign: a training error much lower than the test error.</p>
 		</div>
-		<p class="note">Warning sign: a training error much lower than the test error.</p>
+		<div class="chart-side">
+			<XYChart
+				title="A noisy pattern: {train.length} training points and {test.length} test points"
+				summary="The curve is the model. Move the slider to make it more flexible."
+				xLabel="Input"
+				yLabel="Output"
+				series={[
+					{ name: 'Training points', points: train, slot: 0 },
+					{ name: 'Test points', points: test, slot: 1 }
+				]}
+				xDomain={[0, 10]}
+				{yDomain}
+			>
+				{#snippet overlay(s: Scales)}
+					{@const d = curve
+						.map(
+							(p, i) =>
+								`${i ? 'L' : 'M'}${s.x(p.x).toFixed(1)},${s.y(Math.max(yDomain[0] - 5, Math.min(yDomain[1] + 5, p.y))).toFixed(1)}`
+						)
+						.join('')}
+					<clipPath id="{id}-clip">
+						<rect x={s.left} y={s.top} width={s.right - s.left} height={s.bottom - s.top} />
+					</clipPath>
+					<path class="curve" {d} clip-path="url(#{id}-clip)" aria-hidden="true" />
+				{/snippet}
+			</XYChart>
+		</div>
 	</div>
-
-	<XYChart
-		title="A noisy pattern: {train.length} training points and {test.length} test points"
-		summary="The curve is the model. Move the slider to make it more flexible."
-		xLabel="Input"
-		yLabel="Output"
-		series={[
-			{ name: 'Training points', points: train, slot: 0 },
-			{ name: 'Test points', points: test, slot: 1 }
-		]}
-		xDomain={[0, 10]}
-		{yDomain}
-	>
-		{#snippet overlay(s: Scales)}
-			{@const d = curve
-				.map(
-					(p, i) =>
-						`${i ? 'L' : 'M'}${s.x(p.x).toFixed(1)},${s.y(Math.max(yDomain[0] - 5, Math.min(yDomain[1] + 5, p.y))).toFixed(1)}`
-				)
-				.join('')}
-			<clipPath id="{id}-clip">
-				<rect x={s.left} y={s.top} width={s.right - s.left} height={s.bottom - s.top} />
-			</clipPath>
-			<path class="curve" {d} clip-path="url(#{id}-clip)" aria-hidden="true" />
-		{/snippet}
-	</XYChart>
 </div>
 
 <style>

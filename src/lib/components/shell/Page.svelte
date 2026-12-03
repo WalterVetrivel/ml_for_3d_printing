@@ -14,6 +14,7 @@
 		heading,
 		wide = false,
 		lead,
+		header,
 		children
 	}: {
 		link: PageLink;
@@ -24,6 +25,8 @@
 		wide?: boolean;
 		noindex?: boolean;
 		lead?: Snippet;
+		/** Replaces the whole page header, as for the home page hero. It must contain the h1. */
+		header?: Snippet;
 		children: Snippet;
 	} = $props();
 
@@ -56,9 +59,13 @@
 <div class="page" class:has-sections={sections.length > 0} class:wide>
 	<div class="content">
 		<header class="page-header">
-			<h1>{heading ?? link.title}</h1>
-			{#if lead}
-				<div class="lead">{@render lead()}</div>
+			{#if header}
+				{@render header()}
+			{:else}
+				<h1>{heading ?? link.title}</h1>
+				{#if lead}
+					<div class="lead">{@render lead()}</div>
+				{/if}
 			{/if}
 		</header>
 		{#if sections.length > 0}
@@ -110,9 +117,6 @@
 	.body {
 		display: grid;
 		gap: var(--space-7);
-	}
-	.section-menu-narrow {
-		margin-block-end: var(--space-4);
 	}
 	@media (width >= 80rem) {
 		.section-menu-narrow {

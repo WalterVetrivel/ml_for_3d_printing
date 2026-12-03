@@ -15,7 +15,7 @@ export const pages: readonly PageLink[] = [
 	},
 	{
 		path: 'what-is-ml/',
-		title: 'What is ML',
+		title: 'What is ML?',
 		description:
 			'What machine learning is, how it differs from normal programming, and where it is used.'
 	},

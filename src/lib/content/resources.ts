@@ -5,6 +5,9 @@ export const DRIVE_FOLDER =
 	'https://drive.google.com/drive/folders/1jOPXtbxosWgICAUp3Iz-OSobGXTb5DKV?usp=drive_link';
 export const LINKEDIN = 'https://www.linkedin.com/in/walter-vetrivel-selvakumar/';
 export const GITHUB = 'https://github.com/WalterVetrivel';
+/** College website, and the department's LinkedIn page. */
+export const COLLEGE = 'https://kiot.ac.in/';
+export const DEPARTMENT = 'https://www.linkedin.com/showcase/cse-kiot/posts/';
 export const REPOSITORY = 'https://github.com/WalterVetrivel/ml_for_3d_printing';
 
 export type Lab = {
@@ -12,7 +15,7 @@ export type Lab = {
 	name: string;
 	title: string;
 	summary: string;
-	/** The notebook's own link. Until there is one, the shared folder. */
+	/** The notebook's own link in Google Drive. */
 	href: string;
 };
 
@@ -22,35 +25,35 @@ export const labs: Lab[] = [
 		name: 'Lab 1',
 		title: 'Prepare the data',
 		summary: 'Load a print log, remove empty and repeated rows, and keep the useful columns.',
-		href: DRIVE_FOLDER
+		href: 'https://drive.google.com/file/d/1HXS7aX6iUCDaZtuC8sd_Az837M5N3Pu5/view?usp=drive_link'
 	},
 	{
 		id: 'lab-2',
 		name: 'Lab 2',
 		title: 'Regression and classification',
 		summary: 'Predict the strength of a print, and whether it will pass or fail.',
-		href: DRIVE_FOLDER
+		href: 'https://drive.google.com/file/d/1rc3GlWxxRwjUbk8Os56CkHKZB0gX4H_S/view?usp=drive_link'
 	},
 	{
 		id: 'lab-3',
 		name: 'Lab 3',
 		title: 'Clustering and anomaly detection',
 		summary: 'Put print jobs into groups and find unusual nozzle temperatures.',
-		href: DRIVE_FOLDER
+		href: 'https://drive.google.com/file/d/15KwFtd0mR-uQlZZlNYlB1-lKZlN3r8nD/view?usp=drive_link'
 	},
 	{
 		id: 'lab-4',
 		name: 'Lab 4',
 		title: 'How good is the model?',
 		summary: 'Measure the models with simple metrics, then make each one better.',
-		href: DRIVE_FOLDER
+		href: 'https://drive.google.com/file/d/1776mSPimowUDLzc1SXJZSFDJQLI4Xvby/view?usp=drive_link'
 	},
 	{
 		id: 'extra',
 		name: 'Extra material',
 		title: 'For self-study',
 		summary: 'A document and extended notebooks on more advanced topics, shared after the session.',
-		href: DRIVE_FOLDER
+		href: 'https://drive.google.com/drive/folders/18rEkOJMSbJZ4NAOwQWbbXuv1KDx0EGNF?usp=drive_link'
 	}
 ];
 

@@ -73,11 +73,14 @@
 	].map(([x, y]) => ({ x, y }));
 </script>
 
-<Page link={home} heading="Machine learning for 3D printing">
-	{#snippet lead()}
+<Page link={home}>
+	{#snippet header()}
 		<div class="hero">
 			<div class="hero-text">
-				<p>
+				<h1 class="hero-title">
+					Machine learning for{' '}<br /><span class="gradient">3D printing</span>
+				</h1>
+				<p class="hero-lead">
 					Learn the basics of machine learning with short explanations, examples you can try, and
 					data from 3D printing. You do not need to know how to code.
 				</p>
@@ -161,24 +164,59 @@
 </Page>
 
 <style>
-	:global(.lead:has(> .hero)) {
-		max-inline-size: none;
-	}
+	/* Text on the left and the printer on the right, centred on each other. */
 	.hero {
 		display: grid;
-		gap: var(--space-5);
+		gap: var(--space-5) var(--space-7);
 		align-items: center;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+		padding-block: var(--space-3) var(--space-5);
+	}
+	@media (width >= 48rem) {
+		.hero {
+			grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+		}
 	}
 	.hero-text {
 		display: grid;
 		gap: var(--space-4);
-		max-inline-size: 36rem;
+		align-content: center;
+	}
+	.hero-title {
+		font-size: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+		font-weight: 800;
+		line-height: 1.1;
+		letter-spacing: -0.01em;
+	}
+	/* "3D printing" on its own line in a blue, magenta and orange gradient. */
+	.gradient {
+		display: inline-block;
+		padding-block-end: 0.08em;
+		color: light-dark(#1d4fd8, #7aa2ff);
+		background: linear-gradient(
+			90deg,
+			light-dark(#1d4fd8, #7aa2ff),
+			light-dark(#b0127a, #ff7ad1) 50%,
+			light-dark(#c2410c, #ffab70)
+		);
+		background-clip: text;
+		-webkit-text-fill-color: transparent;
+	}
+	@media (forced-colors: active) {
+		.gradient {
+			background: none;
+			-webkit-text-fill-color: currentColor;
+		}
+	}
+	.hero-lead {
+		max-inline-size: 38rem;
+		font-size: var(--step-1);
+		color: var(--ink);
 	}
 	.hero-art {
-		max-inline-size: 20rem;
-		justify-self: center;
 		inline-size: 100%;
+		max-inline-size: min(24rem, 70%);
+		justify-self: center;
+		align-self: center;
 	}
 	.home-section {
 		display: grid;

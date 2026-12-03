@@ -50,50 +50,53 @@
 	]);
 </script>
 
-<div class="anomaly">
-	<div class="panel glass sticky-controls">
-		<Slider
-			label="Sensitivity"
-			bind:value={sensitivity}
-			min={1}
-			max={6}
-			step={0.5}
-			format={(v) => String(v)}
-			description="Higher sensitivity flags readings closer to normal."
-		/>
-		<p aria-live="polite">
-			Flags readings more than <strong>{limit.toFixed(2)}</strong> standard deviations from the
-			average of {average.toFixed(1)} °C:
-			<strong>{flagged.length} of {temps.length}</strong> readings flagged, {realFaults} of them during
-			a real fault.
-			{#if hotRun}
-				A run of {hotRun.end - hotRun.start + 1} hot readings from minute
-				{Math.round(nozzleLog[hotRun.start].time_min)} looks like a possible thermal runaway.
-			{/if}
-		</p>
+<div class="anomaly chart-host">
+	<div class="chart-layout">
+		<div class="panel glass sticky-controls">
+			<Slider
+				label="Sensitivity"
+				bind:value={sensitivity}
+				min={1}
+				max={6}
+				step={0.5}
+				format={(v) => String(v)}
+				description="Higher sensitivity flags readings closer to normal."
+			/>
+			<p aria-live="polite">
+				Flags readings more than <strong>{limit.toFixed(2)}</strong> standard deviations from the
+				average of {average.toFixed(1)} °C:
+				<strong>{flagged.length} of {temps.length}</strong> readings flagged, {realFaults} of them during
+				a real fault.
+				{#if hotRun}
+					A run of {hotRun.end - hotRun.start + 1} hot readings from minute
+					{Math.round(nozzleLog[hotRun.start].time_min)} looks like a possible thermal runaway.
+				{/if}
+			</p>
+		</div>
+		<div class="chart-side">
+			<XYChart
+				title="Nozzle temperature during a three-hour print"
+				summary="The temperature stays near 210 °C, with a few odd readings and a steady climb near the end. Diamonds mark readings the rule flags."
+				xLabel="Time (minutes)"
+				yLabel="Nozzle temperature (°C)"
+				{series}
+				kind="line"
+				yDomain={[175, 255]}
+				decimals={1}
+			>
+				{#snippet overlay(s: Scales)}
+					{#if hotRun}
+						{@const x0 = s.x(nozzleLog[hotRun.start].time_min)}
+						{@const x1 = s.x(nozzleLog[hotRun.end].time_min)}
+						<g class="run" aria-hidden="true">
+							<rect x={x0 - 4} y={s.top} width={x1 - x0 + 8} height={s.bottom - s.top} />
+							<text x={x0 - 8} y={s.top + 16} text-anchor="end">Possible thermal runaway</text>
+						</g>
+					{/if}
+				{/snippet}
+			</XYChart>
+		</div>
 	</div>
-
-	<XYChart
-		title="Nozzle temperature during a three-hour print"
-		summary="The temperature stays near 210 °C, with a few odd readings and a steady climb near the end. Diamonds mark readings the rule flags."
-		xLabel="Time (minutes)"
-		yLabel="Nozzle temperature (°C)"
-		{series}
-		kind="line"
-		yDomain={[175, 255]}
-		decimals={1}
-	>
-		{#snippet overlay(s: Scales)}
-			{#if hotRun}
-				{@const x0 = s.x(nozzleLog[hotRun.start].time_min)}
-				{@const x1 = s.x(nozzleLog[hotRun.end].time_min)}
-				<g class="run" aria-hidden="true">
-					<rect x={x0 - 4} y={s.top} width={x1 - x0 + 8} height={s.bottom - s.top} />
-					<text x={x0 - 8} y={s.top + 16} text-anchor="end">Possible thermal runaway</text>
-				</g>
-			{/if}
-		{/snippet}
-	</XYChart>
 </div>
 
 <style>

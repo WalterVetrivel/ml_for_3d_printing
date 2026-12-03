@@ -1,4 +1,5 @@
 <script lang="ts">
+	import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
 	import Quiz from './Quiz.svelte';
 	import type { QuizQuestion } from '#lib/content/quizzes.ts';
 
@@ -54,7 +55,7 @@
 		</p>
 		{#if answered > 0}
 			<button type="button" class="button button-secondary" onclick={reset}>
-				Start the quiz again
+				<RotateCcw aria-hidden="true" size={18} /> Start the quiz again
 			</button>
 		{/if}
 	</div>

@@ -3,6 +3,8 @@
 	import logoWebp from '#lib/assets/images/kiot-logo.webp';
 	import { pageHref } from '#lib/paths.ts';
 	import { siteName } from '#lib/content/pages.ts';
+	import ExternalLink from '#lib/components/ui/ExternalLink.svelte';
+	import { COLLEGE, DEPARTMENT } from '#lib/content/resources.ts';
 
 	const year = 2026;
 </script>
@@ -10,20 +12,29 @@
 <footer class="site-footer">
 	<div class="inner">
 		<div class="institute">
-			<picture>
-				<source srcset={logoWebp} type="image/webp" />
-				<img
-					src={logoPng}
-					alt="Knowledge Institute of Technology, Salem"
-					width="352"
-					height="64"
-					loading="lazy"
-					decoding="async"
-				/>
-			</picture>
+			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- a link to another site -->
+			<a class="logo-link" href={COLLEGE} target="_blank" rel="noopener noreferrer">
+				<picture>
+					<source srcset={logoWebp} type="image/webp" />
+					<img
+						src={logoPng}
+						alt="Knowledge Institute of Technology, Salem (opens the college website in a new tab)"
+						width="352"
+						height="64"
+						loading="lazy"
+						decoding="async"
+					/>
+				</picture>
+			</a>
 			<p>
-				Made for the Faculty Development Programme on 3D Printing and Additive Manufacturing with
-				Data Science.
+				Made for the Faculty Development Programme on
+				<strong>3D Printing and Additive Manufacturing with Data Science</strong>.
+			</p>
+			<p>
+				Organised by the
+				<ExternalLink href={DEPARTMENT}>
+					Department of Computer Science and Engineering
+				</ExternalLink>.
 			</p>
 		</div>
 		<div class="meta">
@@ -48,7 +59,7 @@
 	.site-footer {
 		margin-block-start: var(--space-8);
 		border-block-start: 1px solid var(--line);
-		background: light-dark(rgb(255 255 255 / 0.5), rgb(10 15 36 / 0.5));
+		background: light-dark(rgb(255 255 255 / 0.5), rgb(8 9 12 / 0.5));
 	}
 	.inner {
 		display: flex;
@@ -67,7 +78,15 @@
 		max-inline-size: 24rem;
 	}
 	/* The logo has dark text, so it always sits on a white panel. */
+	.logo-link {
+		inline-size: fit-content;
+		border-radius: var(--radius);
+	}
+	.logo-link:hover picture {
+		border-color: var(--primary);
+	}
 	picture {
+		display: block;
 		inline-size: fit-content;
 		padding: var(--space-2) var(--space-3);
 		border-radius: var(--radius);

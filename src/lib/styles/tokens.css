@@ -20,9 +20,9 @@
 	--blue-700: #22409a;
 	--orange-500: #f05f36;
 	--orange-700: #b8400f;
-	--night-900: #0f1733;
-	--night-850: #141c3b;
-	--night-plum: #221a2e;
+	--night-900: #0b0c0f;
+	--night-850: #111216;
+	--night-plum: #16141b;
 	/* Colours from the KIOT logo */
 	--kiot-navy: #1d2a7a;
 	--kiot-sky: #0b7fb3;
@@ -71,10 +71,10 @@
 	--bg-1: light-dark(#e6ecf9, var(--night-900));
 	--bg-2: light-dark(#f9fafd, var(--night-850));
 	--bg-3: light-dark(#fdf0e7, var(--night-plum));
-	--surface: light-dark(#fff, #1a2347);
-	--glass: light-dark(rgb(255 255 255 / 0.62), rgb(28 37 80 / 0.55));
-	--glass-solid: light-dark(#fbfcfe, #1c2550);
-	--glass-border: light-dark(rgb(255 255 255 / 0.75), rgb(143 168 240 / 0.18));
+	--surface: light-dark(#fff, #18191e);
+	--glass: light-dark(rgb(255 255 255 / 0.62), rgb(26 27 33 / 0.6));
+	--glass-solid: light-dark(#fbfcfe, #1b1c22);
+	--glass-border: light-dark(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.09));
 	--line: light-dark(rgb(43 53 80 / 0.16), rgb(220 226 240 / 0.16));
 	/* Borders of controls need 3:1 contrast with the page. */
 	--control-border: light-dark(#7a849b, #8a94ad);
@@ -118,7 +118,7 @@
 	--radius: 0.5rem;
 	--radius-small: 0.25rem;
 	--measure: 68ch;
-	--content-width: 54rem;
+	--content-width: 60rem;
 	--topbar-height: 3.75rem;
 
 	/*

@@ -2,6 +2,8 @@
 	import { onMount } from 'svelte';
 	import CircleCheck from '@lucide/svelte/icons/circle-check';
 	import CircleX from '@lucide/svelte/icons/circle-x';
+	import Send from '@lucide/svelte/icons/send';
+	import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
 	import { loadAnswer, saveAnswer } from '#lib/quiz.ts';
 
 	/** One multiple-choice question. The chosen answer is saved in this browser only. */
@@ -66,10 +68,12 @@
 	</fieldset>
 	<div class="actions">
 		<button type="submit" class="button button-primary" aria-disabled={choice === null}>
-			Check answer
+			<Send aria-hidden="true" size={18} /> Check answer
 		</button>
 		{#if checked !== null}
-			<button type="button" class="button button-ghost" onclick={reset}>Try again</button>
+			<button type="button" class="button button-ghost" onclick={reset}>
+				<RotateCcw aria-hidden="true" size={18} /> Try again
+			</button>
 		{/if}
 	</div>
 	<div class="feedback" role="status">

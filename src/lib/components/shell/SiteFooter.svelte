@@ -3,6 +3,7 @@
 	import logoWebp from '#lib/assets/images/kiot-logo.webp';
 	import { pageHref } from '#lib/paths.ts';
 	import { siteName } from '#lib/content/pages.ts';
+	import ExternalLinkIcon from '@lucide/svelte/icons/external-link';
 	import ExternalLink from '#lib/components/ui/ExternalLink.svelte';
 	import { COLLEGE, DEPARTMENT } from '#lib/content/resources.ts';
 
@@ -28,15 +29,14 @@
 			<a class="logo-link" href={COLLEGE} target="_blank" rel="noopener noreferrer">
 				<picture>
 					<source srcset={logoWebp} type="image/webp" />
-					<img
-						src={logoPng}
-						alt="Knowledge Institute of Technology, Salem (opens the college website in a new tab)"
-						width="352"
-						height="64"
-						loading="lazy"
-						decoding="async"
-					/>
+					<img src={logoPng} alt="" width="352" height="64" loading="lazy" decoding="async" />
 				</picture>
+				<span class="college-name">
+					Knowledge Institute of Technology, Salem<ExternalLinkIcon
+						aria-hidden="true"
+						size={14}
+					/><span class="visually-hidden">(opens in a new tab)</span>
+				</span>
 			</a>
 		</div>
 		<div class="meta">
@@ -63,33 +63,21 @@
 		border-block-start: 1px solid var(--line);
 		background: light-dark(rgb(255 255 255 / 0.5), rgb(8 9 12 / 0.5));
 	}
-	/* Three columns on wide screens: the FDP, the college logo in the centre, then the links. */
+	/* Three equal columns on wide screens: the FDP, the college, then the links. */
 	.inner {
 		display: grid;
 		gap: var(--space-5) var(--space-6);
-		justify-items: center;
+		align-items: center;
 		max-inline-size: 80rem;
 		margin-inline: auto;
-		padding: var(--space-6) var(--space-4) var(--space-7);
+		/* Extra room at the bottom so the floating buttons do not cover the last line. */
+		padding: var(--space-6) var(--space-4) calc(var(--space-7) + 3.5rem);
 		font-size: var(--step--1);
 		color: var(--muted);
-		text-align: center;
 	}
 	@media (width >= 64rem) {
 		.inner {
-			grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-			align-items: center;
-			text-align: start;
-		}
-		.fdp {
-			justify-self: start;
-		}
-		.meta {
-			justify-self: end;
-			text-align: end;
-		}
-		.links {
-			justify-content: end;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 	}
 	.fdp {
@@ -104,25 +92,45 @@
 	.fdp-title {
 		color: light-dark(#b0127a, #ff7ad1);
 	}
-	/* On narrow screens the logo comes first. */
+	/* On narrow screens the college comes first. */
 	.institute {
-		display: grid;
-		justify-items: center;
 		order: -1;
 	}
+	/* In the middle column, the logo and the name are centred. */
 	@media (width >= 64rem) {
 		.institute {
 			order: 0;
+			justify-self: center;
+		}
+		.logo-link {
+			justify-items: center;
+			text-align: center;
 		}
 	}
-	/* The logo has dark text, so it always sits on a white panel. */
+	/* The logo and the name form one link to the college website. */
 	.logo-link {
+		display: grid;
+		gap: var(--space-2);
 		inline-size: fit-content;
 		border-radius: var(--radius);
+		color: var(--ink-strong);
+		font-weight: 600;
+		text-decoration: none;
+	}
+	.college-name {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-1);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
 	}
 	.logo-link:hover picture {
 		border-color: var(--primary);
 	}
+	.logo-link:hover .college-name {
+		color: var(--primary);
+	}
+	/* The logo has dark text, so it always sits on a white panel. */
 	picture {
 		display: block;
 		inline-size: fit-content;
@@ -133,7 +141,7 @@
 	}
 	img {
 		display: block;
-		inline-size: 20rem;
+		inline-size: 18rem;
 		max-inline-size: 100%;
 		block-size: auto;
 	}
@@ -146,7 +154,6 @@
 	}
 	.links {
 		display: flex;
-		justify-content: center;
 		flex-wrap: wrap;
 		gap: var(--space-2) var(--space-4);
 		margin: 0;

@@ -24,7 +24,7 @@
 	}
 </script>
 
-<div class="quiz-set">
+<div class="quiz-set glass">
 	{#key quizKey}
 		{#each questions as q, i (q.id)}
 			<Quiz
@@ -35,13 +35,14 @@
 				section={q.section && sectionTitles[q.section]
 					? { href: `#${q.section}`, title: sectionTitles[q.section] }
 					: undefined}
+				bare
 				onresult={(r: boolean | null) => {
 					results[q.id] = r;
 				}}
 			/>
 		{/each}
 	{/key}
-	<div class="score glass">
+	<div class="score">
 		<p role="status">
 			{#if answered === 0}
 				Answer the questions above to see your score.
@@ -60,9 +61,15 @@
 </div>
 
 <style>
+	/* All questions sit in one card, split by thin lines. */
 	.quiz-set {
 		display: grid;
-		gap: var(--space-4);
+		gap: var(--space-5);
+		padding: var(--space-5);
+	}
+	.quiz-set > :global(:not(:first-child)) {
+		padding-block-start: var(--space-5);
+		border-block-start: 1px solid var(--line);
 	}
 	.score {
 		display: flex;
@@ -70,7 +77,6 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--space-3);
-		padding: var(--space-4) var(--space-5);
 		font-weight: 700;
 		color: var(--ink-strong);
 	}

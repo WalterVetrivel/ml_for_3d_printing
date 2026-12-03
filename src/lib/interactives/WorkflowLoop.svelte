@@ -64,16 +64,12 @@
 	<p>{step.what}</p>
 	<dl class="examples">
 		<div>
-			<dt>House prices</dt>
+			<dt>Example: house prices</dt>
 			<dd>{step.house}</dd>
 		</div>
 		<div>
-			<dt>3D printing</dt>
+			<dt>Example: 3D printing</dt>
 			<dd>{step.printing}</dd>
-		</div>
-		<div>
-			<dt>In the labs</dt>
-			<dd>{step.lab}</dd>
 		</div>
 	</dl>
 	{#if step.id === 'evaluate'}
@@ -190,6 +186,16 @@
 			gap: var(--space-5);
 		}
 	}
+	/* Loop and details side by side, so the details are in view without scrolling. */
+	@container (width >= 50rem) {
+		.wide {
+			grid-template-columns: 30rem minmax(0, 1fr);
+			align-items: center;
+		}
+		.loop {
+			--r: 13rem;
+		}
+	}
 
 	/* The loop */
 	.loop {
@@ -297,12 +303,12 @@
 	}
 	.examples div {
 		display: grid;
-		grid-template-columns: minmax(0, 8rem) 1fr;
-		gap: var(--space-3);
+		gap: 0;
 	}
 	.examples dt {
+		font-size: var(--step--1);
 		font-weight: 700;
-		color: var(--ink-strong);
+		color: var(--tone-sky);
 	}
 	.examples dd {
 		margin: 0;
@@ -371,11 +377,5 @@
 		display: grid;
 		gap: var(--space-3);
 		padding: 0 var(--space-4) var(--space-4);
-	}
-	@container (width < 24rem) {
-		.examples div {
-			grid-template-columns: 1fr;
-			gap: 0;
-		}
 	}
 </style>

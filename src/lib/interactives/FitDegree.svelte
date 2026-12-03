@@ -135,7 +135,7 @@
 			</dl>
 		</div>
 		<p class="note">
-			Warning sign: a training error much lower than the test error. You will check this in Lab 4.
+			Warning sign: a training error much lower than the test error.
 		</p>
 	</div>
 </div>

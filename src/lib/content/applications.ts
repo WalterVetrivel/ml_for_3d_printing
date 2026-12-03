@@ -1,22 +1,21 @@
 /** Where ML is used: everyday examples and the deck's 3D printing table (slide 30). */
-export type AppType = 'regression' | 'classification' | 'unsupervised' | 'other';
+export type AppType = 'classification' | 'regression' | 'clustering' | 'anomaly' | 'generative';
 
 export type Application = {
 	id: string;
 	group: 'everyday' | 'printing';
 	title: string;
-	input: string;
-	output: string;
+	/** One or two sentences: what goes in, and what the model gives back. */
+	description: string;
 	type: AppType;
-	/** How the type is shown on the card. */
-	typeLabel: string;
 };
 
 export const typeNames: Record<AppType, string> = {
-	regression: 'Regression',
 	classification: 'Classification',
-	unsupervised: 'Unsupervised',
-	other: 'Other'
+	regression: 'Regression',
+	clustering: 'Clustering',
+	anomaly: 'Anomaly detection',
+	generative: 'Generative'
 };
 
 export const applications: Application[] = [
@@ -24,108 +23,101 @@ export const applications: Application[] = [
 		id: 'spam',
 		group: 'everyday',
 		title: 'Spam filters',
-		input: 'The words and sender of an email',
-		output: 'Spam or not spam',
-		type: 'classification',
-		typeLabel: 'Classification'
+		description:
+			"Classifies an email as spam or not spam, based on features like the words in the email, the sender's domain and its links.",
+		type: 'classification'
 	},
 	{
 		id: 'face-unlock',
 		group: 'everyday',
 		title: 'Face unlock',
-		input: 'A camera image of a face',
-		output: 'Owner or not owner',
-		type: 'classification',
-		typeLabel: 'Classification (deep learning)'
+		description:
+			"Decides from a camera image whether the face is the phone owner's. It uses deep learning.",
+		type: 'classification'
 	},
 	{
 		id: 'recommendations',
 		group: 'everyday',
 		title: 'Recommendations',
-		input: 'What you and similar people watched or bought',
-		output: 'Items you may like',
-		type: 'unsupervised',
-		typeLabel: 'Unsupervised (finding similar people)'
+		description:
+			'Groups people who watch or buy similar things, then suggests what others in your group liked.',
+		type: 'clustering'
 	},
 	{
 		id: 'fraud',
 		group: 'everyday',
 		title: 'Fraud alerts',
-		input: 'Card payments: amount, place and time',
-		output: 'An alert for an unusual payment',
-		type: 'unsupervised',
-		typeLabel: 'Anomaly detection'
+		description:
+			'Learns your usual card payments by amount, place and time, and raises an alert for one that does not fit.',
+		type: 'anomaly'
 	},
 	{
 		id: 'screening',
 		group: 'everyday',
 		title: 'Medical screening',
-		input: 'Test results or a scan',
-		output: 'Disease likely or not likely',
-		type: 'classification',
-		typeLabel: 'Classification'
+		description: 'Uses test results or a scan to say whether a disease is likely or not likely.',
+		type: 'classification'
 	},
 	{
 		id: 'travel-time',
 		group: 'everyday',
 		title: 'Travel time in map apps',
-		input: 'Route, time of day and live traffic',
-		output: 'Minutes to arrive',
-		type: 'regression',
-		typeLabel: 'Regression'
+		description:
+			'Predicts the minutes to arrive from the route, the time of day and live traffic.',
+		type: 'regression'
 	},
 	{
 		id: 'parameters',
 		group: 'printing',
 		title: 'Parameter optimisation',
-		input: 'Layer height, temperature, speed, infill',
-		output: 'Recommended settings',
-		type: 'regression',
-		typeLabel: 'Regression and search'
+		description:
+			'Predicts how layer height, temperature, speed and infill affect a part, then searches for the best settings.',
+		type: 'regression'
 	},
 	{
 		id: 'properties',
 		group: 'printing',
 		title: 'Property prediction',
-		input: 'Print settings and material',
-		output: 'Strength, roughness',
-		type: 'regression',
-		typeLabel: 'Regression'
+		description:
+			'Predicts the strength or surface roughness of a part from its print settings and material.',
+		type: 'regression'
 	},
 	{
 		id: 'defects',
 		group: 'printing',
 		title: 'Defect detection',
-		input: 'Camera images of each layer',
-		output: 'Good, stringing, warping',
-		type: 'classification',
-		typeLabel: 'Classification (CNN)'
+		description:
+			'Looks at a camera image of each layer and labels it good, stringing or warping.',
+		type: 'classification'
 	},
 	{
 		id: 'sensor-anomalies',
 		group: 'printing',
-		title: 'Sensor anomaly detection',
-		input: 'Temperature and vibration logs',
-		output: 'Alerts: clog, thermal runaway',
-		type: 'unsupervised',
-		typeLabel: 'Unsupervised'
+		title: 'Sensor alerts',
+		description:
+			'Learns normal temperature and vibration readings and flags unusual ones, such as a clog or thermal runaway.',
+		type: 'anomaly'
 	},
 	{
 		id: 'time-cost',
 		group: 'printing',
 		title: 'Print time and cost',
-		input: 'G-code and part geometry',
-		output: 'Minutes, grams, cost',
-		type: 'regression',
-		typeLabel: 'Regression'
+		description: 'Predicts the minutes, grams of material and cost of a print from its G-code.',
+		type: 'regression'
+	},
+	{
+		id: 'job-groups',
+		group: 'printing',
+		title: 'Grouping print jobs',
+		description:
+			'Groups past print jobs with similar settings, such as fast drafts and slow fine prints, without any labels.',
+		type: 'clustering'
 	},
 	{
 		id: 'generative',
 		group: 'printing',
-		title: 'Generative and topology design',
-		input: 'Loads and constraints',
-		output: 'Candidate shapes',
-		type: 'other',
-		typeLabel: 'Generative models'
+		title: 'Generative design',
+		description: 'Suggests new part shapes that carry the given loads with less material.',
+		type: 'generative'
 	}
 ];

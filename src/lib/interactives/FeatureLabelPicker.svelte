@@ -49,7 +49,7 @@
 		{
 			id: 'prints',
 			label: '3D prints',
-			caption: 'Prints (dummy data, like the Lab 1 log)',
+			caption: 'Prints (simulated data)',
 			idLabel: 'Print',
 			columns: [
 				{ key: 'layer', label: 'Layer (mm)', kind: 'number', role: 'feature' },

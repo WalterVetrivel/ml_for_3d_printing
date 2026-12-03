@@ -1,5 +1,6 @@
 <script lang="ts" module>
-	export type SectionLink = { id: string; title: string };
+	/** `separator` draws a line before the link, to set apart a group such as the review. */
+	export type SectionLink = { id: string; title: string; separator?: boolean };
 </script>
 
 <script lang="ts">
@@ -57,6 +58,9 @@
 {#snippet list(onclick?: (event: MouseEvent) => void)}
 	<ol>
 		{#each sections as section (section.id)}
+			{#if section.separator}
+				<li class="separator" role="separator"></li>
+			{/if}
 			<li><a href="#{section.id}" {onclick}>{section.title}</a></li>
 		{/each}
 	</ol>
@@ -103,6 +107,10 @@
 		padding: 0;
 		list-style: none;
 		border-inline-start: 1px solid var(--line);
+	}
+	.separator {
+		margin: var(--space-2) var(--space-3);
+		border-block-start: 1px solid var(--line);
 	}
 	a {
 		position: relative;

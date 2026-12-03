@@ -15,6 +15,7 @@
 	import Callout from '#lib/components/ui/Callout.svelte';
 	import Term from '#lib/components/ui/Term.svelte';
 	import QuizSet from '#lib/components/ui/QuizSet.svelte';
+	import KeyPoints from '#lib/components/ui/KeyPoints.svelte';
 	import CleanTheLog from '#lib/interactives/CleanTheLog.svelte';
 	import FeatureLabelPicker from '#lib/interactives/FeatureLabelPicker.svelte';
 	import SurvivorPlane from '#lib/interactives/SurvivorPlane.svelte';
@@ -29,6 +30,7 @@
 		{ id: 'features-labels', title: 'Features and labels' },
 		{ id: 'bias', title: 'Bias in data' },
 		{ id: 'splitting', title: 'Splitting data' },
+		{ id: 'key-points', title: 'Key points', separator: true },
 		{ id: 'quiz', title: 'Check what you learned' }
 	];
 	const sectionTitles = Object.fromEntries(sections.map((s) => [s.id, s.title]));
@@ -133,8 +135,7 @@
 			</li>
 		</ul>
 		<p>
-			Try it on a small print log. Each button fixes one kind of problem. Lab 1 does the same on the
-			full log of 308 prints.
+			Try it on a small print log. Each button fixes one kind of problem.
 		</p>
 		<CleanTheLog />
 	</Section>
@@ -239,6 +240,19 @@
 			the training data into, say, 5 parts, trains 5 times with a different part held back each
 			time, and averages the scores. Either way, the test set stays unseen until the end.
 		</p>
+	</Section>
+
+	<Section id="key-points" title="Key points">
+		<KeyPoints
+			points={[
+			'A model can only be as good as the data it learns from.',
+			'Clean data before training: fix missing values, duplicates, wrong units and impossible readings.',
+			'Features are the inputs a model uses; the label is the answer it learns to predict.',
+			'Good features are relevant, known before the prediction, free of leaks and not repeats of each other.',
+			'Biased data gives biased models, so check which cases are missing from your data.',
+			'Shuffle, then split the data into a training set and a test set, and keep the test set unseen until the end.',
+		]}
+		/>
 	</Section>
 
 	<Section id="quiz" title="Check what you learned">

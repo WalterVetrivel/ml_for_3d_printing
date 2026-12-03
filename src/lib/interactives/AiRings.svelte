@@ -1,7 +1,7 @@
 <script lang="ts">
 	/**
 	 * Three nested rings: AI, machine learning and deep learning (deck slide 5). Each ring is a
-	 * button. Pointing at it, focusing it or tapping it shows its definition and an example.
+	 * button. Clicking or tapping it shows its definition and an example.
 	 */
 	const rings = [
 		{
@@ -30,10 +30,6 @@
 	const id = $props.id();
 	let selected = $state<(typeof rings)[number]['id']>('ml');
 	let current = $derived(rings.find((r) => r.id === selected) ?? rings[1]);
-
-	function hover(event: PointerEvent, ringId: typeof selected) {
-		if (event.pointerType === 'mouse') selected = ringId;
-	}
 </script>
 
 <div class="ai-rings">
@@ -45,8 +41,6 @@
 				aria-pressed={selected === ring.id}
 				aria-controls="{id}-info"
 				onclick={() => (selected = ring.id)}
-				onfocus={() => (selected = ring.id)}
-				onpointerenter={(e) => hover(e, ring.id)}
 			>
 				<span>{ring.name}</span>
 			</button>

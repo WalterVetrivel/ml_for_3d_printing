@@ -16,8 +16,10 @@
 		section?: { href: string; title: string };
 		/** Called with true, false, or null when the answer is cleared. */
 		onresult?: (correct: boolean | null) => void;
+		/** Drops the card look, for questions shown together inside one card. */
+		bare?: boolean;
 	};
-	let { id, question, options, number, section, onresult }: Props = $props();
+	let { id, question, options, number, section, onresult, bare = false }: Props = $props();
 	const uid = $props.id();
 
 	let choice = $state<number | null>(null);
@@ -49,7 +51,7 @@
 	}
 </script>
 
-<form class="quiz glass" onsubmit={check} aria-labelledby="{uid}-q">
+<form class={['quiz', !bare && 'glass', bare && 'bare']} onsubmit={check} aria-labelledby="{uid}-q">
 	<fieldset>
 		<legend id="{uid}-q">
 			{#if number}<span class="number">{number}</span>{/if}
@@ -94,6 +96,9 @@
 		display: grid;
 		gap: var(--space-4);
 		padding: var(--space-5);
+	}
+	.bare {
+		padding: 0;
 	}
 	.number {
 		margin-inline-end: var(--space-1);

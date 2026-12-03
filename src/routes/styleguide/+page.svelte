@@ -24,6 +24,10 @@
 	import ProgramVsMl from '#lib/interactives/ProgramVsMl.svelte';
 	import WorkflowLoop from '#lib/interactives/WorkflowLoop.svelte';
 	import ApplicationFilter from '#lib/interactives/ApplicationFilter.svelte';
+	import CleanTheLog from '#lib/interactives/CleanTheLog.svelte';
+	import FeatureLabelPicker from '#lib/interactives/FeatureLabelPicker.svelte';
+	import SurvivorPlane from '#lib/interactives/SurvivorPlane.svelte';
+	import SplitGrid from '#lib/interactives/SplitGrid.svelte';
 	import type { QuizQuestion } from '#lib/content/quizzes.ts';
 	import DataTable from '#lib/components/ui/DataTable.svelte';
 	import XYChart from '#lib/components/charts/XYChart.svelte';
@@ -388,6 +392,14 @@
 		<WorkflowLoop />
 		<h3>Application filter</h3>
 		<ApplicationFilter />
+		<h3>Clean the print log</h3>
+		<CleanTheLog />
+		<h3>Feature and label picker</h3>
+		<FeatureLabelPicker />
+		<h3>Survivor plane</h3>
+		<SurvivorPlane />
+		<h3>Train and test split</h3>
+		<SplitGrid />
 	</Section>
 </Page>
 

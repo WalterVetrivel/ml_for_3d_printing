@@ -119,3 +119,110 @@ export const whatIsMlQuiz: QuizQuestion[] = [
 		]
 	}
 ];
+
+export const dataQuiz: QuizQuestion[] = [
+	{
+		id: 'data-1',
+		question: 'Your print log has the same print recorded twice. What should you do?',
+		section: 'cleaning',
+		options: [
+			{
+				text: 'Remove the repeat.',
+				correct: true,
+				explain: 'A repeated row makes that print count twice, which skews the model.'
+			},
+			{
+				text: 'Keep both. More rows always help.',
+				explain: 'More rows help only when they are new examples. A copy adds nothing new.'
+			},
+			{
+				text: 'Delete the whole log and start again.',
+				explain: 'That throws away good data. Fix the one problem instead.'
+			}
+		]
+	},
+	{
+		id: 'data-2',
+		question: 'You want to predict the strength of a part. What is the label?',
+		section: 'features-labels',
+		options: [
+			{
+				text: 'Strength (MPa)',
+				correct: true,
+				explain: 'The label is the answer you want to predict.'
+			},
+			{
+				text: 'Infill (%)',
+				explain: 'Infill is an input that helps predict strength, so it is a feature.'
+			},
+			{
+				text: 'Print ID',
+				explain: 'An ID only names the row. It tells the model nothing about strength.'
+			}
+		]
+	},
+	{
+		id: 'data-3',
+		question:
+			'You add "time taken to break the part in the test" as a feature for predicting strength. What is wrong?',
+		section: 'features-labels',
+		options: [
+			{
+				text: 'It leaks the answer: you only know it after the test.',
+				correct: true,
+				explain:
+					'A feature known only after the outcome makes the model look great in testing and useless in practice.'
+			},
+			{
+				text: 'Nothing. Any column that relates to strength is a good feature.',
+				explain: 'A good feature must also be known before you predict.'
+			},
+			{
+				text: 'It is a number, and features must be categories.',
+				explain: 'Features can be numbers or categories.'
+			}
+		]
+	},
+	{
+		id: 'data-4',
+		question:
+			'Failed prints are thrown away and never logged. What will a model trained on the log find hard?',
+		section: 'bias',
+		options: [
+			{
+				text: 'Learning what causes a print to fail.',
+				correct: true,
+				explain:
+					'Like the planes that never came back, the failures are missing from the data, so the model never sees them.'
+			},
+			{
+				text: 'Predicting the strength of good prints.',
+				explain: 'Good prints are in the log, so the model can learn from them.'
+			},
+			{
+				text: 'Nothing. Failed prints do not matter.',
+				explain: 'Failures are often what you most want the model to warn you about.'
+			}
+		]
+	},
+	{
+		id: 'data-5',
+		question: 'Why do we keep a test set aside and not train on it?',
+		section: 'splitting',
+		options: [
+			{
+				text: 'To get an honest score on examples the model has not seen.',
+				correct: true,
+				explain: 'Like an exam with new questions, unseen data shows what the model really learned.'
+			},
+			{
+				text: 'To make training faster.',
+				explain: 'It does make training a little faster, but that is not the reason.'
+			},
+			{
+				text: 'Because the test rows are lower quality.',
+				explain: 'The split is random, so both sets hold a similar mix of rows.'
+			}
+		]
+	}
+];

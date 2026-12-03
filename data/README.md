@@ -9,3 +9,5 @@ Simulated datasets from the lab notebooks. The site uses the same data as the la
 | `nozzle_temperature_log.csv` | 2,160 | time_min, nozzle_temp_c, fault |
 
 `prints.csv` is the raw log that Lab 1 cleans, so it has empty and repeated rows on purpose.
+
+`npm run data` (`scripts/build-data.ts`) checks every value against its column type and writes typed JSON to `src/lib/data/generated/`. It runs on install and before `dev`, `check` and `build`, so the generated files are not committed. Empty cells become `null`.

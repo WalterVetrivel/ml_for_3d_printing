@@ -49,6 +49,11 @@ for (const route of routes) {
 			await expect(h1).toHaveText(route.heading);
 			await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 			await page.waitForLoadState('networkidle');
+			// Wide content such as tables scrolls inside its own box, never the whole page.
+			const overflow = await page.evaluate(
+				() => document.documentElement.scrollWidth - document.documentElement.clientWidth
+			);
+			expect(overflow).toBeLessThanOrEqual(0);
 			expect(problems).toEqual([]);
 			expect(await cspViolations(page)).toEqual([]);
 		});

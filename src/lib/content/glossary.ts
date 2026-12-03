@@ -73,6 +73,37 @@ export const glossary = {
 		term: 'anomaly detection',
 		definition:
 			'Finding readings that are very different from normal, such as a sudden temperature drop.'
+	},
+	outlier: {
+		term: 'outlier',
+		definition: 'A value far from the others. It may be a real rare case or a mistake.'
+	},
+	'data-leakage': {
+		term: 'data leakage',
+		definition:
+			'When a feature gives away the answer, so the model looks good in testing but fails in real use.'
+	},
+	bias: {
+		term: 'bias',
+		definition:
+			'When the data does not fairly represent the real world, so the model learns a skewed picture.'
+	},
+	'training-set': {
+		term: 'training set',
+		definition: 'The examples the model learns from.'
+	},
+	'test-set': {
+		term: 'test set',
+		definition: 'Examples kept aside and used only at the end, to give an honest score.'
+	},
+	'validation-set': {
+		term: 'validation set',
+		definition: 'A third set used to compare settings, so the test set stays unseen.'
+	},
+	'cross-validation': {
+		term: 'cross-validation',
+		definition:
+			'Splitting the data into several parts and testing on each part in turn, then averaging the scores.'
 	}
 } as const satisfies Record<string, GlossaryEntry>;
 

@@ -104,9 +104,16 @@
 	/* All panels share one grid cell, so hidden panels add no gaps. */
 	.panels {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 	}
 	[role='tabpanel'] {
 		grid-area: 1 / 1;
+		/* Lets wide content, such as a table, scroll inside the panel instead of widening the page. */
+		min-inline-size: 0;
+	}
+	/* A hidden panel stretches over the shown one in the shared cell; let clicks pass through. */
+	[role='tabpanel'][hidden] {
+		pointer-events: none;
 	}
 	.panel-inner {
 		padding-block: var(--space-4);

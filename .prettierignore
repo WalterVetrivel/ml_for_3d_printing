@@ -10,3 +10,4 @@ bun.lockb
 
 # Data
 /data/
+/src/lib/data/generated/

@@ -18,6 +18,13 @@
 	import Slider from '#lib/components/ui/Slider.svelte';
 	import Tabs from '#lib/components/ui/Tabs.svelte';
 	import Quiz from '#lib/components/ui/Quiz.svelte';
+	import QuizSet from '#lib/components/ui/QuizSet.svelte';
+	import Term from '#lib/components/ui/Term.svelte';
+	import AiRings from '#lib/interactives/AiRings.svelte';
+	import ProgramVsMl from '#lib/interactives/ProgramVsMl.svelte';
+	import WorkflowLoop from '#lib/interactives/WorkflowLoop.svelte';
+	import ApplicationFilter from '#lib/interactives/ApplicationFilter.svelte';
+	import type { QuizQuestion } from '#lib/content/quizzes.ts';
 	import DataTable from '#lib/components/ui/DataTable.svelte';
 	import XYChart from '#lib/components/charts/XYChart.svelte';
 	import BarChart from '#lib/components/charts/BarChart.svelte';
@@ -43,7 +50,36 @@
 		{ id: 'quiz', title: 'Quiz' },
 		{ id: 'tables', title: 'Tables' },
 		{ id: 'charts', title: 'Charts' },
-		{ id: 'illustrations', title: 'Illustrations' }
+		{ id: 'illustrations', title: 'Illustrations' },
+		{ id: 'interactives', title: 'Interactive examples' }
+	];
+
+	const demoQuiz: QuizQuestion[] = [
+		{
+			id: 'styleguide-set-1',
+			question: 'Which of these is a label?',
+			section: 'tables',
+			options: [
+				{
+					text: 'The measured strength of each part',
+					correct: true,
+					explain: 'It is the answer we want to predict.'
+				},
+				{ text: 'The nozzle temperature', explain: 'This is an input, called a feature.' }
+			]
+		},
+		{
+			id: 'styleguide-set-2',
+			question: 'Grouping print jobs with no answers is which type of learning?',
+			options: [
+				{
+					text: 'Unsupervised',
+					correct: true,
+					explain: 'There are no answers, so it is unsupervised.'
+				},
+				{ text: 'Supervised', explain: 'Supervised learning needs answers (labels).' }
+			]
+		}
 	];
 
 	const swatches = [
@@ -178,6 +214,10 @@
 			</GlossaryTerm> is shown with a dotted line. Hover, focus or tap it to read the meaning.
 		</p>
 		<p>
+			<code>Term</code> takes the meaning from the glossary: <Term id="label" />, or with other
+			words, <Term id="feature" text="features" />.
+		</p>
+		<p>
 			Small "i" buttons add a short note
 			<Toggletip label="More about layer height">
 				Layer height is how thick each printed layer is, usually between 0.1 and 0.3 mm.
@@ -264,6 +304,8 @@
 				{ text: 'Clustering', explain: 'Clustering has no target to predict. Here we have one.' }
 			]}
 		/>
+		<h3>A set of questions with a score</h3>
+		<QuizSet questions={demoQuiz} sectionTitles={{ tables: 'Tables' }} />
 	</Section>
 
 	<Section id="tables" title="Tables">
@@ -335,6 +377,17 @@
 				<DataToModelIllustration label="Data goes into a model, and a prediction comes out" />
 			</GlassCard>
 		</div>
+	</Section>
+
+	<Section id="interactives" title="Interactive examples">
+		<h3>AI rings</h3>
+		<AiRings />
+		<h3>Program and ML comparison</h3>
+		<ProgramVsMl />
+		<h3>Workflow loop (an accordion when narrow)</h3>
+		<WorkflowLoop />
+		<h3>Application filter</h3>
+		<ApplicationFilter />
 	</Section>
 </Page>
 

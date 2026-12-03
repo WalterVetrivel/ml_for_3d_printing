@@ -49,12 +49,6 @@
 			box-shadow var(--dur-fast) var(--ease),
 			border-color var(--dur-fast) var(--ease);
 	}
-	.tone-primary {
-		border-block-start: 3px solid var(--primary);
-	}
-	.tone-accent {
-		border-block-start: 3px solid var(--accent);
-	}
 	.icon {
 		display: inline-grid;
 		place-items: center;

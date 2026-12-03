@@ -1,13 +1,23 @@
 <script lang="ts">
 	import ArrowUp from '@lucide/svelte/icons/arrow-up';
 
-	let { target = 'main' }: { target?: string } = $props();
 	let button: HTMLButtonElement;
+
+	/** Focus goes to the page heading, or to the main content if there is none. */
+	function focusTop() {
+		const heading = document.querySelector<HTMLElement>('main h1:not(dialog h1)');
+		if (heading) {
+			if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
+			heading.focus({ preventScroll: true });
+		} else {
+			document.getElementById('main')?.focus({ preventScroll: true });
+		}
+	}
 
 	function toTop() {
 		// 'auto' follows the CSS scroll-behavior, which is smooth only when motion is allowed.
 		window.scrollTo({ top: 0, behavior: 'auto' });
-		document.getElementById(target)?.focus({ preventScroll: true });
+		focusTop();
 	}
 
 	/**
@@ -38,7 +48,7 @@
 				document.activeElement === document.body &&
 				getComputedStyle(button).visibility === 'hidden'
 			) {
-				document.getElementById(target)?.focus({ preventScroll: true });
+				focusTop();
 			}
 		});
 	}

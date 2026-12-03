@@ -5,8 +5,12 @@ import { pages } from '../src/lib/content/pages.ts';
 const base = '/ml_for_3d_printing';
 
 const routes = [
-	...pages.map((p) => ({ path: p.path, title: p.title })),
-	{ path: 'styleguide/', title: 'Style guide' }
+	...pages.map((p) => ({
+		path: p.path,
+		title: p.title,
+		heading: p.path === '' ? 'Machine learning for 3D printing' : p.title
+	})),
+	{ path: 'styleguide/', title: 'Style guide', heading: 'Style guide' }
 ];
 
 /** Collects console errors and CSP violations while a page loads. */
@@ -42,7 +46,7 @@ for (const route of routes) {
 			// Modal dialogs have their own h1, so only count headings outside dialogs.
 			const h1 = page.locator('h1:not(dialog h1)');
 			await expect(h1).toHaveCount(1);
-			await expect(h1).toHaveText(route.title);
+			await expect(h1).toHaveText(route.heading);
 			await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 			await page.waitForLoadState('networkidle');
 			expect(problems).toEqual([]);
@@ -91,7 +95,9 @@ test('every menu link opens its page', async ({ page, isMobile }) => {
 		// On phones the page menu is in a drawer that closes after each link.
 		if (isMobile) await page.getByRole('button', { name: 'Open the page menu' }).click();
 		await nav.getByRole('link', { name: p.title, exact: true }).click();
-		await expect(page.locator('h1')).toHaveText(p.title);
+		await expect(page.locator('h1:not(dialog h1)')).toHaveText(
+			p.path === '' ? 'Machine learning for 3D printing' : p.title
+		);
 		if (isMobile) await page.getByRole('button', { name: 'Open the page menu' }).click();
 		await expect(nav.getByRole('link', { name: p.title, exact: true })).toHaveAttribute(
 			'aria-current',

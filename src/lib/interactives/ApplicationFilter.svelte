@@ -1,0 +1,208 @@
+<script lang="ts">
+	import { flushSync } from 'svelte';
+	import { applications, type AppType } from '#lib/content/applications.ts';
+	import { motionAllowed } from '#lib/client/settings.svelte.ts';
+
+	/**
+	 * Where ML is used, in everyday life and in 3D printing (deck slide 30). Filter buttons show one
+	 * type of task. Where the browser supports element-scoped view transitions, the cards slide
+	 * into place; elsewhere the list simply updates.
+	 */
+	type Filter = 'all' | Exclude<AppType, 'other'>;
+	const filters: { id: Filter; label: string }[] = [
+		{ id: 'all', label: 'All' },
+		{ id: 'regression', label: 'Regression' },
+		{ id: 'classification', label: 'Classification' },
+		{ id: 'unsupervised', label: 'Unsupervised' }
+	];
+	const groups = [
+		{ id: 'everyday', title: 'In everyday life' },
+		{ id: 'printing', title: 'In 3D printing' }
+	] as const;
+
+	const id = $props.id();
+	let filter = $state<Filter>('all');
+	let shown = $derived(applications.filter((a) => filter === 'all' || a.type === filter));
+	let status = $derived(
+		filter === 'all'
+			? `Showing all ${applications.length} examples.`
+			: `Showing ${shown.length} of ${applications.length} examples: ${filters.find((f) => f.id === filter)?.label}.`
+	);
+	let scope: HTMLElement;
+	/** Transitions still running; a quick second press can overlap the first. */
+	let running = 0;
+
+	type ScopedTransition = (update: () => void) => {
+		ready: Promise<void>;
+		finished: Promise<void>;
+	};
+
+	function choose(next: Filter) {
+		if (next === filter) return;
+		const start = (scope as HTMLElement & { startViewTransition?: ScopedTransition })
+			.startViewTransition;
+		if (!start || !motionAllowed()) {
+			filter = next;
+			return;
+		}
+		// Cards get their own transition names only now, so page-to-page transitions leave them be.
+		scope.classList.add('filtering');
+		running++;
+		const transition = start.call(scope, () => {
+			filter = next;
+			flushSync();
+		});
+		// A quick second press skips the running transition; that is fine.
+		transition.ready.catch(() => {});
+		void transition.finished.finally(() => {
+			running--;
+			if (running === 0) scope.classList.remove('filtering');
+		});
+	}
+</script>
+
+<div class="application-filter">
+	<div class="filters" role="group" aria-label="Show examples of">
+		{#each filters as f (f.id)}
+			<button
+				type="button"
+				class="button button-secondary button-small"
+				aria-pressed={filter === f.id}
+				aria-controls="{id}-list"
+				onclick={() => choose(f.id)}
+			>
+				{f.label}
+			</button>
+		{/each}
+	</div>
+	<p class="status" role="status">{status}</p>
+
+	<div class="groups" id="{id}-list" bind:this={scope}>
+		{#each groups as group (group.id)}
+			{@const items = shown.filter((a) => a.group === group.id)}
+			<section class="group" aria-labelledby="{id}-{group.id}">
+				<h3 id="{id}-{group.id}">{group.title}</h3>
+				{#if items.length > 0}
+					<ul class="cards">
+						{#each items as app (app.id)}
+							<li class="card glass">
+								<h4>{app.title}</h4>
+								<dl class="io">
+									<dt>Input</dt>
+									<dd>{app.input}</dd>
+									<dt>Output</dt>
+									<dd>{app.output}</dd>
+								</dl>
+								<p class="type">{app.typeLabel}</p>
+							</li>
+						{/each}
+					</ul>
+				{:else}
+					<p class="empty">No examples of this type here.</p>
+				{/if}
+			</section>
+		{/each}
+	</div>
+</div>
+
+<style>
+	.application-filter {
+		display: grid;
+		gap: var(--space-3);
+	}
+	.filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+	}
+	.filters :global(.button[aria-pressed='true']) {
+		border-color: var(--primary);
+		background: var(--primary);
+		color: var(--on-primary);
+	}
+	.status {
+		color: var(--muted);
+		font-size: var(--step--1);
+	}
+	.groups {
+		display: grid;
+		gap: var(--space-5);
+	}
+	.group {
+		display: grid;
+		gap: var(--space-3);
+	}
+	.group h3 {
+		font-size: var(--step-1);
+	}
+	.cards {
+		display: grid;
+		gap: var(--space-3);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+	}
+	.card {
+		display: grid;
+		align-content: start;
+		gap: var(--space-2);
+		padding: var(--space-4);
+	}
+	/* Each card moves on its own during a filter transition. */
+	.groups:global(.filtering) .card {
+		view-transition-name: match-element;
+		view-transition-class: app-card;
+	}
+	.card h4 {
+		font-size: var(--step-0);
+	}
+	.io {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: var(--space-1) var(--space-3);
+		margin: 0;
+		font-size: var(--step--1);
+	}
+	.io dt {
+		color: var(--muted);
+		font-weight: 600;
+	}
+	.io dd {
+		margin: 0;
+	}
+	.type {
+		justify-self: start;
+		padding: 0.125rem var(--space-2);
+		border-radius: var(--radius-small);
+		background: var(--primary-soft);
+		color: var(--ink-strong);
+		font-size: 0.8125rem;
+		font-weight: 700;
+	}
+	.empty {
+		color: var(--muted);
+	}
+	:global(::view-transition-group(.app-card)) {
+		animation-duration: var(--dur-slow);
+		animation-timing-function: var(--ease);
+	}
+	:global(::view-transition-new(.app-card):only-child) {
+		animation: card-in var(--dur) var(--ease-out) both;
+	}
+	:global(::view-transition-old(.app-card):only-child) {
+		animation: card-out var(--dur-fast) ease-in both;
+	}
+	@keyframes -global-card-in {
+		from {
+			opacity: 0;
+			scale: 0.96;
+		}
+	}
+	@keyframes -global-card-out {
+		to {
+			opacity: 0;
+			scale: 0.96;
+		}
+	}
+</style>

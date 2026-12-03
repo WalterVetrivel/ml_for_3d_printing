@@ -78,7 +78,7 @@
 		<div class="hero">
 			<div class="hero-text">
 				<h1 class="hero-title">
-					Machine learning for{' '}<br /><span class="gradient">3D printing</span>
+					Machine learning for <br /><span class="gradient">3D printing</span>
 				</h1>
 				<p class="hero-lead">
 					Learn the basics of machine learning with short explanations, examples you can try, and

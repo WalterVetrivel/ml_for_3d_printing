@@ -1,17 +1,13 @@
 <script lang="ts">
-	import { siteName, type PageLink } from '#lib/content/pages.ts';
+	import type { PageLink } from '#lib/content/pages.ts';
+	import Page from '#lib/components/shell/Page.svelte';
 
 	let { link, noindex = false }: { link: PageLink; noindex?: boolean } = $props();
 </script>
 
-<svelte:head>
-	<title>{link.path === '' ? siteName : `${link.title} · ${siteName}`}</title>
-	<meta name="description" content={link.description} />
-	{#if noindex}
-		<meta name="robots" content="noindex" />
-	{/if}
-</svelte:head>
-
-<h1>{link.title}</h1>
-<p>{link.description}</p>
-<p>This page is being built. Its content will arrive in a later phase.</p>
+<Page {link} {noindex}>
+	{#snippet lead()}
+		<p>{link.description}</p>
+	{/snippet}
+	<p>This page is being built. Its content will arrive in a later phase.</p>
+</Page>

@@ -11,3 +11,13 @@ declare global {
 }
 
 export {};
+
+// Newer HTML attributes that Svelte's element types do not list yet.
+declare module 'svelte/elements' {
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars -- must match Svelte's declaration to merge
+	interface HTMLAttributes<T> {
+		interestfor?: string | undefined | null;
+		focusgroup?: string | undefined | null;
+		focusgroupstart?: boolean | undefined | null;
+	}
+}

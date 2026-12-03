@@ -2,25 +2,7 @@ import { defineConfig } from 'vitest/config';
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { mdsvex } from 'mdsvex';
-import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { dirname, join } from 'node:path';
-
-/**
- * SvelteKit's route announcer (which tells screen readers about page changes) has an inline
- * style attribute. CSP blocks inline style attributes unless their hash is listed with
- * 'unsafe-hashes'. We read the attribute from SvelteKit's own source so the hash stays right
- * after upgrades. Only this exact style is allowed; no other inline style is.
- */
-function announcerStyleHash(): `sha256-${string}` {
-	const require = createRequire(import.meta.url);
-	const kitDir = dirname(require.resolve('@sveltejs/kit/package.json'));
-	const source = readFileSync(join(kitDir, 'src/runtime/components/root.svelte'), 'utf8');
-	const style = source.match(/id="svelte-announcer"[\s\S]*?style="([^"]+)"/)?.[1];
-	if (!style) throw new Error('Could not find the SvelteKit announcer style for the CSP.');
-	return `sha256-${createHash('sha256').update(style).digest('base64')}`;
-}
+import { announcerStyleHash, settingsScriptHash } from './scripts/csp.ts';
 
 // The site is served from https://waltervetrivel.github.io/ml_for_3d_printing/.
 // In CI, actions/configure-pages provides BASE_PATH; locally it is empty.
@@ -46,7 +28,7 @@ export default defineConfig({
 				mode: 'hash',
 				directives: {
 					'default-src': ['none'],
-					'script-src': ['self'],
+					'script-src': ['self', settingsScriptHash()],
 					'worker-src': ['self'],
 					'style-src': ['self', 'unsafe-hashes', announcerStyleHash()],
 					'img-src': ['self', 'data:'],
@@ -61,6 +43,11 @@ export default defineConfig({
 			}
 		})
 	],
+	build: {
+		// Browsers that support light-dark() natively, so the CSS minifier keeps it as written
+		// instead of rewriting it into a variable hack that ignores the saved theme choice.
+		cssTarget: ['chrome123', 'edge123', 'firefox120', 'safari17.5']
+	},
 	test: {
 		expect: { requireAssertions: true },
 		projects: [

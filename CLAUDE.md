@@ -7,3 +7,6 @@
 - The Content Security Policy is set in `vite.config.ts`. Inline style attributes and inline scripts are blocked; do not add `unsafe-inline`.
 - Never commit a phone number, email address or the resume PDF.
 - All data under `data/` is simulated and comes from the lab notebooks.
+- Keep `build.cssTarget` in `vite.config.ts` at browsers with native `light-dark()`; a lower target makes the CSS minifier rewrite it and breaks the saved theme choice.
+- Components live in `src/lib/components/` (`shell/`, `ui/`, `charts/`, `illustrations/`). Show every new component and its states on `/styleguide/`.
+- Never use `style=` or `style:` in markup. Set custom properties from script with `element.style.setProperty()` (see `Slider.svelte`).

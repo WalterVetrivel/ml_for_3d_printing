@@ -1,0 +1,112 @@
+<script lang="ts">
+	import type { Snippet } from 'svelte';
+	import { asset } from '$app/paths';
+	import { page } from '$app/state';
+	import { siteName, siteOrigin, type PageLink } from '#lib/content/pages.ts';
+	import { pageHref } from '#lib/paths.ts';
+	import SectionMenu, { type SectionLink } from './SectionMenu.svelte';
+	import PrevNext from './PrevNext.svelte';
+
+	let {
+		link,
+		sections = [],
+		noindex = false,
+		lead,
+		children
+	}: {
+		link: PageLink;
+		sections?: SectionLink[];
+		noindex?: boolean;
+		lead?: Snippet;
+		children: Snippet;
+	} = $props();
+
+	// Links may be relative while prerendering, so resolve them against this page's URL.
+	const absolute = (href: string) => siteOrigin + new URL(href, page.url.href).pathname;
+	let fullTitle = $derived(link.path === '' ? siteName : `${link.title} · ${siteName}`);
+</script>
+
+<svelte:head>
+	<title>{fullTitle}</title>
+	<meta name="description" content={link.description} />
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content={siteName} />
+	<meta property="og:title" content={fullTitle} />
+	<meta property="og:description" content={link.description} />
+	<meta property="og:url" content={absolute(pageHref(link.path))} />
+	<meta property="og:image" content={absolute(asset('social.png'))} />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta
+		property="og:image:alt"
+		content="Machine Learning for 3D Printing: simple explanations, interactive examples and a playground."
+	/>
+	<meta name="twitter:card" content="summary_large_image" />
+	{#if noindex}
+		<meta name="robots" content="noindex" />
+	{/if}
+</svelte:head>
+
+<div class="page" class:has-sections={sections.length > 0}>
+	<div class="content">
+		<header class="page-header">
+			<h1>{link.title}</h1>
+			{#if lead}
+				<div class="lead">{@render lead()}</div>
+			{/if}
+		</header>
+		{#if sections.length > 0}
+			<div class="section-menu-narrow">
+				<SectionMenu {sections} variant="narrow" />
+			</div>
+		{/if}
+		<div class="body">
+			{@render children()}
+		</div>
+		<PrevNext path={link.path} />
+	</div>
+	{#if sections.length > 0}
+		<div class="section-menu-wide">
+			<SectionMenu {sections} variant="wide" />
+		</div>
+	{/if}
+</div>
+
+<style>
+	.page {
+		display: grid;
+		gap: var(--space-7);
+		grid-template-columns: minmax(0, var(--content-width));
+		justify-content: center;
+	}
+	@media (width >= 80rem) {
+		.page.has-sections {
+			grid-template-columns: minmax(0, var(--content-width)) 13rem;
+		}
+	}
+	.page-header {
+		display: grid;
+		gap: var(--space-4);
+		padding-block: var(--space-5) var(--space-5);
+	}
+	.body {
+		display: grid;
+		gap: var(--space-8);
+	}
+	.section-menu-narrow {
+		margin-block-end: var(--space-5);
+	}
+	@media (width >= 80rem) {
+		.section-menu-narrow {
+			display: none;
+		}
+	}
+	@media (width < 80rem) {
+		.section-menu-wide {
+			display: none;
+		}
+	}
+	.section-menu-wide {
+		padding-block-start: var(--space-6);
+	}
+</style>

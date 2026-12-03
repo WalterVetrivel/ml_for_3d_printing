@@ -39,8 +39,10 @@ for (const route of routes) {
 			const problems = watchProblems(page);
 			const response = await page.goto(route.path);
 			expect(response?.status()).toBe(200);
-			await expect(page.locator('h1')).toHaveCount(1);
-			await expect(page.locator('h1')).toHaveText(route.title);
+			// Modal dialogs have their own h1, so only count headings outside dialogs.
+			const h1 = page.locator('h1:not(dialog h1)');
+			await expect(h1).toHaveCount(1);
+			await expect(h1).toHaveText(route.title);
 			await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 			await page.waitForLoadState('networkidle');
 			expect(problems).toEqual([]);
@@ -82,16 +84,20 @@ for (const route of routes) {
 	});
 }
 
-test('every menu link opens its page', async ({ page }) => {
+test('every menu link opens its page', async ({ page, isMobile }) => {
 	await page.goto('');
 	const nav = page.getByRole('navigation', { name: 'Pages' });
 	for (const p of pages) {
+		// On phones the page menu is in a drawer that closes after each link.
+		if (isMobile) await page.getByRole('button', { name: 'Open the page menu' }).click();
 		await nav.getByRole('link', { name: p.title, exact: true }).click();
 		await expect(page.locator('h1')).toHaveText(p.title);
+		if (isMobile) await page.getByRole('button', { name: 'Open the page menu' }).click();
 		await expect(nav.getByRole('link', { name: p.title, exact: true })).toHaveAttribute(
 			'aria-current',
 			'page'
 		);
+		if (isMobile) await page.keyboard.press('Escape');
 	}
 });
 

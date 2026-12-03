@@ -17,34 +17,29 @@ test.describe('AI rings', () => {
 		await expect(page.locator('#what-is-ml h3')).toHaveText('Deep learning');
 	});
 
-	test('keyboard focus shows a ring', async ({ page, isMobile }) => {
+	test('the keyboard can choose a ring', async ({ page, isMobile }) => {
 		test.skip(isMobile, 'Keyboard test runs on desktop.');
 		await page
 			.getByRole('group', { name: 'AI, machine learning and deep learning' })
 			.getByRole('button', { name: 'Artificial intelligence' })
 			.focus();
+		await expect(page.locator('#what-is-ml h3')).toHaveText('Machine learning');
+		await page.keyboard.press('Enter');
 		await expect(page.locator('#what-is-ml h3')).toHaveText('Artificial intelligence');
 	});
 });
 
 test.describe('Program and ML comparison', () => {
-	test('switching views and playing the steps', async ({ page }) => {
+	test('both diagrams show, one below the other', async ({ page }) => {
 		const section = page.locator('#ml-vs-programming');
-		await section.getByRole('radio', { name: 'Machine learning' }).check();
-		await expect(section.getByText('Thousands of past emails.')).toBeVisible();
-		await section.getByRole('button', { name: 'Play the steps' }).click();
-		await expect(section.getByRole('button', { name: 'Play again' })).toBeVisible({
-			timeout: 8000
-		});
-		await expect(section.locator('[aria-live="polite"]')).toContainText('Model');
-	});
-
-	test('with reduced motion all steps show at once', async ({ page }) => {
-		await page.emulateMedia({ reducedMotion: 'reduce' });
-		const section = page.locator('#ml-vs-programming');
-		await section.getByRole('button', { name: 'Play the steps' }).click();
-		await expect(section.getByRole('button', { name: 'Play again' })).toBeVisible();
-		await expect(section.locator('[aria-live="polite"]')).toContainText('Answer');
+		const figures = section.locator('figure.flow');
+		await expect(figures).toHaveCount(2);
+		await expect(figures.first()).toContainText('Traditional programming');
+		await expect(figures.nth(1)).toContainText('Thousands of past emails.');
+		const [a, b] = await figures.evaluateAll((els) =>
+			els.map((e) => e.getBoundingClientRect().top)
+		);
+		expect(b).toBeGreaterThan(a);
 	});
 });
 
@@ -88,14 +83,14 @@ test.describe('Applications', () => {
 	test('filters show one type and announce the count', async ({ page }) => {
 		const section = page.locator('#applications');
 		const status = section.getByRole('status');
-		await expect(status).toHaveText('Showing all 12 examples.');
+		await expect(status).toHaveText('Showing all 13 examples.');
 		const regression = section.getByRole('button', { name: 'Regression', exact: true });
 		await regression.click();
 		await expect(regression).toHaveAttribute('aria-pressed', 'true');
-		await expect(status).toHaveText('Showing 4 of 12 examples: Regression.');
+		await expect(status).toHaveText('Showing 4 of 13 examples: Regression.');
 		await expect(section.locator('li.card')).toHaveCount(4);
 		await section.getByRole('button', { name: 'All', exact: true }).click();
-		await expect(section.locator('li.card')).toHaveCount(12);
+		await expect(section.locator('li.card')).toHaveCount(13);
 	});
 });
 

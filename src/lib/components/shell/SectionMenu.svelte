@@ -58,10 +58,9 @@
 {#snippet list(onclick?: (event: MouseEvent) => void)}
 	<ol>
 		{#each sections as section (section.id)}
-			{#if section.separator}
-				<li class="separator" role="separator"></li>
-			{/if}
-			<li><a href="#{section.id}" {onclick}>{section.title}</a></li>
+			<li class={[section.separator && 'separated']}>
+				<a href="#{section.id}" {onclick}>{section.title}</a>
+			</li>
 		{/each}
 	</ol>
 {/snippet}
@@ -108,8 +107,10 @@
 		list-style: none;
 		border-inline-start: 1px solid var(--line);
 	}
-	.separator {
-		margin: var(--space-2) var(--space-3);
+	/* A thin line sets apart the review at the end of the page. */
+	.separated {
+		margin-block-start: var(--space-2);
+		padding-block-start: var(--space-2);
 		border-block-start: 1px solid var(--line);
 	}
 	a {

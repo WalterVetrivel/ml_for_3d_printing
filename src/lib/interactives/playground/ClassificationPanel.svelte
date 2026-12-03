@@ -130,7 +130,7 @@
 </script>
 
 <div class="panel">
-	<section class="card glass" aria-labelledby="cls-settings">
+	<section class="card glass settings" aria-labelledby="cls-settings">
 		<h3 id="cls-settings">Settings</h3>
 		<p class="hint">The label is the print result: pass or fail.</p>
 		<div bind:this={featuresBox}>
@@ -178,37 +178,6 @@
 			{/if}
 		</p>
 		{#if result && counts}
-			<Slider
-				label="Threshold"
-				bind:value={threshold}
-				min={0.1}
-				max={0.9}
-				step={0.05}
-				format={pct}
-				description="A print counts as a predicted failure when its chance of failing is at least this."
-			/>
-			<ConfusionMatrix
-				caption="Results on {result.truth.length} test prints the model did not see"
-				{counts}
-				positive="Fail"
-				negative="Pass"
-			/>
-			<Modal title="What do these numbers mean?" triggerClass="button button-secondary">
-				{#snippet trigger()}What do these numbers mean?{/snippet}
-				<p>
-					Each test print lands in one of four boxes. A true positive is a failed print the model
-					said would fail. A false positive is a false alarm: a good print it said would fail. A
-					false negative is a missed failure.
-				</p>
-				<p>
-					Accuracy is how often the model is right. Precision is how often a "fail" warning is
-					right. Recall is how many of the real failures it catches. A lower threshold catches more
-					failures (higher recall) but gives more false alarms (lower precision).
-				</p>
-				<p>
-					<ReadMore path="models/" section="classification" text="Read more about classification" />
-				</p>
-			</Modal>
 			{#if axes && result.grid}
 				{@const grid = result.grid}
 				{@const fx = FIELDS[axes[0]]}
@@ -243,6 +212,37 @@
 			{:else}
 				<p class="hint">Choose exactly two features and train again to see the decision regions.</p>
 			{/if}
+			<Slider
+				label="Threshold"
+				bind:value={threshold}
+				min={0.1}
+				max={0.9}
+				step={0.05}
+				format={pct}
+				description="A print counts as a predicted failure when its chance of failing is at least this."
+			/>
+			<ConfusionMatrix
+				caption="Results on {result.truth.length} test prints the model did not see"
+				{counts}
+				positive="Fail"
+				negative="Pass"
+			/>
+			<Modal title="What do these numbers mean?" triggerClass="button button-secondary">
+				{#snippet trigger()}What do these numbers mean?{/snippet}
+				<p>
+					Each test print lands in one of four boxes. A true positive is a failed print the model
+					said would fail. A false positive is a false alarm: a good print it said would fail. A
+					false negative is a missed failure.
+				</p>
+				<p>
+					Accuracy is how often the model is right. Precision is how often a "fail" warning is
+					right. Recall is how many of the real failures it catches. A lower threshold catches more
+					failures (higher recall) but gives more false alarms (lower precision).
+				</p>
+				<p>
+					<ReadMore path="models/" section="classification" text="Read more about classification" />
+				</p>
+			</Modal>
 		{/if}
 	</section>
 

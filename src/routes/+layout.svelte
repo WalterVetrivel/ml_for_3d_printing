@@ -182,7 +182,7 @@
 	}
 	@media (width >= 60rem) {
 		main {
-			padding-inline: var(--space-2) var(--space-4);
+			padding-inline: var(--space-2) var(--space-6);
 		}
 	}
 	main:focus {

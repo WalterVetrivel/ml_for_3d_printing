@@ -152,7 +152,7 @@
 </script>
 
 <div class="panel">
-	<section class="card glass" aria-labelledby="clu-settings">
+	<section class="card glass settings" aria-labelledby="clu-settings">
 		<h3 id="clu-settings">Settings</h3>
 		<p class="hint">Clustering has no label. The model only looks at the features.</p>
 		<ChoiceGroup

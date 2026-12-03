@@ -96,7 +96,7 @@
 </script>
 
 <div class="panel">
-	<section class="card glass" aria-labelledby="ano-settings">
+	<section class="card glass settings" aria-labelledby="ano-settings">
 		<h3 id="ano-settings">Settings</h3>
 		<p class="hint">
 			Data: {nozzleLog.length.toLocaleString('en')} nozzle temperature readings from one long print, taken
@@ -132,6 +132,15 @@
 				Training the first model…
 			{/if}
 		</p>
+		<XYChart
+			title="Nozzle temperature during a three-hour print"
+			summary="The temperature stays near 210 °C, with a few odd readings and a steady climb near the end. Diamonds mark the readings the model flags."
+			xLabel="Time (minutes)"
+			yLabel="Nozzle temperature (°C)"
+			{series}
+			kind="line"
+			yDomain={[175, 255]}
+		/>
 		{#if result}
 			{@const right = result.flagged.length ? result.matched / result.flagged.length : 0}
 			<dl class="tiles">
@@ -181,14 +190,5 @@
 				</MetricTile>
 			</dl>
 		{/if}
-		<XYChart
-			title="Nozzle temperature during a three-hour print"
-			summary="The temperature stays near 210 °C, with a few odd readings and a steady climb near the end. Diamonds mark the readings the model flags."
-			xLabel="Time (minutes)"
-			yLabel="Nozzle temperature (°C)"
-			{series}
-			kind="line"
-			yDomain={[175, 255]}
-		/>
 	</section>
 </div>

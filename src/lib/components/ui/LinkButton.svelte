@@ -7,7 +7,7 @@
 		href: string;
 		variant?: 'primary' | 'secondary' | 'ghost';
 		size?: 'normal' | 'small';
-		/** Opens another site. Adds an icon and safe rel values. */
+		/** Opens another site in a new tab, with an icon, hidden text and safe rel values. */
 		external?: boolean;
 		children: Snippet;
 	};
@@ -27,11 +27,12 @@
 	{href}
 	class={['button', `button-${variant}`, size === 'small' && 'button-small', extra]}
 	rel={external ? 'noopener noreferrer' : undefined}
+	target={external ? '_blank' : undefined}
 	{...rest}
 >
 	{@render children()}
 	{#if external}
 		<ExternalLink aria-hidden="true" size={16} />
-		<span class="visually-hidden">(opens another site)</span>
+		<span class="visually-hidden">(opens in a new tab)</span>
 	{/if}
 </a>

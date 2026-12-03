@@ -11,10 +11,13 @@
 		link,
 		sections = [],
 		noindex = false,
+		heading,
 		lead,
 		children
 	}: {
 		link: PageLink;
+		/** Text of the h1 when it should differ from the page title, as on the home page. */
+		heading?: string;
 		sections?: SectionLink[];
 		noindex?: boolean;
 		lead?: Snippet;
@@ -50,7 +53,7 @@
 <div class="page" class:has-sections={sections.length > 0}>
 	<div class="content">
 		<header class="page-header">
-			<h1>{link.title}</h1>
+			<h1>{heading ?? link.title}</h1>
 			{#if lead}
 				<div class="lead">{@render lead()}</div>
 			{/if}

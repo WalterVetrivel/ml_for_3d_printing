@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, extname } from 'node:path';
 
-const roots = ['src/routes', 'src/lib/content'];
+const roots = ['src/routes', 'src/lib/content', 'src/lib/interactives'];
 const exts = new Set(['.md', '.svelte', '.ts']);
 const patterns = [
 	/\bin today'?s (world|age)\b/i,
@@ -12,7 +12,7 @@ const patterns = [
 	/\bin conclusion\b/i,
 	/\bhappy learning\b/i,
 	/\bdelve\b/i,
-	/\bunlock(s|ing)?\b/i,
+	/(?<!face[ -])\bunlock(s|ing)?\b/i, // "face unlock" is the product name
 	/\bunleash\w*\b/i,
 	/\bharness\w*\b/i,
 	/\bleverag\w*\b/i,

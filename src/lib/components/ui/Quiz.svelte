@@ -6,7 +6,18 @@
 
 	/** One multiple-choice question. The chosen answer is saved in this browser only. */
 	type Option = { text: string; correct?: boolean; explain: string };
-	let { id, question, options }: { id: string; question: string; options: Option[] } = $props();
+	type Props = {
+		id: string;
+		question: string;
+		options: Option[];
+		/** Shown before the question, for example "2." in a set. */
+		number?: string;
+		/** A link back to the section the question is about. */
+		section?: { href: string; title: string };
+		/** Called with true, false, or null when the answer is cleared. */
+		onresult?: (correct: boolean | null) => void;
+	};
+	let { id, question, options, number, section, onresult }: Props = $props();
 	const uid = $props.id();
 
 	let choice = $state<number | null>(null);
@@ -18,6 +29,7 @@
 		if (saved !== null) {
 			choice = saved;
 			checked = saved;
+			onresult?.(options[saved].correct === true);
 		}
 	});
 
@@ -26,19 +38,23 @@
 		if (choice === null) return;
 		checked = choice;
 		saveAnswer(id, choice);
+		onresult?.(options[choice].correct === true);
 	}
 
 	function reset() {
 		choice = null;
 		checked = null;
 		saveAnswer(id, null);
+		onresult?.(null);
 	}
 </script>
 
 <form class="quiz glass" onsubmit={check} aria-labelledby="{uid}-q">
-	<p class="kicker">Quick check</p>
 	<fieldset>
-		<legend id="{uid}-q">{question}</legend>
+		<legend id="{uid}-q">
+			{#if number}<span class="number">{number}</span>{/if}
+			{question}
+		</legend>
 		{#each options as option, i (i)}
 			<label class:chosen={choice === i}>
 				<input type="radio" name="{uid}-answer" value={i} bind:group={choice} />
@@ -64,6 +80,10 @@
 					<CircleX aria-hidden="true" size={22} />
 					<p><strong>Not quite.</strong> {result.explain}</p>
 				{/if}
+				{#if section}
+					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- a link to a section of this page -->
+					<p class="more"><a href={section.href}>Read the section: {section.title}</a></p>
+				{/if}
 			</div>
 		{/if}
 	</div>
@@ -74,12 +94,13 @@
 		display: grid;
 		gap: var(--space-4);
 		padding: var(--space-5);
-		border-inline-start: 3px solid var(--primary);
 	}
-	.kicker {
-		font-family: var(--font-heading);
-		font-weight: 600;
+	.number {
+		margin-inline-end: var(--space-1);
 		color: var(--primary);
+	}
+	.more {
+		grid-column: 2;
 		font-size: var(--step--1);
 	}
 	fieldset {

@@ -11,7 +11,7 @@
 		<h3>{leftTitle}</h3>
 		<div class="body">{@render left()}</div>
 	</section>
-	<section class="side glass highlight" aria-label={rightTitle}>
+	<section class="side glass" aria-label={rightTitle}>
 		<h3>{rightTitle}</h3>
 		<div class="body">{@render right()}</div>
 	</section>
@@ -28,9 +28,6 @@
 		align-content: start;
 		gap: var(--space-3);
 		padding: var(--space-5);
-	}
-	.highlight {
-		border-block-start: 3px solid var(--accent);
 	}
 	h3 {
 		font-size: var(--step-1);

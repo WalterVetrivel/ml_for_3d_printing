@@ -121,7 +121,7 @@ test.describe('page shell', () => {
 		await expect(open).toHaveAttribute('aria-expanded', 'false');
 	});
 
-	test('back to top appears after scrolling and moves focus to the content', async ({ page }) => {
+	test('back to top appears after scrolling and moves focus to the heading', async ({ page }) => {
 		await page.goto('styleguide/');
 		const button = page.getByRole('button', { name: 'Back to top' });
 		await expect(button).toBeHidden();
@@ -129,7 +129,7 @@ test.describe('page shell', () => {
 		await expect(button).toBeVisible();
 		await button.click();
 		await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
-		await expect(page.locator('main')).toBeFocused();
+		await expect(page.locator('main h1:not(dialog h1)')).toBeFocused();
 	});
 
 	test('the section menu marks the section in view', async ({ page, isMobile }) => {

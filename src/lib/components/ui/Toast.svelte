@@ -47,8 +47,10 @@
 		transition:
 			opacity calc(var(--dur) * var(--move)) var(--ease),
 			translate calc(var(--dur) * var(--move)) var(--ease),
-			display calc(var(--dur) * var(--move)) allow-discrete,
-			overlay calc(var(--dur) * var(--move)) allow-discrete;
+			display calc(var(--dur) * var(--move)),
+			overlay calc(var(--dur) * var(--move));
+		/* A separate property, so browsers that do not know it keep the transition above. */
+		transition-behavior: allow-discrete;
 	}
 	.toast:not(:popover-open) {
 		opacity: 0;

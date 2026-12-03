@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Snippet } from 'svelte';
+	import type { Component, Snippet } from 'svelte';
 	import type { HTMLAnchorAttributes } from 'svelte/elements';
 	import ExternalLink from '@lucide/svelte/icons/external-link';
 
@@ -9,6 +9,8 @@
 		size?: 'normal' | 'small';
 		/** Opens another site in a new tab, with an icon, hidden text and safe rel values. */
 		external?: boolean;
+		/** An icon before the text, such as an arrow or a flask. */
+		icon?: Component;
 		children: Snippet;
 	};
 	let {
@@ -16,6 +18,7 @@
 		variant = 'primary',
 		size = 'normal',
 		external = false,
+		icon: Icon,
 		class: extra = '',
 		children,
 		...rest
@@ -30,6 +33,7 @@
 	target={external ? '_blank' : undefined}
 	{...rest}
 >
+	{#if Icon}<Icon aria-hidden="true" size={18} />{/if}
 	{@render children()}
 	{#if external}
 		<ExternalLink aria-hidden="true" size={16} />

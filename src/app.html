@@ -10,10 +10,12 @@
 		<script>
 			try {
 				var t = localStorage.getItem('color-scheme'),
-					m = localStorage.getItem('motion');
+					m = localStorage.getItem('motion'),
+					s = localStorage.getItem('sidebar');
 				if (t === 'light' || t === 'dark')
 					document.querySelector('meta[name="color-scheme"]').content = t;
 				if (m === 'full' || m === 'reduce') document.documentElement.dataset.motion = m;
+				if (s === 'closed') document.documentElement.dataset.sidebar = 'closed';
 			} catch (e) {}
 		</script>
 		%sveltekit.head%

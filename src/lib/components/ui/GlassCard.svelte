@@ -8,15 +8,28 @@
 		href?: string;
 		icon?: Component;
 		tone?: 'plain' | 'primary' | 'accent';
+		/** Colour of the icon badge, from the KIOT logo palette. */
+		iconTone?: 'navy' | 'sky' | 'green' | 'orange' | 'purple';
 		children?: Snippet;
 		footer?: Snippet;
 	};
-	let { title, level = 3, href, icon: Icon, tone = 'plain', children, footer }: Props = $props();
+	let {
+		title,
+		level = 3,
+		href,
+		icon: Icon,
+		tone = 'plain',
+		iconTone,
+		children,
+		footer
+	}: Props = $props();
 </script>
 
 <article class={['card', 'glass', `tone-${tone}`, href && 'linked']}>
 	{#if Icon}
-		<span class="icon" aria-hidden="true"><Icon size={22} /></span>
+		<span class={['icon', iconTone && `icon-${iconTone}`]} aria-hidden="true">
+			<Icon size={22} />
+		</span>
 	{/if}
 	{#if title}
 		<svelte:element this={`h${level}`} class="title">
@@ -57,6 +70,26 @@
 		border-radius: var(--radius);
 		background: var(--primary-soft);
 		color: var(--primary);
+	}
+	.icon-navy {
+		background: var(--tone-navy-soft);
+		color: var(--tone-navy);
+	}
+	.icon-sky {
+		background: var(--tone-sky-soft);
+		color: var(--tone-sky);
+	}
+	.icon-green {
+		background: var(--tone-green-soft);
+		color: var(--tone-green);
+	}
+	.icon-orange {
+		background: var(--tone-orange-soft);
+		color: var(--tone-orange);
+	}
+	.icon-purple {
+		background: var(--tone-purple-soft);
+		color: var(--tone-purple);
 	}
 	.tone-accent .icon {
 		background: var(--accent-soft);

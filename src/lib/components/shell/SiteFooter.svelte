@@ -21,7 +21,10 @@
 					decoding="async"
 				/>
 			</picture>
-			<p>Made for the Faculty Development Programme on Machine Learning for 3D Printing.</p>
+			<p>
+				Made for the Faculty Development Programme on 3D Printing and Additive Manufacturing with
+				Data Science.
+			</p>
 		</div>
 		<div class="meta">
 			<p>All data on this site is simulated for teaching.</p>

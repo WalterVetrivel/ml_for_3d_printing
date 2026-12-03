@@ -367,7 +367,7 @@
 	.lead {
 		font-size: var(--step-1);
 		color: var(--ink);
-		max-inline-size: 60ch;
+		max-inline-size: 70ch;
 	}
 }
 

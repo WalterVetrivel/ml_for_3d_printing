@@ -79,31 +79,40 @@
 </div>
 
 <style>
+	/* The content column fills the space between the two side menus, up to a readable width.
+	   Pages without a section menu (the home page) use all of the width. */
 	.page {
 		display: grid;
-		gap: var(--space-7);
-		grid-template-columns: minmax(0, var(--content-width));
-		justify-content: center;
+		gap: var(--space-6);
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.content {
+		inline-size: 100%;
+		max-inline-size: var(--content-width);
+		margin-inline: auto;
+	}
+	.page:not(.has-sections) .content {
+		max-inline-size: none;
 	}
 	.page.wide {
-		--content-width: 72rem;
+		--content-width: 76rem;
 	}
 	@media (width >= 80rem) {
 		.page.has-sections {
-			grid-template-columns: minmax(0, var(--content-width)) 13rem;
+			grid-template-columns: minmax(0, 1fr) 13rem;
 		}
 	}
 	.page-header {
 		display: grid;
-		gap: var(--space-4);
-		padding-block: var(--space-5) var(--space-5);
+		gap: var(--space-3);
+		padding-block: var(--space-5) var(--space-4);
 	}
 	.body {
 		display: grid;
-		gap: var(--space-8);
+		gap: var(--space-7);
 	}
 	.section-menu-narrow {
-		margin-block-end: var(--space-5);
+		margin-block-end: var(--space-4);
 	}
 	@media (width >= 80rem) {
 		.section-menu-narrow {
@@ -116,6 +125,6 @@
 		}
 	}
 	.section-menu-wide {
-		padding-block-start: var(--space-6);
+		padding-block-start: var(--space-5);
 	}
 </style>

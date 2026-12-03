@@ -8,6 +8,7 @@ export type MotionChoice = 'system' | 'full' | 'reduce';
 
 export const THEME_KEY = 'color-scheme';
 export const MOTION_KEY = 'motion';
+export const SIDEBAR_KEY = 'sidebar';
 
 export function parseTheme(value: string | null | undefined): ThemeChoice {
 	return value === 'light' || value === 'dark' ? value : 'system';
@@ -50,6 +51,8 @@ class DisplaySettings {
 	/** What the system asks for, so "System" can say what it currently means. */
 	systemDark = $state(false);
 	systemReduce = $state(false);
+	/** Whether the left page menu is shown in full on wide screens, or as a row of icons. */
+	sidebarOpen = $state(true);
 
 	#started = false;
 
@@ -59,6 +62,7 @@ class DisplaySettings {
 		this.#started = true;
 		this.theme = parseTheme(read(THEME_KEY));
 		this.motion = parseMotion(read(MOTION_KEY));
+		this.sidebarOpen = read(SIDEBAR_KEY) !== 'closed';
 
 		const dark = matchMedia('(prefers-color-scheme: dark)');
 		const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -100,6 +104,27 @@ class DisplaySettings {
 		this.motion = choice;
 		write(MOTION_KEY, choice === 'system' ? null : choice);
 		applyMotion(choice);
+	}
+
+	/** True when the page is dark, from the saved choice or the system setting. */
+	get dark(): boolean {
+		if (this.theme === 'system') return this.systemDark;
+		return this.theme === 'dark';
+	}
+
+	toggleTheme(): void {
+		this.setTheme(this.dark ? 'light' : 'dark');
+	}
+
+	toggleMotion(): void {
+		this.setMotion(this.motionAllowed ? 'reduce' : 'full');
+	}
+
+	toggleSidebar(): void {
+		this.sidebarOpen = !this.sidebarOpen;
+		write(SIDEBAR_KEY, this.sidebarOpen ? null : 'closed');
+		if (this.sidebarOpen) delete document.documentElement.dataset.sidebar;
+		else document.documentElement.dataset.sidebar = 'closed';
 	}
 
 	/** True when movement is allowed after combining the saved choice and the system setting. */

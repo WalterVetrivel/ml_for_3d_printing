@@ -15,8 +15,18 @@
 <style>
 	.page-section {
 		display: grid;
-		gap: var(--space-4);
+		gap: var(--space-3);
 		scroll-margin-block-start: calc(var(--topbar-height) + var(--space-4));
+	}
+	/* A short bar in the KIOT colours under each section heading. */
+	h2::after {
+		content: '';
+		display: block;
+		inline-size: 3rem;
+		block-size: 3px;
+		margin-block-start: var(--space-2);
+		border-radius: 2px;
+		background: var(--brand-gradient);
 	}
 	.section-body {
 		display: grid;

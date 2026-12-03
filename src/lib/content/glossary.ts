@@ -1,6 +1,6 @@
 /**
  * Short definitions for key terms. The first use of a term on a page shows its definition in a
- * tooltip. The Resources page lists every term (phase 7). Keep each definition to one sentence.
+ * tooltip. The Resources page lists every term. Keep each definition to one sentence.
  */
 export type GlossaryEntry = { term: string; definition: string };
 

@@ -12,6 +12,7 @@
 		sections = [],
 		noindex = false,
 		heading,
+		wide = false,
 		lead,
 		children
 	}: {
@@ -19,6 +20,8 @@
 		/** Text of the h1 when it should differ from the page title, as on the home page. */
 		heading?: string;
 		sections?: SectionLink[];
+		/** A wider content column, for tools such as the playground. */
+		wide?: boolean;
 		noindex?: boolean;
 		lead?: Snippet;
 		children: Snippet;
@@ -50,7 +53,7 @@
 	{/if}
 </svelte:head>
 
-<div class="page" class:has-sections={sections.length > 0}>
+<div class="page" class:has-sections={sections.length > 0} class:wide>
 	<div class="content">
 		<header class="page-header">
 			<h1>{heading ?? link.title}</h1>
@@ -81,6 +84,9 @@
 		gap: var(--space-7);
 		grid-template-columns: minmax(0, var(--content-width));
 		justify-content: center;
+	}
+	.page.wide {
+		--content-width: 72rem;
 	}
 	@media (width >= 80rem) {
 		.page.has-sections {

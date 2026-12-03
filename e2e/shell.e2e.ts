@@ -176,6 +176,7 @@ test.describe('components', () => {
 	}) => {
 		test.skip(isMobile, 'Keyboard check');
 		await page.goto('styleguide/');
+		await page.waitForLoadState('networkidle');
 		const term = page.getByRole('button', { name: 'feature', exact: true });
 		await term.focus();
 		await page.keyboard.press('Enter');

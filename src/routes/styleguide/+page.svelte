@@ -20,6 +20,12 @@
 	import Quiz from '#lib/components/ui/Quiz.svelte';
 	import QuizSet from '#lib/components/ui/QuizSet.svelte';
 	import Term from '#lib/components/ui/Term.svelte';
+	import ChoiceGroup from '#lib/components/ui/ChoiceGroup.svelte';
+	import NumberField from '#lib/components/ui/NumberField.svelte';
+	import MetricTile from '#lib/components/ui/MetricTile.svelte';
+	import ReadMore from '#lib/components/ui/ReadMore.svelte';
+	import TrainBar from '#lib/interactives/playground/TrainBar.svelte';
+	import type { Scales } from '#lib/components/charts/types.ts';
 	import AiRings from '#lib/interactives/AiRings.svelte';
 	import ProgramVsMl from '#lib/interactives/ProgramVsMl.svelte';
 	import WorkflowLoop from '#lib/interactives/WorkflowLoop.svelte';
@@ -144,6 +150,13 @@
 	const pla = strength.map((p) => ({ x: p.x, y: p.y }));
 	const petg = strength.map((p) => ({ x: p.x, y: p.y * 0.85 + 2 }));
 	const abs = strength.map((p) => ({ x: p.x, y: p.y * 0.75 + 1 }));
+
+	// Playground controls (phase 6)
+	let material = $state('pla');
+	let picked = $state<string[]>(['speed', 'infill']);
+	let pickedNone = $state<string[]>([]);
+	let seedOk = $state('42');
+	let seedBad = $state('4.2');
 </script>
 
 <Page {link} {sections} noindex>
@@ -282,6 +295,47 @@
 				format={(v) => `${v} mm/s`}
 			/>
 		</div>
+		<h3>Choices, number fields and the train bar</h3>
+		<div class="controls glass">
+			<ChoiceGroup
+				legend="Material"
+				options={[
+					{ value: 'pla', label: 'PLA' },
+					{ value: 'petg', label: 'PETG' },
+					{ value: 'abs', label: 'ABS', disabled: true }
+				]}
+				bind:value={material}
+			/>
+			<ChoiceGroup
+				legend="Features"
+				hint="Pick any number."
+				options={[
+					{ value: 'speed', label: 'Print speed' },
+					{ value: 'infill', label: 'Infill' },
+					{ value: 'layer', label: 'Layer height' }
+				]}
+				bind:value={picked}
+				multiple
+			/>
+			<ChoiceGroup
+				legend="Features (error state)"
+				options={[
+					{ value: 'speed', label: 'Print speed' },
+					{ value: 'infill', label: 'Infill' }
+				]}
+				bind:value={pickedNone}
+				multiple
+				error="Choose at least one feature."
+			/>
+			<NumberField label="Random seed" bind:value={seedOk} hint="A whole number." />
+			<NumberField
+				label="Random seed (error state)"
+				bind:value={seedBad}
+				error="Enter a whole number from 0 to 999999."
+			/>
+			<TrainBar seed="42" busy={false} ontrain={() => {}} onreset={() => {}} />
+			<TrainBar seed="42" busy ontrain={() => {}} onreset={() => {}} />
+		</div>
 	</Section>
 
 	<Section id="tabs" title="Tabs">
@@ -383,6 +437,60 @@
 			positive="Disease"
 			negative="Healthy"
 		/>
+		<h3>Metric tiles</h3>
+		<dl class="tiles">
+			<MetricTile
+				name="MAE"
+				value="2.1"
+				unit="MPa"
+				meaning="On average the prediction misses by 2.1 MPa."
+			>
+				{#snippet more()}
+					<p>The average size of a miss, in the same unit as the label.</p>
+					<p><ReadMore path="models/" section="regression" text="Read more about regression" /></p>
+				{/snippet}
+			</MetricTile>
+			<MetricTile name="R²" value="0.82" meaning="1 is perfect. 0 is no better than the average." />
+		</dl>
+		<h3>Shaded regions under a chart</h3>
+		<XYChart
+			title="Two regions (illustrative)"
+			summary="The left half is shaded blue and the right half orange, under the points."
+			xLabel="Speed (mm/s)"
+			yLabel="Nozzle temp. (°C)"
+			series={[
+				{
+					name: 'Prints',
+					points: [
+						{ x: 40, y: 200 },
+						{ x: 60, y: 215 },
+						{ x: 95, y: 230 }
+					]
+				}
+			]}
+			xDomain={[30, 110]}
+			yDomain={[190, 240]}
+			decimals={0}
+		>
+			{#snippet underlay(s: Scales)}
+				<g aria-hidden="true">
+					<rect
+						class="region-pass"
+						x={s.left}
+						y={s.top}
+						width={s.x(80) - s.left}
+						height={s.bottom - s.top}
+					/>
+					<rect
+						class="region-fail"
+						x={s.x(80)}
+						y={s.top}
+						width={s.right - s.x(80)}
+						height={s.bottom - s.top}
+					/>
+				</g>
+			{/snippet}
+		</XYChart>
 	</Section>
 
 	<Section id="illustrations" title="Illustrations">
@@ -427,6 +535,20 @@
 </Page>
 
 <style>
+	.tiles {
+		display: grid;
+		gap: var(--space-3);
+		margin: 0;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+	}
+	.region-pass {
+		fill: var(--data-1);
+		opacity: 0.12;
+	}
+	.region-fail {
+		fill: var(--data-2);
+		opacity: 0.2;
+	}
 	.swatches {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));

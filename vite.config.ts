@@ -43,6 +43,8 @@ export default defineConfig({
 			}
 		})
 	],
+	// The playground's model worker is a module worker (Baseline since 2023), so it can use imports.
+	worker: { format: 'es' },
 	build: {
 		// Browsers that support light-dark() natively, so the CSS minifier keeps it as written
 		// instead of rewriting it into a variable hack that ignores the saved theme choice.

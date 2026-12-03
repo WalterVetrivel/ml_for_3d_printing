@@ -1,7 +1,8 @@
 <script lang="ts">
+	import type { Snippet } from 'svelte';
 	import ChartFrame from './ChartFrame.svelte';
 	import { formatNumber, linear, niceDomain, ticks, type Domain } from './scale.ts';
-	import { SERIES_SHAPES, type Series } from './types.ts';
+	import { SERIES_SHAPES, type Scales, type Series } from './types.ts';
 
 	/**
 	 * Scatter or line chart for one or more series on one shared y axis.
@@ -18,6 +19,10 @@
 		xDomain?: Domain;
 		yDomain?: Domain;
 		decimals?: number;
+		/** Extra drawing on top of the points, given the scales from data to SVG units. */
+		overlay?: Snippet<[Scales]>;
+		/** Called with data coordinates when the plot is clicked or tapped. */
+		onpick?: (x: number, y: number) => void;
 	};
 	let {
 		title,
@@ -29,7 +34,9 @@
 		lines = [],
 		xDomain,
 		yDomain,
-		decimals = 1
+		decimals = 1,
+		overlay,
+		onpick
 	}: Props = $props();
 
 	const width = 640;
@@ -44,6 +51,28 @@
 	let y = $derived(linear(yd, [height - m.bottom, m.top]));
 	let xTicks = $derived(ticks(xd, 6));
 	let yTicks = $derived(ticks(yd, 5));
+
+	let scales = $derived<Scales>({
+		x,
+		y,
+		left: m.left,
+		right: width - m.right,
+		top: m.top,
+		bottom: height - m.bottom
+	});
+
+	/** Turns a click into data coordinates; clicks outside the plot area are ignored. */
+	function pick(event: MouseEvent) {
+		if (!onpick) return;
+		const ctm = svg.getScreenCTM();
+		if (!ctm) return;
+		const pt = new DOMPoint(event.clientX, event.clientY).matrixTransform(ctm.inverse());
+		if (pt.x < scales.left || pt.x > scales.right || pt.y < scales.top || pt.y > scales.bottom)
+			return;
+		const xv = xd[0] + ((pt.x - scales.left) / (scales.right - scales.left)) * (xd[1] - xd[0]);
+		const yv = yd[0] + ((scales.bottom - pt.y) / (scales.bottom - scales.top)) * (yd[1] - yd[0]);
+		onpick(xv, yv);
+	}
 
 	let tooltip = $state<{ text: string; x: number; y: number } | null>(null);
 	let svg: SVGSVGElement;
@@ -63,18 +92,30 @@
 	function marker(shape: string, cx: number, cy: number): string {
 		if (shape === 'square') return `M${cx - 4},${cy - 4}h8v8h-8Z`;
 		if (shape === 'triangle') return `M${cx},${cy - 5}L${cx + 5},${cy + 4}H${cx - 5}Z`;
+		if (shape === 'diamond')
+			return `M${cx},${cy - 5.5}L${cx + 5.5},${cy}L${cx},${cy + 5.5}L${cx - 5.5},${cy}Z`;
 		return `M${cx - 4},${cy}a4,4 0 1,0 8,0a4,4 0 1,0 -8,0`;
 	}
 </script>
 
-<ChartFrame {title} {summary} legend={series.map((s) => s.name)} {tooltip}>
+<ChartFrame
+	{title}
+	{summary}
+	legend={series.map((s) => s.name)}
+	slots={series.map((s, i) => s.slot ?? i)}
+	{tooltip}
+>
 	{#snippet plot()}
+		<!-- Clicking the plot is a pointer shortcut. Charts that use onpick also offer sliders. -->
+		<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
 		<svg
 			bind:this={svg}
 			viewBox="0 0 {width} {height}"
 			role="img"
 			aria-label="{title}. {summary}"
+			class:pickable={!!onpick}
 			onpointerleave={() => (tooltip = null)}
+			onclick={pick}
 		>
 			<g class="grid" aria-hidden="true">
 				{#each yTicks as t (t)}
@@ -112,12 +153,14 @@
 				</text>
 			</g>
 
-			{#each series as s, i (s.name)}
+			{#each series as s, n (s.name)}
+				{@const i = s.slot ?? n}
+				{@const draw = s.draw ?? (kind === 'line' ? 'both' : 'points')}
 				<g class="series s{i}">
-					{#if kind === 'line'}
+					{#if draw !== 'points'}
 						<path class="line" d={path(s.points)} />
 					{/if}
-					{#each s.points as p, j (j)}
+					{#each draw === 'line' ? [] : s.points as p, j (j)}
 						{@const cx = x(p.x)}
 						{@const cy = y(p.y)}
 						<path class="mark" d={marker(SERIES_SHAPES[i] ?? 'circle', cx, cy)} />
@@ -138,6 +181,10 @@
 					{/each}
 				</g>
 			{/each}
+
+			{#if overlay}
+				{@render overlay(scales)}
+			{/if}
 
 			{#each lines as l (l.name)}
 				<g class="fit">
@@ -201,6 +248,12 @@
 	}
 	.s2 {
 		--c: var(--data-3);
+	}
+	.s3 {
+		--c: var(--data-4);
+	}
+	.pickable {
+		cursor: crosshair;
 	}
 	.line {
 		fill: none;

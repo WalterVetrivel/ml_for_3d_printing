@@ -62,10 +62,12 @@
 		0 8px 24px light-dark(rgb(22 36 92 / 0.08), rgb(0 0 0 / 0.25));
 
 	/* Chart series colours, in fixed order. Checked with the dataviz palette validator against
-	   white and the dark surface: lightness band, colour-blind separation and 3:1 contrast. */
+	   white and the dark surface, all pairs (for scatter plots): lightness band, colour-blind
+	   separation and 3:1 contrast. Shapes repeat the series, so colour is never the only cue. */
 	--data-1: #3b82f6;
 	--data-2: light-dark(#ea580c, #ea6a1f);
-	--data-3: #d946ef;
+	--data-3: light-dark(#a21caf, #c026d3);
+	--data-4: light-dark(#0d9488, #10b5a0);
 	--data-grid: light-dark(rgb(43 53 80 / 0.12), rgb(220 226 240 / 0.12));
 
 	/* Type */

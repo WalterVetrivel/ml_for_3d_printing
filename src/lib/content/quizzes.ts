@@ -226,3 +226,120 @@ export const dataQuiz: QuizQuestion[] = [
 		]
 	}
 ];
+
+export const modelsQuiz: QuizQuestion[] = [
+	{
+		id: 'models-1',
+		question:
+			'You want to predict the print time of a part in minutes. Which type of task is this?',
+		section: 'regression',
+		options: [
+			{
+				text: 'Regression',
+				correct: true,
+				explain: 'Print time is a number, so this is regression.'
+			},
+			{
+				text: 'Classification',
+				explain: 'Classification predicts a category, such as pass or fail.'
+			},
+			{
+				text: 'Clustering',
+				explain: 'Clustering has no answer to predict. Here we have one: the time.'
+			}
+		]
+	},
+	{
+		id: 'models-2',
+		question: 'A model has an MAE of 3 MPa on the test prints. What does this mean?',
+		section: 'regression',
+		options: [
+			{
+				text: 'On average, its strength predictions miss by 3 MPa.',
+				correct: true,
+				explain: 'MAE is the average size of a miss, in the unit of the label.'
+			},
+			{
+				text: 'It is right 3 % of the time.',
+				explain: 'MAE is not a percentage. It is in MPa here.'
+			},
+			{
+				text: 'Its biggest miss is 3 MPa.',
+				explain: 'MAE is an average. Some misses are bigger, some smaller.'
+			}
+		]
+	},
+	{
+		id: 'models-3',
+		question:
+			'Missing a print that will fail wastes hours. Which number should you watch most closely?',
+		section: 'classification',
+		options: [
+			{
+				text: 'Recall',
+				correct: true,
+				explain: 'Recall is the share of real failures the model catches. Each miss lowers it.'
+			},
+			{
+				text: 'Precision',
+				explain: 'Precision matters when false alarms are costly. Here the misses are the problem.'
+			},
+			{
+				text: 'Accuracy',
+				explain:
+					'Accuracy can look high even when many failures are missed, because most prints pass.'
+			}
+		]
+	},
+	{
+		id: 'models-4',
+		question:
+			'You have print jobs with settings but no labels, and want to find groups. Which algorithm fits?',
+		section: 'clustering',
+		options: [
+			{ text: 'K-means', correct: true, explain: 'K-means groups points without any labels.' },
+			{ text: 'Linear regression', explain: 'Linear regression needs a number to predict.' },
+			{
+				text: 'Logistic regression',
+				explain: 'Logistic regression needs a known class for each row.'
+			}
+		]
+	},
+	{
+		id: 'models-5',
+		question: 'Training error is 0.5 and test error is 9. What is most likely happening?',
+		section: 'fitting',
+		options: [
+			{
+				text: 'Overfitting: the model learned the noise in the training data.',
+				correct: true,
+				explain: 'A training score much better than the test score is the warning sign.'
+			},
+			{
+				text: 'Underfitting: the model is too simple.',
+				explain: 'An underfitting model does badly on the training data too.'
+			},
+			{
+				text: 'A good fit.',
+				explain: 'A good fit does about as well on new data as on training data.'
+			}
+		]
+	},
+	{
+		id: 'models-6',
+		question: 'Which algorithm finds unusual readings by cutting the data at random?',
+		section: 'algorithms',
+		options: [
+			{
+				text: 'Isolation Forest',
+				correct: true,
+				explain: 'Unusual points are cut off from the rest in very few random splits.'
+			},
+			{ text: 'Random forest', explain: 'A random forest is many trees voting on a label.' },
+			{
+				text: 'K-nearest neighbours',
+				explain: 'KNN predicts from the most similar known examples.'
+			}
+		]
+	}
+];

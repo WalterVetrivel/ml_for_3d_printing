@@ -217,7 +217,7 @@ test.describe('components', () => {
 	test('the slider shows its value with the unit', async ({ page, isMobile }) => {
 		test.skip(isMobile, 'Keyboard check');
 		await page.goto('styleguide/');
-		const slider = page.getByRole('slider', { name: 'Nozzle temperature' });
+		const slider = page.locator('#controls').getByRole('slider', { name: 'Nozzle temperature' });
 		await slider.focus();
 		await page.keyboard.press('ArrowRight');
 		await expect(slider).toHaveAttribute('aria-valuetext', '211 °C');

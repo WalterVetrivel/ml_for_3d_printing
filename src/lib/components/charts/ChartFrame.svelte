@@ -9,12 +9,14 @@
 	type Props = {
 		title: string;
 		summary: string;
+		/** Series names; `slots` gives each its colour and shape when not in order. */
 		legend?: string[];
+		slots?: number[];
 		plot: Snippet;
 		table: Snippet;
 		tooltip?: { text: string; x: number; y: number } | null;
 	};
-	let { title, summary, legend = [], plot, table, tooltip = null }: Props = $props();
+	let { title, summary, legend = [], slots, plot, table, tooltip = null }: Props = $props();
 	const id = $props.id();
 
 	function place(el: HTMLElement) {
@@ -33,13 +35,16 @@
 	</figcaption>
 	{#if legend.length > 1}
 		<ul class="legend" aria-label="Legend">
-			{#each legend as name, i (name)}
+			{#each legend as name, n (name)}
+				{@const i = slots?.[n] ?? n}
 				<li>
 					<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
 						{#if SERIES_SHAPES[i] === 'square'}
 							<rect x="1.5" y="1.5" width="9" height="9" rx="1" class="s{i}" />
 						{:else if SERIES_SHAPES[i] === 'triangle'}
 							<path d="M6 1 11 10.5H1Z" class="s{i}" />
+						{:else if SERIES_SHAPES[i] === 'diamond'}
+							<path d="M6 .5 11.5 6 6 11.5 .5 6Z" class="s{i}" />
 						{:else}
 							<circle cx="6" cy="6" r="5" class="s{i}" />
 						{/if}
@@ -104,6 +109,9 @@
 	}
 	.s2 {
 		fill: var(--data-3);
+	}
+	.s3 {
+		fill: var(--data-4);
 	}
 	.plot {
 		position: relative;

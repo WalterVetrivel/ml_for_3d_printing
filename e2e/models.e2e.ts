@@ -97,3 +97,15 @@ test.describe('Underfitting and overfitting', () => {
 		await expect(section.getByText('Overfitting.', { exact: true })).toBeVisible();
 	});
 });
+
+test('each algorithm card opens a modal that explains it', async ({ page }) => {
+	const section = page.locator('#algorithms');
+	await expect(section.getByRole('button', { name: /^How .* works$/ })).toHaveCount(8);
+	await section.getByRole('button', { name: 'How K-means works' }).click();
+	const dialog = page.getByRole('dialog', { name: 'How k-means works' });
+	await expect(dialog).toBeVisible();
+	await expect(dialog.getByRole('img')).toHaveAccessibleName(/three groups of points/i);
+	await expect(dialog.getByRole('listitem')).toHaveCount(4);
+	await page.keyboard.press('Escape');
+	await expect(dialog).toBeHidden();
+});

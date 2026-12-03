@@ -47,6 +47,8 @@
 	import BarChart from '#lib/components/charts/BarChart.svelte';
 	import PrinterIllustration from '#lib/components/illustrations/PrinterIllustration.svelte';
 	import DataToModelIllustration from '#lib/components/illustrations/DataToModelIllustration.svelte';
+	import AlgorithmIllustration from '#lib/components/illustrations/AlgorithmIllustration.svelte';
+	import { algorithms } from '#lib/content/algorithms.ts';
 	import { pageHref } from '#lib/paths.ts';
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import KeyPoints from '#lib/components/ui/KeyPoints.svelte';
@@ -569,6 +571,14 @@
 			<GlassCard>
 				<ChildLearningIllustration />
 			</GlassCard>
+		</div>
+		<h3>Algorithms (opened from the info button on each algorithm card)</h3>
+		<div class="illustrations">
+			{#each algorithms as a (a.id)}
+				<GlassCard title={a.name} level={4}>
+					<AlgorithmIllustration id={a.id} label={a.picture} />
+				</GlassCard>
+			{/each}
 		</div>
 	</Section>
 

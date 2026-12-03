@@ -24,6 +24,7 @@
 	import NumberField from '#lib/components/ui/NumberField.svelte';
 	import MetricTile from '#lib/components/ui/MetricTile.svelte';
 	import ReadMore from '#lib/components/ui/ReadMore.svelte';
+	import ExternalLink from '#lib/components/ui/ExternalLink.svelte';
 	import TrainBar from '#lib/interactives/playground/TrainBar.svelte';
 	import type { Scales } from '#lib/components/charts/types.ts';
 	import AiRings from '#lib/interactives/AiRings.svelte';
@@ -258,6 +259,14 @@
 				<p>Press Escape, click outside, or use the close button to go back.</p>
 			</Modal>
 		</div>
+		<h3>Links</h3>
+		<p>
+			<ReadMore path="models/" section="regression" text="A link to a section of another page" />.
+			<ExternalLink href="https://scikit-learn.org/stable/user_guide.html">
+				A link to another site
+			</ExternalLink>
+			opens in a new tab.
+		</p>
 	</Section>
 
 	<Section id="notes" title="Notes and comparisons">

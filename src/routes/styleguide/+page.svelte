@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Info from '@lucide/svelte/icons/info';
 	import Brain from '@lucide/svelte/icons/brain';
 	import Database from '@lucide/svelte/icons/database';
 	import Printer from '@lucide/svelte/icons/printer';
@@ -289,6 +290,16 @@
 					finds the pattern that links them.
 				</p>
 				<p>Press Escape, click outside, or use the close button to go back.</p>
+			</Modal>
+			<Modal
+				title="With a picture above the title"
+				triggerClass="icon-button"
+				triggerLabel="Open a pop-up with a picture"
+				triggerTip="Learn more"
+			>
+				{#snippet trigger()}<Info aria-hidden="true" size={18} />{/snippet}
+				{#snippet media()}<AlgorithmIllustration id="knn" label={algorithms[5].picture} />{/snippet}
+				<p>An icon button with a tooltip opens this. The picture sits on its own panel.</p>
 			</Modal>
 		</div>
 		<h3>Links</h3>

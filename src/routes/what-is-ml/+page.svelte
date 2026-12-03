@@ -33,14 +33,6 @@
 </script>
 
 <Page {link} {sections}>
-	{#snippet lead()}
-		<p>
-			Machine learning lets a computer learn patterns from examples. This page explains the idea,
-			compares it with normal programming, and shows where it is used, in daily life and in 3D
-			printing.
-		</p>
-	{/snippet}
-
 	<Section id="what-is-ml" title="What machine learning is">
 		<blockquote class="quote">
 			<p>

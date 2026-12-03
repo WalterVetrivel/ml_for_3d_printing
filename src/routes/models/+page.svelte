@@ -11,6 +11,7 @@
 	import Term from '#lib/components/ui/Term.svelte';
 	import QuizSet from '#lib/components/ui/QuizSet.svelte';
 	import Info from '@lucide/svelte/icons/info';
+	import Lightbulb from '@lucide/svelte/icons/lightbulb';
 	import TaskTag from '#lib/components/ui/TaskTag.svelte';
 	import Modal from '#lib/components/ui/Modal.svelte';
 	import AlgorithmIllustration from '#lib/components/illustrations/AlgorithmIllustration.svelte';
@@ -48,14 +49,6 @@
 </script>
 
 <Page {link} {sections}>
-	{#snippet lead()}
-		<p>
-			How models learn from data, the four main kinds of task, how to measure a model, and how to
-			tell when it has learned too little or too much. Every example runs in your browser on
-			simulated 3D printing data.
-		</p>
-	{/snippet}
-
 	<Section id="how-models-learn" title="How a model learns">
 		<p>
 			Every <Term id="supervised-learning" text="supervised" /> model follows the same three steps. The
@@ -225,13 +218,19 @@
 							title="How {a.name.toLowerCase()} works"
 							triggerClass="icon-button info"
 							triggerLabel="How {a.name} works"
+							triggerTip="Learn more"
 						>
 							{#snippet trigger()}<Info aria-hidden="true" size={18} />{/snippet}
-							<AlgorithmIllustration id={a.id} label={a.picture} />
+							{#snippet media()}<AlgorithmIllustration id={a.id} label={a.picture} />{/snippet}
 							<ol class="steps">
 								{#each a.steps as step (step)}<li>{step}</li>{/each}
 							</ol>
-							<p><strong>Example:</strong> {a.example}</p>
+							<div class="example-box">
+								<p class="example-label">
+									<Lightbulb aria-hidden="true" size={18} /> Example
+								</p>
+								<p>{a.example}</p>
+							</div>
 						</Modal>
 					</div>
 					<p class="tags">
@@ -370,10 +369,59 @@
 		flex-wrap: wrap;
 		gap: var(--space-1);
 	}
+	/* Steps numbered in coloured circles. */
 	.steps {
 		display: grid;
+		gap: var(--space-3);
+		margin-block: var(--space-2) var(--space-4);
+		padding: 0;
+		list-style: none;
+		counter-reset: step;
+	}
+	.steps li {
+		display: grid;
+		grid-template-columns: 2rem minmax(0, 1fr);
+		align-items: start;
+		gap: var(--space-3);
+		margin: 0;
+		counter-increment: step;
+	}
+	.steps li::before {
+		content: counter(step) / '';
+		display: grid;
+		place-items: center;
+		inline-size: 2rem;
+		block-size: 2rem;
+		border-radius: 50%;
+		background: var(--primary);
+		color: var(--on-primary);
+		font-weight: 700;
+		font-size: var(--step--1);
+	}
+	.example-box {
+		display: grid;
+		gap: var(--space-1);
+		padding: var(--space-3) var(--space-4);
+		border-inline-start: 4px solid var(--tone-orange);
+		border-radius: var(--radius);
+		background: var(--tone-orange-soft);
+	}
+	.example-box p {
+		margin: 0;
+	}
+	.example-label {
+		display: flex;
+		align-items: center;
 		gap: var(--space-2);
-		margin-block: var(--space-4);
-		padding-inline-start: var(--space-5);
+		color: var(--tone-orange);
+		font-weight: 700;
+		font-size: var(--step--1);
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+	}
+	@media (forced-colors: active) {
+		.steps li::before {
+			border: 1px solid CanvasText;
+		}
 	}
 </style>

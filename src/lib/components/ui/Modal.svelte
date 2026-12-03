@@ -13,6 +13,10 @@
 		triggerClass?: string;
 		/** Accessible name for the opening button when it has no visible text. */
 		triggerLabel?: string;
+		/** Short tooltip on the opening button, shown on hover and focus. */
+		triggerTip?: string;
+		/** A picture shown on its own panel above the title. */
+		media?: Snippet;
 		children: Snippet;
 	};
 	let {
@@ -20,6 +24,8 @@
 		trigger,
 		triggerClass = 'button button-secondary',
 		triggerLabel,
+		triggerTip,
+		media,
 		children
 	}: Props = $props();
 	const id = $props.id();
@@ -50,10 +56,12 @@
 	type="button"
 	class={triggerClass}
 	aria-label={triggerLabel}
+	interestfor={triggerTip ? `${id}-tip` : undefined}
 	onclick={() => dialog.showModal()}
 >
 	{@render trigger()}
 </button>
+{#if triggerTip}<span id="{id}-tip" popover="hint" class="tooltip">{triggerTip}</span>{/if}
 
 <dialog
 	bind:this={dialog}
@@ -62,7 +70,8 @@
 	closedby="any"
 	{@attach lightDismiss}
 >
-	<div class="head">
+	<div class={['head', media && 'over-media']}>
+		{#if media}<div class="media">{@render media()}</div>{/if}
 		<h1 id="{id}-title">{title}</h1>
 		<form method="dialog">
 			<!-- svelte-ignore a11y_autofocus -->
@@ -79,7 +88,7 @@
 <style>
 	.modal {
 		inline-size: min(40rem, calc(100vw - 2rem));
-		max-block-size: min(40rem, calc(100svh - 2rem));
+		max-block-size: min(46rem, calc(100svh - 2rem));
 		padding: 0;
 		color: var(--ink);
 		background: var(--glass-solid);
@@ -107,6 +116,33 @@
 	h1 {
 		font-size: var(--step-2);
 		padding-block-start: var(--space-1);
+	}
+	/* With a picture: the picture on a light panel inset from the edges, the title below it. */
+	.head.over-media {
+		position: static;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: center;
+		padding: var(--space-4) var(--space-4) var(--space-2) var(--space-5);
+	}
+	.media {
+		grid-column: 1 / -1;
+		grid-row: 1;
+		margin-inline-start: calc(var(--space-4) - var(--space-5));
+		margin-block-end: var(--space-3);
+		padding: var(--space-3);
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		background: light-dark(#fff, var(--night-900));
+	}
+	.media > :global(svg) {
+		max-block-size: 13rem;
+	}
+	.over-media form {
+		grid-column: 2;
+		grid-row: 1;
+		align-self: start;
+		margin: var(--space-2);
 	}
 	form {
 		margin: 0;

@@ -4,7 +4,7 @@
 	import LinkButton from '#lib/components/ui/LinkButton.svelte';
 	import ExternalLink from '#lib/components/ui/ExternalLink.svelte';
 	import { pages } from '#lib/content/pages.ts';
-	import { DEPARTMENT, GITHUB, LINKEDIN, REPOSITORY } from '#lib/content/resources.ts';
+	import { COLLEGE, DEPARTMENT, GITHUB, LINKEDIN, REPOSITORY } from '#lib/content/resources.ts';
 	import avif320 from '#lib/assets/images/walter-320.avif';
 	import avif640 from '#lib/assets/images/walter-640.avif';
 	import webp320 from '#lib/assets/images/walter-320.webp';
@@ -40,8 +40,11 @@
 			<div class="who">
 				<h3>Walter Vetrivel S</h3>
 				<p class="role">
-					Assistant Professor, Computer Science and Engineering, Knowledge Institute of Technology,
-					Salem
+					Assistant Professor,
+					<ExternalLink href={DEPARTMENT}>
+						Department of Computer Science and Engineering
+					</ExternalLink>,
+					<ExternalLink href={COLLEGE}>Knowledge Institute of Technology, Salem</ExternalLink>
 				</p>
 				<div class="links">
 					<LinkButton href={LINKEDIN} external variant="secondary" size="small">

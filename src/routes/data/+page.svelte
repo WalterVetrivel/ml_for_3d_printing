@@ -92,13 +92,6 @@
 </script>
 
 <Page {link} {sections}>
-	{#snippet lead()}
-		<p>
-			A model learns only from its data. This page covers how to check and clean data, how to choose
-			inputs and outputs, how bias creeps in, and how to split data for an honest test.
-		</p>
-	{/snippet}
-
 	<Section id="why-data" title="Why data matters">
 		<p>
 			Data is what a model learns from. How much data you have, and how good it is, set a limit on

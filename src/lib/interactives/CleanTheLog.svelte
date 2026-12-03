@@ -1,9 +1,10 @@
 <script lang="ts">
 	import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
 	import { motionAllowed } from '#lib/client/settings.svelte.ts';
+	import Toast from '#lib/components/ui/Toast.svelte';
 
 	/**
-	 * "Clean the print log" (Lab 1 in miniature). Twelve print records with four problems: an empty
+	 * "Clean the print log". Twelve print records with four problems: an empty
 	 * row, two repeated rows, a temperature typed in °F and an impossible infill value. Each button
 	 * fixes one problem. Rows that change flash first, then leave or update.
 	 */
@@ -263,7 +264,6 @@
 				type="button"
 				class="button button-secondary button-small"
 				aria-disabled={done.includes(step.id)}
-				aria-describedby="{id}-status"
 				onclick={() => run(step)}
 			>
 				<span class="number" aria-hidden="true">{i + 1}</span>
@@ -276,15 +276,15 @@
 		</button>
 	</div>
 
-	<p class="status" id="{id}-status" role="status">
-		{note || `The raw log has ${plural(rows.length, 'row')}. Try the steps in any order.`}
-	</p>
+	<Toast message={note} />
 
 	<!-- Focusable so keyboard users can scroll the table sideways. -->
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 	<div class="table-wrap glass" role="region" aria-labelledby="{id}-caption" tabindex="0">
 		<table>
-			<caption id="{id}-caption">Print log ({plural(rows.length, 'row')})</caption>
+			<caption id="{id}-caption">
+				Print log ({plural(rows.length, 'row')}). Try the steps in any order.
+			</caption>
 			<thead>
 				<tr>
 					{#each columns as col (col.key)}
@@ -319,10 +319,19 @@
 		display: grid;
 		gap: var(--space-3);
 	}
+	/* The steps stay in view while the table scrolls past. */
 	.steps {
+		position: sticky;
+		inset-block-start: calc(var(--topbar-height) + var(--space-2));
+		z-index: 2;
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--space-2);
+		padding: var(--space-3);
+		border: 1px solid var(--glass-border);
+		border-radius: var(--radius);
+		background: var(--glass-solid);
+		box-shadow: var(--shadow);
 	}
 	/* aria-disabled rather than disabled, so focus stays on the button just pressed. */
 	.steps :global(.button[aria-disabled='true']) {
@@ -338,9 +347,6 @@
 		background: var(--primary-soft);
 		font-size: 0.75rem;
 		font-weight: 700;
-	}
-	.status {
-		min-block-size: 3em;
 	}
 	.table-wrap {
 		overflow-x: auto;

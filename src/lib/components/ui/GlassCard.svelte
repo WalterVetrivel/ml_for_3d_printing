@@ -10,6 +10,8 @@
 		tone?: 'plain' | 'primary' | 'accent';
 		/** Colour of the icon badge, from the KIOT logo palette. */
 		iconTone?: 'navy' | 'sky' | 'green' | 'orange' | 'purple';
+		/** Smaller padding and text, for rows of three short cards. */
+		compact?: boolean;
 		children?: Snippet;
 		footer?: Snippet;
 	};
@@ -20,12 +22,13 @@
 		icon: Icon,
 		tone = 'plain',
 		iconTone,
+		compact = false,
 		children,
 		footer
 	}: Props = $props();
 </script>
 
-<article class={['card', 'glass', `tone-${tone}`, href && 'linked']}>
+<article class={['card', 'glass', `tone-${tone}`, href && 'linked', compact && 'compact']}>
 	{#if Icon}
 		<span class={['icon', iconTone && `icon-${iconTone}`]} aria-hidden="true">
 			<Icon size={22} />
@@ -97,6 +100,18 @@
 	}
 	.title {
 		font-size: var(--step-1);
+	}
+	.compact {
+		gap: var(--space-2);
+		padding: var(--space-4);
+		font-size: var(--step--1);
+	}
+	.compact .title {
+		font-size: var(--step-0);
+	}
+	.compact .icon {
+		inline-size: 2.25rem;
+		block-size: 2.25rem;
 	}
 	.content {
 		display: grid;

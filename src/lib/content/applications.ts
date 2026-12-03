@@ -62,8 +62,7 @@ export const applications: Application[] = [
 		id: 'travel-time',
 		group: 'everyday',
 		title: 'Travel time in map apps',
-		description:
-			'Predicts the minutes to arrive from the route, the time of day and live traffic.',
+		description: 'Predicts the minutes to arrive from the route, the time of day and live traffic.',
 		type: 'regression'
 	},
 	{
@@ -86,8 +85,7 @@ export const applications: Application[] = [
 		id: 'defects',
 		group: 'printing',
 		title: 'Defect detection',
-		description:
-			'Looks at a camera image of each layer and labels it good, stringing or warping.',
+		description: 'Looks at a camera image of each layer and labels it good, stringing or warping.',
 		type: 'classification'
 	},
 	{

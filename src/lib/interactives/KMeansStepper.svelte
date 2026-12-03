@@ -103,6 +103,26 @@
 </script>
 
 <div class="kmeans">
+	<div class="panel glass sticky-controls">
+		<div onchange={changeK}>
+			<Slider label="Number of groups (k)" bind:value={k} min={2} max={4} />
+		</div>
+		<div class="buttons">
+			<button type="button" class="button button-primary" onclick={next} aria-disabled={settled}>
+				<StepForward aria-hidden="true" size={18} /> Step
+			</button>
+			<button type="button" class="button button-secondary" onclick={run} aria-disabled={settled}>
+				<Play aria-hidden="true" size={18} /> Run to the end
+			</button>
+			<button type="button" class="button button-ghost" onclick={reset}>
+				<RotateCcw aria-hidden="true" size={18} /> Start again
+			</button>
+		</div>
+		<p class="status" role="status">
+			{message || `${k} centres placed. No job belongs to a group yet.`}
+		</p>
+	</div>
+
 	<XYChart
 		title="{printJobs.length} print jobs by layer height and speed"
 		summary="Crosses mark the group centres. Press Step to watch K-means find the groups."
@@ -122,26 +142,6 @@
 			</g>
 		{/snippet}
 	</XYChart>
-
-	<div class="panel glass">
-		<div onchange={changeK}>
-			<Slider label="Number of groups (k)" bind:value={k} min={2} max={4} />
-		</div>
-		<div class="buttons">
-			<button type="button" class="button button-primary" onclick={next} aria-disabled={settled}>
-				<StepForward aria-hidden="true" size={18} /> Step
-			</button>
-			<button type="button" class="button button-secondary" onclick={run} aria-disabled={settled}>
-				<Play aria-hidden="true" size={18} /> Run to the end
-			</button>
-			<button type="button" class="button button-ghost" onclick={reset}>
-				<RotateCcw aria-hidden="true" size={18} /> Start again
-			</button>
-		</div>
-		<p class="status" role="status">
-			{message || `${k} centres placed. No job belongs to a group yet.`}
-		</p>
-	</div>
 </div>
 
 <style>

@@ -1,9 +1,7 @@
 <script lang="ts">
-	import Tabs from '#lib/components/ui/Tabs.svelte';
-
 	/**
-	 * Survivorship bias (deck slide 12): bullet holes on planes that came back. Three steps as tabs:
-	 * the data, the obvious fix, the insight. The drawing changes with the step.
+	 * Survivorship bias (deck slide 12): bullet holes on planes that came back. Three steps one below
+	 * the other: the data, the obvious fix, the insight. Each has its own drawing.
 	 */
 	const steps = [
 		{
@@ -31,8 +29,6 @@
 				'The same bomber with the engines and the cockpit circled: the places where hits brought planes down.'
 		}
 	];
-	let selected = $state('data');
-	let step = $derived(steps.find((s) => s.id === selected) ?? steps[0]);
 
 	// Bullet holes on returning planes: wings, body and tail, never engines or cockpit.
 	const holes = [
@@ -63,8 +59,8 @@
 	];
 </script>
 
-<div class="survivor">
-	<svg class="plane step-{selected}" viewBox="0 0 400 390" role="img" aria-label={step.picture}>
+{#snippet plane(step: (typeof steps)[number])}
+	<svg class="plane step-{step.id}" viewBox="0 0 400 390" role="img" aria-label={step.picture}>
 		<g class="body">
 			<polygon class="part wing" points="200,175 385,203 385,222 200,218 15,222 15,203" />
 			<polygon class="part tail" points="200,322 275,346 275,362 200,356 125,362 125,346" />
@@ -82,39 +78,52 @@
 			<circle cx="110" cy="198" r="38" />
 			<circle cx="290" cy="198" r="38" />
 			<circle cx="200" cy="74" r="32" />
-			<text x="110" y="148" text-anchor="middle">Engine</text>
-			<text x="290" y="148" text-anchor="middle">Engine</text>
+			<text x="110" y="140" text-anchor="middle">Engine</text>
+			<text x="290" y="140" text-anchor="middle">Engine</text>
 			<text x="252" y="56" text-anchor="start">Cockpit</text>
 		</g>
 	</svg>
+{/snippet}
 
-	<div class="text">
-		<Tabs label="The plane story" tabs={steps} bind:selected>
-			{#snippet panel(s: { text: string })}
-				<p>{s.text}</p>
-			{/snippet}
-		</Tabs>
-		<p class="key">
-			<span class="dot" aria-hidden="true"></span> Bullet hole on a plane that came back
-		</p>
-	</div>
-</div>
+<ol class="survivor">
+	{#each steps as step (step.id)}
+		<li class="step glass">
+			{@render plane(step)}
+			<div class="text">
+				<h3>{step.label}</h3>
+				<p>{step.text}</p>
+			</div>
+		</li>
+	{/each}
+</ol>
+<p class="key">
+	<span class="dot" aria-hidden="true"></span> Bullet hole on a plane that came back
+</p>
 
 <style>
 	.survivor {
 		display: grid;
-		gap: var(--space-5);
+		gap: var(--space-3);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.step {
+		display: grid;
+		grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+		gap: var(--space-4);
 		align-items: center;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+		padding: var(--space-3) var(--space-4);
 	}
 	.plane {
 		inline-size: 100%;
-		max-inline-size: 24rem;
-		justify-self: center;
 	}
 	.text {
 		display: grid;
-		gap: var(--space-3);
+		gap: var(--space-1);
+	}
+	.text h3 {
+		font-size: var(--step-0);
 	}
 	.part,
 	.engine,
@@ -139,7 +148,6 @@
 	/* Step 3: circle the places with no holes. */
 	.weak-spots {
 		opacity: 0;
-		transition: opacity var(--dur) var(--ease);
 	}
 	.step-insight .weak-spots {
 		opacity: 1;
@@ -153,7 +161,7 @@
 	.weak-spots text {
 		fill: var(--accent-text);
 		font-family: var(--font-body);
-		font-size: 15px;
+		font-size: 28px;
 		font-weight: 700;
 	}
 	.step-insight .engine,

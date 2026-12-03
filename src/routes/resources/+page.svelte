@@ -1,10 +1,9 @@
 <script lang="ts">
 	import FolderOpen from '@lucide/svelte/icons/folder-open';
+	import ExternalLinkIcon from '@lucide/svelte/icons/external-link';
 	import Page from '#lib/components/shell/Page.svelte';
 	import Section from '#lib/components/shell/Section.svelte';
-	import GlassCard from '#lib/components/ui/GlassCard.svelte';
 	import LinkButton from '#lib/components/ui/LinkButton.svelte';
-	import Modal from '#lib/components/ui/Modal.svelte';
 	import ExternalLink from '#lib/components/ui/ExternalLink.svelte';
 	import { pages } from '#lib/content/pages.ts';
 	import { glossary } from '#lib/content/glossary.ts';
@@ -36,39 +35,23 @@
 			The labs run in Google Colab, so you only need a browser and a Google account. Open the shared
 			folder, then save your own copy of a notebook before you change it.
 		</p>
-		<div class="folder glass">
-			<FolderOpen aria-hidden="true" size={28} />
-			<p>
-				<strong>One shared folder</strong> holds the lab notebooks, the lab manual, the extra material
-				and the slide deck.
-			</p>
-			<LinkButton href={DRIVE_FOLDER} external>Open the folder</LinkButton>
-		</div>
-		<div class="labs grid-auto">
+		<p class="folder-link">
+			<LinkButton href={DRIVE_FOLDER} external icon={FolderOpen}>Open the shared folder</LinkButton>
+		</p>
+		<h3>Labs</h3>
+		<ul class="link-list">
 			{#each labs as lab (lab.id)}
-				<GlassCard title="{lab.name}: {lab.title}">
-					<p>{lab.summary}</p>
-					<p class="meta">
-						Data: {lab.data}{#if lab.outcome}<br />Learning outcome {lab.outcome}{/if}
-					</p>
-					{#snippet footer()}
-						<Modal
-							title="{lab.name}: {lab.title}"
-							triggerClass="button button-secondary button-small"
-						>
-							{#snippet trigger()}What you will do{/snippet}
-							<ol>
-								{#each lab.steps as step (step)}
-									<li>{step}</li>
-								{/each}
-							</ol>
-							<p>Data: {lab.data}. All of it is simulated.</p>
-							<p><ExternalLink href={DRIVE_FOLDER}>Open the shared folder</ExternalLink></p>
-						</Modal>
-					{/snippet}
-				</GlassCard>
+				<li>
+					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- a link to another site -->
+					<a href={lab.href} target="_blank" rel="noopener noreferrer">
+						<span class="lab-name">{lab.name}: {lab.title}</span>
+						<span class="lab-summary">{lab.summary}</span>
+						<ExternalLinkIcon aria-hidden="true" size={18} />
+						<span class="visually-hidden">(opens in a new tab)</span>
+					</a>
+				</li>
 			{/each}
-		</div>
+		</ul>
 	</Section>
 
 	<Section id="reading" title="Further reading">
@@ -108,32 +91,44 @@
 </Page>
 
 <style>
-	.folder {
+	/* A plain list split by thin lines; the whole row is the link. */
+	.link-list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border-block-start: 1px solid var(--line);
+	}
+	.link-list li {
+		border-block-end: 1px solid var(--line);
+	}
+	.link-list a {
 		display: grid;
-		grid-template-columns: auto 1fr;
-		align-items: center;
-		gap: var(--space-3) var(--space-4);
-		padding: var(--space-5);
-		color: var(--primary);
-	}
-	.folder p {
+		grid-template-columns: 1fr auto;
+		gap: 0 var(--space-3);
+		padding: var(--space-3) var(--space-2);
 		color: var(--ink);
+		text-decoration: none;
+		transition: background-color var(--dur-fast) var(--ease);
 	}
-	.folder :global(.button) {
-		grid-column: 1 / -1;
-		justify-self: start;
+	.link-list a:hover {
+		background: var(--tone-sky-soft);
 	}
-	@media (width >= 40rem) {
-		.folder {
-			grid-template-columns: auto 1fr auto;
-		}
-		.folder :global(.button) {
-			grid-column: auto;
-		}
+	.link-list a:hover .lab-name {
+		text-decoration: underline;
 	}
-	.meta {
-		color: var(--muted);
+	.link-list :global(svg) {
+		grid-column: 2;
+		grid-row: 1 / span 2;
+		align-self: center;
+		color: var(--tone-sky);
+	}
+	.lab-name {
+		font-weight: 700;
+		color: var(--tone-sky);
+	}
+	.lab-summary {
 		font-size: var(--step--1);
+		color: var(--muted);
 	}
 	.reading {
 		display: grid;

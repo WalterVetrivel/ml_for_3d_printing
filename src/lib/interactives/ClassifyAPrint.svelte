@@ -66,6 +66,30 @@
 </script>
 
 <div class="classify">
+	<div class="panel glass sticky-controls">
+		<p class="hint">Tap the chart to place a new print, or use the sliders.</p>
+		<div class="sliders">
+			<Slider
+				label="Print speed"
+				bind:value={speed}
+				min={30}
+				max={110}
+				format={(v) => `${v} mm/s`}
+			/>
+			<Slider
+				label="Nozzle temperature"
+				bind:value={temp}
+				min={190}
+				max={240}
+				format={(v) => `${v} °C`}
+			/>
+		</div>
+		<p class="answer" aria-live="polite">
+			A print at {speed} mm/s and {temp} °C is <strong>{verdict}</strong>. Chance of failing:
+			{pct(chance)}.
+		</p>
+	</div>
+
 	<XYChart
 		title="Print speed and nozzle temperature of {train.length} training prints"
 		summary="Fast, hot prints tend to fail. The dashed line is the boundary the model learned; prints above it are predicted to fail."
@@ -101,30 +125,6 @@
 			</g>
 		{/snippet}
 	</XYChart>
-
-	<div class="panel glass">
-		<p class="hint">Tap the chart to place a new print, or use the sliders.</p>
-		<div class="sliders">
-			<Slider
-				label="Print speed"
-				bind:value={speed}
-				min={30}
-				max={110}
-				format={(v) => `${v} mm/s`}
-			/>
-			<Slider
-				label="Nozzle temperature"
-				bind:value={temp}
-				min={190}
-				max={240}
-				format={(v) => `${v} °C`}
-			/>
-		</div>
-		<p class="answer" aria-live="polite">
-			A print at {speed} mm/s and {temp} °C is <strong>{verdict}</strong>. Chance of failing:
-			{pct(chance)}.
-		</p>
-	</div>
 
 	<div class="panel glass">
 		<Slider

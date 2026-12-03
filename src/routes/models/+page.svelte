@@ -105,19 +105,19 @@
 			Every <Term id="supervised-learning" text="supervised" /> model follows the same three steps. The
 			examples below use a simulated print log.
 		</p>
-		<ol class="strip grid-auto">
+		<ol class="strip grid-3">
 			<li>
-				<GlassCard title="1. Train" icon={Database}>
+				<GlassCard title="1. Train" icon={Database} iconTone="sky" compact>
 					<p>The model sees past examples: the features and the right answers.</p>
 				</GlassCard>
 			</li>
 			<li>
-				<GlassCard title="2. Learn" icon={Cog}>
+				<GlassCard title="2. Learn" icon={Cog} iconTone="purple" compact>
 					<p>It finds the pattern that links the features to the answer, such as a line.</p>
 				</GlassCard>
 			</li>
 			<li>
-				<GlassCard title="3. Predict" icon={Sparkles}>
+				<GlassCard title="3. Predict" icon={Sparkles} iconTone="green" compact>
 					<p>For a new example, it uses the pattern to give an answer.</p>
 				</GlassCard>
 			</li>
@@ -259,30 +259,29 @@
 	</Section>
 
 	<Section id="algorithms" title="Common algorithms">
-		<p>
-			The Python library scikit-learn provides all of these with almost the same code.
-		</p>
-		<div class="grid-auto cards">
+		<p>The Python library scikit-learn provides all of these with almost the same code.</p>
+		<ul class="algorithms glass">
 			{#each algorithms as a (a.name)}
-				<GlassCard title={a.name}>
+				<li>
+					<h3>{a.name}</h3>
 					<p class="task">{a.task}</p>
-					<p>{a.what}</p>
-					<p><strong>Example:</strong> {a.example}</p>
-				</GlassCard>
+					<p class="what">{a.what}</p>
+					<p class="example"><strong>Example:</strong> {a.example}</p>
+				</li>
 			{/each}
-		</div>
+		</ul>
 	</Section>
 
 	<Section id="key-points" title="Key points">
 		<KeyPoints
 			points={[
-			'A model learns by making a guess, measuring the error and adjusting itself to reduce that error.',
-			'Regression predicts a number; classification predicts a category.',
-			'Clustering finds groups in data without labels; anomaly detection flags the readings that do not fit.',
-			'An underfit model is too simple to see the pattern; an overfit model memorises the training data.',
-			'Judge a model on test data it has never seen, not on its training data.',
-			'Many algorithms exist, such as linear regression, decision trees and k-means; each fits a different kind of task.',
-		]}
+				'A model learns by making a guess, measuring the error and adjusting itself to reduce that error.',
+				'Regression predicts a number; classification predicts a category.',
+				'Clustering finds groups in data without labels; anomaly detection flags the readings that do not fit.',
+				'An underfit model is too simple to see the pattern; an overfit model memorises the training data.',
+				'Judge a model on test data it has never seen, not on its training data.',
+				'Many algorithms exist, such as linear regression, decision trees and k-means; each fits a different kind of task.'
+			]}
 		/>
 	</Section>
 
@@ -353,12 +352,32 @@
 		font-weight: 700;
 		color: var(--ink-strong);
 	}
-	.example {
-		padding: var(--space-4) var(--space-5);
+	/* A plain two-column grid of algorithms, split by thin lines. */
+	.algorithms {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		overflow: clip;
+	}
+	.algorithms li {
+		display: grid;
+		align-content: start;
+		gap: var(--space-1);
+		padding: var(--space-3) var(--space-4);
+		border-block-end: 1px solid var(--line);
+		border-inline-end: 1px solid var(--line);
+		margin-block-end: -1px;
+		margin-inline-end: -1px;
+		font-size: var(--step--1);
+	}
+	.algorithms h3 {
+		font-size: var(--step-0);
 	}
 	.task {
 		font-size: var(--step--1);
 		font-weight: 700;
-		color: var(--primary);
+		color: var(--tone-sky);
 	}
 </style>

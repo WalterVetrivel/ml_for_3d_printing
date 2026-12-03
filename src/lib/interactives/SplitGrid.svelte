@@ -31,20 +31,6 @@
 </script>
 
 <div class="split">
-	<div class="controls">
-		<Slider
-			label="Test share"
-			bind:value={testShare}
-			min={10}
-			max={40}
-			step={5}
-			format={(v) => `${v} %`}
-		/>
-		<button type="button" class="button button-secondary" onclick={shuffle}>
-			<Shuffle aria-hidden="true" size={18} /> Shuffle
-		</button>
-	</div>
-
 	<div
 		class="grid"
 		role="img"
@@ -61,6 +47,19 @@
 			<span class="swatch train" aria-hidden="true"></span> Training set: {total - testCount} prints
 		</p>
 		<p><span class="swatch test" aria-hidden="true"></span> Test set: {testCount} prints</p>
+	</div>
+	<div class="controls">
+		<Slider
+			label="Test share"
+			bind:value={testShare}
+			min={10}
+			max={40}
+			step={5}
+			format={(v) => `${v} %`}
+		/>
+		<button type="button" class="button button-secondary" onclick={shuffle}>
+			<Shuffle aria-hidden="true" size={18} /> Shuffle
+		</button>
 	</div>
 	<p class="visually-hidden" role="status">
 		{deals > 0 ? `Shuffled. ` : ''}{total - testCount} training and {testCount} test prints.

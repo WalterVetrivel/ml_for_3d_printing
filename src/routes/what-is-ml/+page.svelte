@@ -63,7 +63,7 @@
 			<Term id="model" />.
 		</p>
 		<ProgramVsMl />
-<div class="child glass">
+		<div class="child glass">
 			<ChildLearningIllustration />
 			<div class="child-text">
 				<h3>A child learns from examples</h3>
@@ -169,13 +169,13 @@
 	<Section id="key-points" title="Key points">
 		<KeyPoints
 			points={[
-			'Machine learning lets a computer learn patterns from examples instead of following rules written by a person.',
-			'In normal programming you give rules and data to get answers. In ML you give data and answers, and the computer finds the rules.',
-			'Deep learning is a part of machine learning, and machine learning is a part of AI.',
-			'The three types of ML are supervised (with labels), unsupervised (without labels) and reinforcement learning (with rewards).',
-			'An ML project goes from a question, to data, to a trained model, to testing, and then to use.',
-			'ML tasks include classification (a category), regression (a number) and clustering (groups).',
-		]}
+				'Machine learning lets a computer learn patterns from examples instead of following rules written by a person.',
+				'In normal programming you give rules and data to get answers. In ML you give data and answers, and the computer finds the rules.',
+				'Deep learning is a part of machine learning, and machine learning is a part of AI.',
+				'The three types of ML are supervised (with labels), unsupervised (without labels) and reinforcement learning (with rewards).',
+				'An ML project goes from a question, to data, to a trained model, to testing, and then to use.',
+				'ML tasks include classification (a category), regression (a number) and clustering (groups).'
+			]}
 		/>
 	</Section>
 

@@ -128,7 +128,7 @@
 </script>
 
 <div class="panel">
-	<section class="card glass" aria-labelledby="reg-settings">
+	<section class="card glass settings" aria-labelledby="reg-settings">
 		<h3 id="reg-settings">Settings</h3>
 		<ChoiceGroup
 			legend="What to predict (the label)"
@@ -180,6 +180,16 @@
 			{/if}
 		</p>
 		{#if result && used}
+			<XYChart
+				title="Predicted and real {t.label.toLowerCase()} of {result.actual.length} test prints"
+				summary="Each point is one test print. Points on the dashed line are perfect predictions; the further a point is from the line, the bigger the miss."
+				xLabel="Real {t.short}"
+				yLabel="Predicted {t.short}"
+				{series}
+				lines={[{ name: 'Perfect prediction', from: [t.min, t.min], to: [t.max, t.max] }]}
+				xDomain={[t.min, t.max]}
+				yDomain={[t.min, t.max]}
+			/>
 			<dl class="tiles">
 				<MetricTile
 					name="MAE"
@@ -236,16 +246,6 @@
 					{/snippet}
 				</MetricTile>
 			</dl>
-			<XYChart
-				title="Predicted and real {t.label.toLowerCase()} of {result.actual.length} test prints"
-				summary="Each point is one test print. Points on the dashed line are perfect predictions; the further a point is from the line, the bigger the miss."
-				xLabel="Real {t.short}"
-				yLabel="Predicted {t.short}"
-				{series}
-				lines={[{ name: 'Perfect prediction', from: [t.min, t.min], to: [t.max, t.max] }]}
-				xDomain={[t.min, t.max]}
-				yDomain={[t.min, t.max]}
-			/>
 		{/if}
 	</section>
 

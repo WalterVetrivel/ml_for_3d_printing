@@ -87,7 +87,7 @@ export const whatIsMlQuiz: QuizQuestion[] = [
 			{
 				text: 'Unsupervised learning',
 				correct: true,
-				explain: 'Clustering is unsupervised. It finds groups without labels, as in Lab 3.'
+				explain: 'Clustering is unsupervised. It finds groups without labels.'
 			},
 			{
 				text: 'Reinforcement learning',

@@ -48,6 +48,12 @@
 	import PrinterIllustration from '#lib/components/illustrations/PrinterIllustration.svelte';
 	import DataToModelIllustration from '#lib/components/illustrations/DataToModelIllustration.svelte';
 	import { pageHref } from '#lib/paths.ts';
+	import ArrowRight from '@lucide/svelte/icons/arrow-right';
+	import KeyPoints from '#lib/components/ui/KeyPoints.svelte';
+	import Toast from '#lib/components/ui/Toast.svelte';
+	import ChildLearningIllustration from '#lib/components/illustrations/ChildLearningIllustration.svelte';
+	import DisplaySettings from '#lib/components/shell/DisplaySettings.svelte';
+	import SiteCredits from '#lib/components/shell/SiteCredits.svelte';
 
 	const link = {
 		path: 'styleguide/' as const,
@@ -58,9 +64,11 @@
 	const sections = [
 		{ id: 'colours', title: 'Colours' },
 		{ id: 'type', title: 'Text styles' },
+		{ id: 'shell', title: 'Site frame' },
 		{ id: 'buttons', title: 'Buttons' },
 		{ id: 'cards', title: 'Cards' },
 		{ id: 'extra-info', title: 'Tooltips and pop-ups' },
+		{ id: 'toast', title: 'Toast' },
 		{ id: 'notes', title: 'Notes and comparisons' },
 		{ id: 'controls', title: 'Controls' },
 		{ id: 'tabs', title: 'Tabs' },
@@ -158,6 +166,12 @@
 	let pickedNone = $state<string[]>([]);
 	let seedOk = $state('42');
 	let seedBad = $state('4.2');
+
+	// Toast demo: each press shows a new message.
+	let toastCount = $state(0);
+	let toastMessage = $derived(
+		toastCount === 0 ? '' : `Removed 1 empty row. 11 rows left. (message ${toastCount})`
+	);
 </script>
 
 <Page {link} {sections} noindex>
@@ -181,7 +195,7 @@
 		<div class="prose">
 			<h3>Heading level 3 in Poppins</h3>
 			<p>
-				Body text uses Nunito at 17 pixels with relaxed line spacing, so long passages stay easy to
+				Body text uses Nunito at 16 pixels with relaxed line spacing, so long passages stay easy to
 				read. Links look <a href="#type">like this</a>, and <strong>bold text</strong> stands out.
 				Code looks like <code>model.fit(X, y)</code>.
 			</p>
@@ -191,6 +205,16 @@
 				<li>Each item has room to breathe.</li>
 			</ul>
 		</div>
+	</Section>
+
+	<Section id="shell" title="Site frame">
+		<p>
+			The top bar holds the page links (on wide screens), a button that folds the left menu, and two
+			toggles: dark theme and reduce motion. Here are the toggles on their own:
+		</p>
+		<div class="cluster"><DisplaySettings /></div>
+		<h3>Credits at the bottom of the left menu</h3>
+		<div class="credits-demo glass"><SiteCredits /></div>
 	</Section>
 
 	<Section id="buttons" title="Buttons">
@@ -204,6 +228,7 @@
 		</div>
 		<div class="cluster">
 			<LinkButton href={pageHref('playground/')}>Open the playground</LinkButton>
+			<LinkButton href={pageHref('what-is-ml/')} icon={ArrowRight}>With an icon</LinkButton>
 			<LinkButton
 				href="https://scikit-learn.org/stable/"
 				variant="secondary"
@@ -222,6 +247,9 @@
 			</GlassCard>
 			<GlassCard title="Data for ML" icon={Database}>
 				<p>A plain card with an icon.</p>
+			</GlassCard>
+			<GlassCard title="Coloured icon, compact" icon={Database} iconTone="green" compact>
+				<p>A smaller card for rows of three. Icons come in navy, sky, green, orange and purple.</p>
 			</GlassCard>
 			<GlassCard title="In 3D printing" icon={Printer} tone="accent">
 				<p>A card with the accent edge.</p>
@@ -267,6 +295,14 @@
 			</ExternalLink>
 			opens in a new tab.
 		</p>
+	</Section>
+
+	<Section id="toast" title="Toast">
+		<p>A short message at the bottom of the screen that hides itself after five seconds.</p>
+		<div class="cluster">
+			<Button variant="secondary" onclick={() => toastCount++}>Show a toast</Button>
+		</div>
+		<Toast message={toastMessage} />
 	</Section>
 
 	<Section id="notes" title="Notes and comparisons">
@@ -378,7 +414,11 @@
 				{ text: 'Clustering', explain: 'Clustering has no target to predict. Here we have one.' }
 			]}
 		/>
-		<h3>A set of questions with a score</h3>
+		<h3>Key points before a quiz</h3>
+		<KeyPoints
+			points={['A model learns patterns from examples.', 'Keep the test set unseen until the end.']}
+		/>
+		<h3>A set of questions in one card, with a score</h3>
 		<QuizSet questions={demoQuiz} sectionTitles={{ tables: 'Tables' }} />
 	</Section>
 
@@ -510,6 +550,9 @@
 			<GlassCard>
 				<DataToModelIllustration label="Data goes into a model, and a prediction comes out" />
 			</GlassCard>
+			<GlassCard>
+				<ChildLearningIllustration />
+			</GlassCard>
 		</div>
 	</Section>
 
@@ -544,6 +587,10 @@
 </Page>
 
 <style>
+	.credits-demo {
+		max-inline-size: 15rem;
+		padding: var(--space-3);
+	}
 	.tiles {
 		display: grid;
 		gap: var(--space-3);

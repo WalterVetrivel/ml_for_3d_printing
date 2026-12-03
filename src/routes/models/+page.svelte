@@ -8,6 +8,7 @@
 	import Callout from '#lib/components/ui/Callout.svelte';
 	import Term from '#lib/components/ui/Term.svelte';
 	import QuizSet from '#lib/components/ui/QuizSet.svelte';
+	import KeyPoints from '#lib/components/ui/KeyPoints.svelte';
 	import ConfusionMatrix from '#lib/components/charts/ConfusionMatrix.svelte';
 	import FitTheLine from '#lib/interactives/FitTheLine.svelte';
 	import ClassifyAPrint from '#lib/interactives/ClassifyAPrint.svelte';
@@ -26,6 +27,7 @@
 		{ id: 'anomaly-detection', title: 'Anomaly detection' },
 		{ id: 'fitting', title: 'Underfitting and overfitting' },
 		{ id: 'algorithms', title: 'Common algorithms' },
+		{ id: 'key-points', title: 'Key points', separator: true },
 		{ id: 'quiz', title: 'Check what you learned' }
 	];
 	const sectionTitles = Object.fromEntries(sections.map((s) => [s.id, s.title]));
@@ -42,57 +44,49 @@
 			name: 'Linear regression',
 			task: 'Regression',
 			what: 'Fits the straight line (or flat surface) that best matches the data.',
-			example: 'Predict strength from the print settings.',
-			lab: 'Lab 2'
+			example: 'Predict strength from the print settings.'
 		},
 		{
 			name: 'Logistic regression',
 			task: 'Classification',
 			what: 'An S-shaped curve turns the inputs into a probability from 0 to 1.',
-			example: 'Will this print pass or fail?',
-			lab: 'Lab 2'
+			example: 'Will this print pass or fail?'
 		},
 		{
 			name: 'Decision tree',
 			task: 'Classification and regression',
 			what: 'Asks a chain of yes or no questions about the features.',
-			example: 'Is the speed above 90 mm/s? Is the nozzle above 225 °C?',
-			lab: 'Extra material'
+			example: 'Is the speed above 90 mm/s? Is the nozzle above 225 °C?'
 		},
 		{
 			name: 'Random forest',
 			task: 'Classification and regression',
 			what: 'Many trees, each trained on a random sample, vote. More reliable than one tree.',
-			example: 'Predict strength more accurately than a straight line.',
-			lab: 'Lab 4'
+			example: 'Predict strength more accurately than a straight line.'
 		},
 		{
 			name: 'Support vector machine',
 			task: 'Classification and regression',
 			what: 'Draws the boundary with the widest gap between the classes.',
-			example: 'Recognising handwritten digits.',
-			lab: 'Not in the labs'
+			example: 'Recognising handwritten digits.'
 		},
 		{
 			name: 'K-nearest neighbours',
 			task: 'Classification',
 			what: 'Predicts from the k most similar known examples.',
-			example: 'Recommending products like ones you bought.',
-			lab: 'Not in the labs'
+			example: 'Recommending products like ones you bought.'
 		},
 		{
 			name: 'K-means',
 			task: 'Clustering',
 			what: 'Groups points around k centres, moving the centres until they settle.',
-			example: 'Group print jobs into draft, standard and fine detail.',
-			lab: 'Lab 3'
+			example: 'Group print jobs into draft, standard and fine detail.'
 		},
 		{
 			name: 'Isolation Forest',
 			task: 'Anomaly detection',
 			what: 'Unusual points are cut off from the rest in very few random splits.',
-			example: 'Flag faults in a nozzle temperature log.',
-			lab: 'Lab 3'
+			example: 'Flag faults in a nozzle temperature log.'
 		}
 	];
 </script>
@@ -101,29 +95,29 @@
 	{#snippet lead()}
 		<p>
 			How models learn from data, the four main kinds of task, how to measure a model, and how to
-			tell when it has learned too little or too much. Every example runs in your browser on the
-			simulated lab data.
+			tell when it has learned too little or too much. Every example runs in your browser on
+			simulated 3D printing data.
 		</p>
 	{/snippet}
 
 	<Section id="how-models-learn" title="How a model learns">
 		<p>
 			Every <Term id="supervised-learning" text="supervised" /> model follows the same three steps. The
-			examples below use the simulated print log from the labs.
+			examples below use a simulated print log.
 		</p>
-		<ol class="strip grid-auto">
+		<ol class="strip grid-3">
 			<li>
-				<GlassCard title="1. Train" icon={Database}>
+				<GlassCard title="1. Train" icon={Database} iconTone="sky" compact>
 					<p>The model sees past examples: the features and the right answers.</p>
 				</GlassCard>
 			</li>
 			<li>
-				<GlassCard title="2. Learn" icon={Cog}>
+				<GlassCard title="2. Learn" icon={Cog} iconTone="purple" compact>
 					<p>It finds the pattern that links the features to the answer, such as a line.</p>
 				</GlassCard>
 			</li>
 			<li>
-				<GlassCard title="3. Predict" icon={Sparkles}>
+				<GlassCard title="3. Predict" icon={Sparkles} iconTone="green" compact>
 					<p>For a new example, it uses the pattern to give an answer.</p>
 				</GlassCard>
 			</li>
@@ -227,7 +221,7 @@
 	<Section id="clustering" title="Clustering">
 		<p>
 			<Term id="clustering" text="Clustering" /> groups similar items when there are no labels. K-means
-			is the most common method. Watch it group the print jobs from Lab 3 step by step.
+			is the most common method. Watch it group print jobs step by step.
 		</p>
 		<KMeansStepper />
 		<p>
@@ -239,8 +233,8 @@
 	<Section id="anomaly-detection" title="Anomaly detection">
 		<p>
 			<Term id="anomaly-detection" text="Anomaly detection" /> learns what normal looks like and flags
-			readings that are not. The simplest rule flags readings far from the average. Lab 3 also uses an
-			Isolation Forest.
+			readings that are not. The simplest rule flags readings far from the average. An Isolation Forest
+			is a more advanced method.
 		</p>
 		<AnomalySlider />
 		<p>
@@ -265,19 +259,30 @@
 	</Section>
 
 	<Section id="algorithms" title="Common algorithms">
-		<p>
-			scikit-learn, the library used in the labs, provides all of these with almost the same code.
-		</p>
-		<div class="grid-auto cards">
+		<p>The Python library scikit-learn provides all of these with almost the same code.</p>
+		<ul class="algorithms glass">
 			{#each algorithms as a (a.name)}
-				<GlassCard title={a.name}>
+				<li>
+					<h3>{a.name}</h3>
 					<p class="task">{a.task}</p>
-					<p>{a.what}</p>
-					<p><strong>Example:</strong> {a.example}</p>
-					{#snippet footer()}<p class="lab">{a.lab}</p>{/snippet}
-				</GlassCard>
+					<p class="what">{a.what}</p>
+					<p class="example"><strong>Example:</strong> {a.example}</p>
+				</li>
 			{/each}
-		</div>
+		</ul>
+	</Section>
+
+	<Section id="key-points" title="Key points">
+		<KeyPoints
+			points={[
+				'A model learns by making a guess, measuring the error and adjusting itself to reduce that error.',
+				'Regression predicts a number; classification predicts a category.',
+				'Clustering finds groups in data without labels; anomaly detection flags the readings that do not fit.',
+				'An underfit model is too simple to see the pattern; an overfit model memorises the training data.',
+				'Judge a model on test data it has never seen, not on its training data.',
+				'Many algorithms exist, such as linear regression, decision trees and k-means; each fits a different kind of task.'
+			]}
+		/>
 	</Section>
 
 	<Section id="quiz" title="Check what you learned">
@@ -325,6 +330,7 @@
 		font-weight: 600;
 	}
 	.metrics {
+		--grid-min: 12rem;
 		margin: 0;
 	}
 	.metrics > div {
@@ -347,16 +353,32 @@
 		font-weight: 700;
 		color: var(--ink-strong);
 	}
-	.example {
-		padding: var(--space-4) var(--space-5);
+	/* A plain two-column grid of algorithms, split by thin lines. */
+	.algorithms {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		overflow: clip;
+	}
+	.algorithms li {
+		display: grid;
+		align-content: start;
+		gap: var(--space-1);
+		padding: var(--space-3) var(--space-4);
+		border-block-end: 1px solid var(--line);
+		border-inline-end: 1px solid var(--line);
+		margin-block-end: -1px;
+		margin-inline-end: -1px;
+		font-size: var(--step--1);
+	}
+	.algorithms h3 {
+		font-size: var(--step-0);
 	}
 	.task {
 		font-size: var(--step--1);
 		font-weight: 700;
-		color: var(--primary);
-	}
-	.lab {
-		color: var(--muted);
-		font-size: var(--step--1);
+		color: var(--tone-sky);
 	}
 </style>

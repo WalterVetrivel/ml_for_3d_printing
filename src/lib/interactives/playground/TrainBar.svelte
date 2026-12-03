@@ -51,7 +51,7 @@
 		flex-wrap: wrap;
 		align-items: end;
 		justify-content: space-between;
-		gap: var(--space-4);
+		gap: var(--space-3);
 	}
 	.buttons {
 		display: flex;

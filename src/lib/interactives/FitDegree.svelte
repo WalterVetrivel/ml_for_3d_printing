@@ -81,33 +81,7 @@
 </script>
 
 <div class="fit-degree">
-	<XYChart
-		title="A noisy pattern: {train.length} training points and {test.length} test points"
-		summary="The curve is the model. Move the slider to make it more flexible."
-		xLabel="Input"
-		yLabel="Output"
-		series={[
-			{ name: 'Training points', points: train, slot: 0 },
-			{ name: 'Test points', points: test, slot: 1 }
-		]}
-		xDomain={[0, 10]}
-		{yDomain}
-	>
-		{#snippet overlay(s: Scales)}
-			{@const d = curve
-				.map(
-					(p, i) =>
-						`${i ? 'L' : 'M'}${s.x(p.x).toFixed(1)},${s.y(Math.max(yDomain[0] - 5, Math.min(yDomain[1] + 5, p.y))).toFixed(1)}`
-				)
-				.join('')}
-			<clipPath id="{id}-clip">
-				<rect x={s.left} y={s.top} width={s.right - s.left} height={s.bottom - s.top} />
-			</clipPath>
-			<path class="curve" {d} clip-path="url(#{id}-clip)" aria-hidden="true" />
-		{/snippet}
-	</XYChart>
-
-	<div class="panel glass">
+	<div class="panel glass sticky-controls">
 		<Slider
 			label="Model flexibility (polynomial degree)"
 			bind:value={degree}
@@ -134,10 +108,34 @@
 				</div>
 			</dl>
 		</div>
-		<p class="note">
-			Warning sign: a training error much lower than the test error. You will check this in Lab 4.
-		</p>
+		<p class="note">Warning sign: a training error much lower than the test error.</p>
 	</div>
+
+	<XYChart
+		title="A noisy pattern: {train.length} training points and {test.length} test points"
+		summary="The curve is the model. Move the slider to make it more flexible."
+		xLabel="Input"
+		yLabel="Output"
+		series={[
+			{ name: 'Training points', points: train, slot: 0 },
+			{ name: 'Test points', points: test, slot: 1 }
+		]}
+		xDomain={[0, 10]}
+		{yDomain}
+	>
+		{#snippet overlay(s: Scales)}
+			{@const d = curve
+				.map(
+					(p, i) =>
+						`${i ? 'L' : 'M'}${s.x(p.x).toFixed(1)},${s.y(Math.max(yDomain[0] - 5, Math.min(yDomain[1] + 5, p.y))).toFixed(1)}`
+				)
+				.join('')}
+			<clipPath id="{id}-clip">
+				<rect x={s.left} y={s.top} width={s.right - s.left} height={s.bottom - s.top} />
+			</clipPath>
+			<path class="curve" {d} clip-path="url(#{id}-clip)" aria-hidden="true" />
+		{/snippet}
+	</XYChart>
 </div>
 
 <style>

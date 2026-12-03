@@ -46,3 +46,46 @@
 	font-family: var(--font-heading);
 	color: var(--ink-strong);
 }
+
+/*
+ * Each tab: a narrow settings card on the left, and the chart with its numbers on the right.
+ * On narrow screens the settings come first, then the results.
+ */
+.playground .panel {
+	gap: var(--space-4);
+}
+@container playground (width >= 50rem) {
+	.playground .panel {
+		grid-template-columns: minmax(15rem, 17rem) minmax(0, 1fr);
+		grid-template-rows: auto 1fr;
+		align-items: start;
+	}
+	.playground .panel > .settings {
+		grid-row: span 2;
+	}
+	.playground .panel > :not(.settings) {
+		grid-column: 2;
+	}
+}
+.playground .settings {
+	gap: var(--space-3);
+	padding: var(--space-4);
+	font-size: var(--step--1);
+}
+.playground .settings h3 {
+	font-size: var(--step-0);
+}
+/* Options stacked one per line, a little tighter than elsewhere. */
+.playground .settings .options {
+	display: grid;
+	gap: 0;
+}
+.playground .settings .options label {
+	min-block-size: 2.25rem;
+}
+.playground .settings legend {
+	font-size: var(--step--1);
+}
+.playground .settings input[type='number'] {
+	font-size: var(--step-0);
+}

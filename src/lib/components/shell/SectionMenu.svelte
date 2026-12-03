@@ -1,5 +1,6 @@
 <script lang="ts" module>
-	export type SectionLink = { id: string; title: string };
+	/** `separator` draws a line before the link, to set apart a group such as the review. */
+	export type SectionLink = { id: string; title: string; separator?: boolean };
 </script>
 
 <script lang="ts">
@@ -57,7 +58,9 @@
 {#snippet list(onclick?: (event: MouseEvent) => void)}
 	<ol>
 		{#each sections as section (section.id)}
-			<li><a href="#{section.id}" {onclick}>{section.title}</a></li>
+			<li class={[section.separator && 'separated']}>
+				<a href="#{section.id}" {onclick}>{section.title}</a>
+			</li>
 		{/each}
 	</ol>
 {/snippet}
@@ -103,6 +106,12 @@
 		padding: 0;
 		list-style: none;
 		border-inline-start: 1px solid var(--line);
+	}
+	/* A thin line sets apart the review at the end of the page. */
+	.separated {
+		margin-block-start: var(--space-2);
+		padding-block-start: var(--space-2);
+		border-block-start: 1px solid var(--line);
 	}
 	a {
 		position: relative;

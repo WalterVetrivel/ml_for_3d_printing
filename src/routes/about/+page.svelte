@@ -21,10 +21,6 @@
 </script>
 
 <Page {link} {sections}>
-	{#snippet lead()}
-		<p>Who made this site, why, and how it works.</p>
-	{/snippet}
-
 	<Section id="author" title="About the author">
 		<div class="profile glass">
 			<picture>

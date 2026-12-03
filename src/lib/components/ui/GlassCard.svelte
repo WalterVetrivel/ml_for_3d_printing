@@ -8,15 +8,31 @@
 		href?: string;
 		icon?: Component;
 		tone?: 'plain' | 'primary' | 'accent';
+		/** Colour of the icon badge, from the KIOT logo palette. */
+		iconTone?: 'navy' | 'sky' | 'green' | 'orange' | 'purple';
+		/** Smaller padding and text, for rows of three short cards. */
+		compact?: boolean;
 		children?: Snippet;
 		footer?: Snippet;
 	};
-	let { title, level = 3, href, icon: Icon, tone = 'plain', children, footer }: Props = $props();
+	let {
+		title,
+		level = 3,
+		href,
+		icon: Icon,
+		tone = 'plain',
+		iconTone,
+		compact = false,
+		children,
+		footer
+	}: Props = $props();
 </script>
 
-<article class={['card', 'glass', `tone-${tone}`, href && 'linked']}>
+<article class={['card', 'glass', `tone-${tone}`, href && 'linked', compact && 'compact']}>
 	{#if Icon}
-		<span class="icon" aria-hidden="true"><Icon size={22} /></span>
+		<span class={['icon', iconTone && `icon-${iconTone}`]} aria-hidden="true">
+			<Icon size={22} />
+		</span>
 	{/if}
 	{#if title}
 		<svelte:element this={`h${level}`} class="title">
@@ -58,12 +74,44 @@
 		background: var(--primary-soft);
 		color: var(--primary);
 	}
+	.icon-navy {
+		background: var(--tone-navy-soft);
+		color: var(--tone-navy);
+	}
+	.icon-sky {
+		background: var(--tone-sky-soft);
+		color: var(--tone-sky);
+	}
+	.icon-green {
+		background: var(--tone-green-soft);
+		color: var(--tone-green);
+	}
+	.icon-orange {
+		background: var(--tone-orange-soft);
+		color: var(--tone-orange);
+	}
+	.icon-purple {
+		background: var(--tone-purple-soft);
+		color: var(--tone-purple);
+	}
 	.tone-accent .icon {
 		background: var(--accent-soft);
 		color: var(--accent-text);
 	}
 	.title {
 		font-size: var(--step-1);
+	}
+	.compact {
+		gap: var(--space-2);
+		padding: var(--space-4);
+		font-size: var(--step--1);
+	}
+	.compact .title {
+		font-size: var(--step-0);
+	}
+	.compact .icon {
+		inline-size: 2.25rem;
+		block-size: 2.25rem;
 	}
 	.content {
 		display: grid;

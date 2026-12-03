@@ -5,6 +5,8 @@
 	import FolderOpen from '@lucide/svelte/icons/folder-open';
 	import User from '@lucide/svelte/icons/user';
 	import Clock from '@lucide/svelte/icons/clock';
+	import ArrowRight from '@lucide/svelte/icons/arrow-right';
+	import FlaskConical from '@lucide/svelte/icons/flask-conical';
 	import Page from '#lib/components/shell/Page.svelte';
 	import GlassCard from '#lib/components/ui/GlassCard.svelte';
 	import LinkButton from '#lib/components/ui/LinkButton.svelte';
@@ -19,21 +21,24 @@
 		{
 			link: whatIsMl,
 			icon: Brain,
+			tone: 'sky' as const,
 			text: 'What machine learning is, how it differs from normal programming, and where it is used.'
 		},
 		{
 			link: data,
 			icon: Database,
+			tone: 'green' as const,
 			text: 'Why data matters, how to clean it, and how to split it for training and testing.'
 		},
 		{
 			link: models,
 			icon: ChartSpline,
+			tone: 'orange' as const,
 			text: 'How models learn to predict numbers and categories, and how to tell if they are good.'
 		}
 	];
 
-	// The first 30 rows of the simulated print log that Lab 1 uses (data/prints.csv).
+	// The first 30 rows of the simulated print log (data/prints.csv).
 	const preview = [
 		[80, 44.3],
 		[50, 37.2],
@@ -77,8 +82,8 @@
 					data from 3D printing. You do not need to know how to code.
 				</p>
 				<div class="cluster">
-					<LinkButton href={pageHref(whatIsMl.path)}>Start learning</LinkButton>
-					<LinkButton href={pageHref(playground.path)} variant="secondary">
+					<LinkButton href={pageHref(whatIsMl.path)} icon={ArrowRight}>Start learning</LinkButton>
+					<LinkButton href={pageHref(playground.path)} variant="secondary" icon={FlaskConical}>
 						Go to the playground
 					</LinkButton>
 				</div>
@@ -98,6 +103,7 @@
 						title="{i + 1}. {path.link.title}"
 						href={pageHref(path.link.path)}
 						icon={path.icon}
+						iconTone={path.tone}
 					>
 						<p>{path.text}</p>
 						{#snippet footer()}
@@ -118,7 +124,9 @@
 					settings and see how the predictions change.
 				</p>
 				<div>
-					<LinkButton href={pageHref(playground.path)}>Open the playground</LinkButton>
+					<LinkButton href={pageHref(playground.path)} icon={FlaskConical}>
+						Open the playground
+					</LinkButton>
 				</div>
 			</div>
 			<div class="playground-chart">
@@ -137,10 +145,15 @@
 	<section class="home-section" aria-labelledby="more-title">
 		<h2 id="more-title">More on this site</h2>
 		<div class="grid-auto">
-			<GlassCard title={resources.title} href={pageHref(resources.path)} icon={FolderOpen}>
+			<GlassCard
+				title={resources.title}
+				href={pageHref(resources.path)}
+				icon={FolderOpen}
+				iconTone="sky"
+			>
 				<p>The lab notebooks, the slides, a glossary and further reading.</p>
 			</GlassCard>
-			<GlassCard title={about.title} href={pageHref(about.path)} icon={User}>
+			<GlassCard title={about.title} href={pageHref(about.path)} icon={User} iconTone="purple">
 				<p>Who made this site, and how and why it was built.</p>
 			</GlassCard>
 		</div>
@@ -148,18 +161,22 @@
 </Page>
 
 <style>
+	:global(.lead:has(> .hero)) {
+		max-inline-size: none;
+	}
 	.hero {
 		display: grid;
 		gap: var(--space-5);
 		align-items: center;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
 	}
 	.hero-text {
 		display: grid;
 		gap: var(--space-4);
+		max-inline-size: 36rem;
 	}
 	.hero-art {
-		max-inline-size: 22rem;
+		max-inline-size: 20rem;
 		justify-self: center;
 		inline-size: 100%;
 	}

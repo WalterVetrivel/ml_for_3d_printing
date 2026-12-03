@@ -71,12 +71,13 @@ test.describe('Feature and label picker', () => {
 });
 
 test.describe('Survivor plane', () => {
-	test('the steps change the picture', async ({ page }) => {
+	test('the three steps show one below the other, each with its picture', async ({ page }) => {
 		const section = page.locator('#bias');
-		const picture = section.getByRole('img');
-		await expect(picture).toHaveAttribute('aria-label', /Dots for bullet holes/);
-		await section.getByRole('tab', { name: '3. The insight' }).click();
-		await expect(picture).toHaveAttribute('aria-label', /engines and the cockpit circled/);
+		const pictures = section.locator('svg.plane');
+		await expect(pictures).toHaveCount(3);
+		await expect(pictures.first()).toHaveAttribute('aria-label', /Dots for bullet holes/);
+		await expect(pictures.nth(2)).toHaveAttribute('aria-label', /engines and the cockpit circled/);
+		await expect(section.getByRole('heading', { name: '3. The insight' })).toBeVisible();
 	});
 });
 

@@ -30,14 +30,15 @@ test.describe('display settings', () => {
 	test('the theme and motion can be changed and are remembered', async ({ page }) => {
 		await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'no-preference' });
 		await page.goto('');
-		await page.getByRole('button', { name: 'Display settings' }).click();
-		const panel = page.getByRole('dialog', { name: 'Display settings' });
-		await expect(panel).toBeVisible();
-		await expect(panel.getByText('(now light)')).toBeVisible();
+		const theme = page.getByRole('button', { name: 'Dark theme' });
+		const motion = page.getByRole('button', { name: 'Reduce motion' });
+		await expect(theme).toHaveAttribute('aria-pressed', 'false');
 
-		await panel.getByRole('radio', { name: 'Dark' }).check();
+		await theme.click();
+		await expect(theme).toHaveAttribute('aria-pressed', 'true');
 		await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'dark');
-		await panel.getByRole('radio', { name: 'Reduce motion' }).check();
+		await motion.click();
+		await expect(motion).toHaveAttribute('aria-pressed', 'true');
 		await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduce');
 		const move = await page.evaluate(() =>
 			getComputedStyle(document.documentElement).getPropertyValue('--move').trim()
@@ -48,16 +49,10 @@ test.describe('display settings', () => {
 		await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'dark');
 		await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduce');
 
-		await page.getByRole('button', { name: 'Display settings' }).click();
-		await page
-			.getByRole('radio', { name: /Same as my device/ })
-			.first()
-			.check();
-		await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute(
-			'content',
-			'light dark'
-		);
-		expect(await page.evaluate(() => localStorage.getItem('color-scheme'))).toBeNull();
+		await expect(theme).toHaveAttribute('aria-pressed', 'true');
+		await theme.click();
+		await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'light');
+		await expect(theme).toHaveAttribute('aria-pressed', 'false');
 	});
 
 	test('movement is off when the system asks for reduced motion', async ({ page }) => {
@@ -125,7 +120,7 @@ test.describe('page shell', () => {
 		await page.goto('styleguide/');
 		const button = page.getByRole('button', { name: 'Back to top' });
 		await expect(button).toBeHidden();
-		await page.mouse.wheel(0, 3000);
+		await page.evaluate(() => window.scrollTo(0, 3000));
 		await expect(button).toBeVisible();
 		await button.click();
 		await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);

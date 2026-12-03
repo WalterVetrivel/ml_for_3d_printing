@@ -15,6 +15,7 @@
 	import Callout from '#lib/components/ui/Callout.svelte';
 	import Term from '#lib/components/ui/Term.svelte';
 	import QuizSet from '#lib/components/ui/QuizSet.svelte';
+	import KeyPoints from '#lib/components/ui/KeyPoints.svelte';
 	import CleanTheLog from '#lib/interactives/CleanTheLog.svelte';
 	import FeatureLabelPicker from '#lib/interactives/FeatureLabelPicker.svelte';
 	import SurvivorPlane from '#lib/interactives/SurvivorPlane.svelte';
@@ -29,8 +30,10 @@
 		{ id: 'features-labels', title: 'Features and labels' },
 		{ id: 'bias', title: 'Bias in data' },
 		{ id: 'splitting', title: 'Splitting data' },
+		{ id: 'key-points', title: 'Key points', separator: true },
 		{ id: 'quiz', title: 'Check what you learned' }
 	];
+	const tones = ['sky', 'green', 'orange', 'purple'] as const;
 	const sectionTitles = Object.fromEntries(sections.map((s) => [s.id, s.title]));
 
 	const goodFeatures = [
@@ -99,19 +102,20 @@
 			Data is what a model learns from. How much data you have, and how good it is, set a limit on
 			how good any model can be. Most of the work in an ML project goes into the data.
 		</p>
-		<ol class="strip grid-auto">
+		<h3>Three jobs before training</h3>
+		<ol class="strip grid-3">
 			<li>
-				<GlassCard title="1. Collect" icon={Database} level={3}>
+				<GlassCard title="1. Collect" icon={Database} iconTone="sky" level={4} compact>
 					<p>Gather relevant examples that look like real use: sensors, logs and records.</p>
 				</GlassCard>
 			</li>
 			<li>
-				<GlassCard title="2. Clean" icon={Eraser} level={3}>
+				<GlassCard title="2. Clean" icon={Eraser} iconTone="green" level={4} compact>
 					<p>Fix errors and gaps before training, not after.</p>
 				</GlassCard>
 			</li>
 			<li>
-				<GlassCard title="3. Validate" icon={ShieldCheck} level={3}>
+				<GlassCard title="3. Validate" icon={ShieldCheck} iconTone="orange" level={4} compact>
 					<p>Check quality and labels, so the data matches the real task.</p>
 				</GlassCard>
 			</li>
@@ -132,10 +136,7 @@
 				of 170 %.
 			</li>
 		</ul>
-		<p>
-			Try it on a small print log. Each button fixes one kind of problem. Lab 1 does the same on the
-			full log of 308 prints.
-		</p>
+		<p>Try it on a small print log. Each button fixes one kind of problem.</p>
 		<CleanTheLog />
 	</Section>
 
@@ -154,14 +155,14 @@
 		<p>
 			Choosing features is where your own knowledge of the subject matters most. A good feature is:
 		</p>
-		<div class="grid-auto cards">
-			{#each goodFeatures as f (f.title)}
-				<GlassCard title={f.title} icon={f.icon} level={4}>
+		<div class="grid-auto two-up">
+			{#each goodFeatures as f, i (f.title)}
+				<GlassCard title={f.title} icon={f.icon} iconTone={tones[i % tones.length]} level={4}>
 					<p>{f.text}</p>
 					<dl class="examples">
-						<dt>House prices</dt>
+						<dt>Example: house prices</dt>
 						<dd>{f.house}</dd>
-						<dt>3D printing</dt>
+						<dt>Example: 3D printing</dt>
 						<dd>{f.printing}</dd>
 					</dl>
 				</GlassCard>
@@ -191,9 +192,15 @@
 			</p>
 		</Callout>
 		<h3>Three common kinds of bias</h3>
-		<div class="grid-auto cards">
-			{#each biasTypes as b (b.title)}
-				<GlassCard title={b.title} icon={b.icon} level={4}>
+		<div class="grid-3">
+			{#each biasTypes as b, i (b.title)}
+				<GlassCard
+					title={b.title}
+					icon={b.icon}
+					iconTone={tones[i % tones.length]}
+					level={4}
+					compact
+				>
 					<p>{b.text}</p>
 					<p><strong>In 3D printing:</strong> {b.printing}</p>
 				</GlassCard>
@@ -218,18 +225,18 @@
 			score on examples the model has not seen.
 		</p>
 		<p>
-			Each square below is one print. Move the slider to change the test share, and press Shuffle to
-			split again at random.
+			Each square below is one print. Use the slider under the squares to change the test share, and
+			press Shuffle to split again at random.
 		</p>
 		<SplitGrid />
-		<div class="grid-auto cards">
-			<GlassCard title="Shuffle first" level={3}>
+		<div class="grid-3">
+			<GlassCard title="Shuffle first" level={3} compact>
 				<p>Split at random, so both sets hold a similar mix of prints.</p>
 			</GlassCard>
-			<GlassCard title="Why 80 and 20?" level={3}>
+			<GlassCard title="Why 80 and 20?" level={3} compact>
 				<p>It is a common default. With a very large dataset, a smaller test share is enough.</p>
 			</GlassCard>
-			<GlassCard title="Like an exam" level={3}>
+			<GlassCard title="Like an exam" level={3} compact>
 				<p>Questions that students have already seen tell you little about what they understand.</p>
 			</GlassCard>
 		</div>
@@ -239,6 +246,19 @@
 			the training data into, say, 5 parts, trains 5 times with a different part held back each
 			time, and averages the scores. Either way, the test set stays unseen until the end.
 		</p>
+	</Section>
+
+	<Section id="key-points" title="Key points">
+		<KeyPoints
+			points={[
+				'A model can only be as good as the data it learns from.',
+				'Clean data before training: fix missing values, duplicates, wrong units and impossible readings.',
+				'Features are the inputs a model uses; the label is the answer it learns to predict.',
+				'Good features are relevant, known before the prediction, free of leaks and not repeats of each other.',
+				'Biased data gives biased models, so check which cases are missing from your data.',
+				'Shuffle, then split the data into a training set and a test set, and keep the test set unseen until the end.'
+			]}
+		/>
 	</Section>
 
 	<Section id="quiz" title="Check what you learned">
@@ -256,6 +276,9 @@
 	.strip > li {
 		display: grid;
 	}
+	.two-up {
+		--grid-min: 20rem;
+	}
 	.list {
 		display: grid;
 		gap: var(--space-1);
@@ -269,7 +292,7 @@
 	}
 	.examples dt {
 		font-weight: 700;
-		color: var(--ink-strong);
+		color: var(--tone-sky);
 	}
 	.examples dd {
 		margin: 0 0 var(--space-2);

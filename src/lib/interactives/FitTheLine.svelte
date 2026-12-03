@@ -78,32 +78,7 @@
 </script>
 
 <div class="fit-line">
-	<XYChart
-		title="Infill and strength of {rows.length} simulated prints"
-		summary="Strength tends to rise with infill, but the points are spread out. The dashed line is your line."
-		xLabel="Infill (%)"
-		yLabel="Strength (MPa)"
-		series={[{ name: 'Prints', points }]}
-		xDomain={[0, 100]}
-		yDomain={[0, 60]}
-		lines={[
-			{
-				name: fitted ? "Model's line" : 'Your line',
-				from: [0, intercept],
-				to: [100, intercept + slope * 100]
-			}
-		]}
-	>
-		{#snippet overlay(s: Scales)}
-			<g class="prediction" aria-hidden="true">
-				<line x1={s.x(infill)} x2={s.x(infill)} y1={s.bottom} y2={s.y(predicted)} />
-				<line x1={s.left} x2={s.x(infill)} y1={s.y(predicted)} y2={s.y(predicted)} />
-				<circle cx={s.x(infill)} cy={s.y(predicted)} r="7" />
-			</g>
-		{/snippet}
-	</XYChart>
-
-	<div class="panel glass">
+	<div class="panel glass sticky-controls">
 		<div class="sliders">
 			<div oninput={userMoved}>
 				<Slider
@@ -137,6 +112,31 @@
 		</button>
 		<p class="visually-hidden" role="status">{status}</p>
 	</div>
+
+	<XYChart
+		title="Infill and strength of {rows.length} simulated prints"
+		summary="Strength tends to rise with infill, but the points are spread out. The dashed line is your line."
+		xLabel="Infill (%)"
+		yLabel="Strength (MPa)"
+		series={[{ name: 'Prints', points }]}
+		xDomain={[0, 100]}
+		yDomain={[0, 60]}
+		lines={[
+			{
+				name: fitted ? "Model's line" : 'Your line',
+				from: [0, intercept],
+				to: [100, intercept + slope * 100]
+			}
+		]}
+	>
+		{#snippet overlay(s: Scales)}
+			<g class="prediction" aria-hidden="true">
+				<line x1={s.x(infill)} x2={s.x(infill)} y1={s.bottom} y2={s.y(predicted)} />
+				<line x1={s.left} x2={s.x(infill)} y1={s.y(predicted)} y2={s.y(predicted)} />
+				<circle cx={s.x(infill)} cy={s.y(predicted)} r="7" />
+			</g>
+		{/snippet}
+	</XYChart>
 
 	<div class="panel glass">
 		<Slider

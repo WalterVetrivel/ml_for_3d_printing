@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ChevronDown from '@lucide/svelte/icons/chevron-down';
 	import Page from '#lib/components/shell/Page.svelte';
 	import Section from '#lib/components/shell/Section.svelte';
 	import Tabs from '#lib/components/ui/Tabs.svelte';
@@ -15,10 +14,6 @@
 	import '#lib/interactives/playground/playground.css';
 
 	const link = pages[4];
-	const sections = [
-		{ id: 'try-it', title: 'Train a model' },
-		{ id: 'how-it-works', title: 'How the playground works' }
-	];
 
 	type Tab = { id: 'regression' | 'classification' | 'clustering' | 'anomaly'; label: string };
 	const tabs: Tab[] = [
@@ -39,7 +34,6 @@
 	let dataset = $derived<DatasetId>(datasetFor[tab]);
 	let worker = $state<ModelWorker | null>(null);
 	let workerError = $state('');
-	let wide = $state(false);
 	// A tab's panel is built the first time it is opened, then kept, so its results stay.
 	let opened = $state<Tab['id'][]>(['regression']);
 	$effect(() => {
@@ -57,22 +51,12 @@
 				'This browser could not start the models. Try an up-to-date version of Chrome, Edge, Firefox or Safari.';
 		}
 	});
-
-	/** Two columns when the playground is wide enough, otherwise the dataset is a disclosure. */
-	function measure(el: HTMLElement) {
-		const observer = new ResizeObserver(([entry]) => {
-			const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-			wide = entry.contentRect.width >= 52 * rem;
-		});
-		observer.observe(el);
-		return () => observer.disconnect();
-	}
 </script>
 
-<Page {link} {sections} wide>
+<Page {link}>
 	{#snippet lead()}
 		<p>
-			Train regression, classification, clustering and anomaly models on the simulated lab data.
+			Train regression, classification, clustering and anomaly models on simulated 3D printing data.
 			Everything runs in your browser, and nothing you do here is sent anywhere.
 		</p>
 	{/snippet}
@@ -81,21 +65,8 @@
 		{#if workerError}
 			<p class="error" role="alert">{workerError}</p>
 		{/if}
-		<div class={['playground', wide && 'two-columns']} {@attach measure}>
-			{#if wide}
-				<aside class="data glass" aria-labelledby="dataset-heading">
-					<h3 id="dataset-heading">The data</h3>
-					<DatasetPanel bind:dataset />
-				</aside>
-			{:else}
-				<details class="data glass">
-					<summary>
-						<span>The data</span>
-						<ChevronDown aria-hidden="true" size={20} />
-					</summary>
-					<div class="details-body"><DatasetPanel bind:dataset /></div>
-				</details>
-			{/if}
+		<div class="playground">
+			<DatasetPanel bind:dataset />
 			<div class="tools">
 				<Tabs label="Kind of model" {tabs} bind:selected={tab}>
 					{#snippet panel(t: Tab)}
@@ -120,7 +91,7 @@
 		<p>
 			Each tab trains a small model in a background thread of your browser, so the page stays quick
 			while it works. The models are written for this site and checked against scikit-learn, the
-			Python library the labs use.
+			Python library used in the session.
 		</p>
 		<ul>
 			<li>
@@ -133,7 +104,7 @@
 				training.
 			</li>
 			<li>
-				All data is simulated, from the lab notebooks. Read
+				All data is simulated. Read
 				<ReadMore path="data/" section="splitting" text="why we split the data" /> and
 				<ReadMore path="models/" section="how-models-learn" text="how a model learns" /> for the ideas
 				behind each tab.
@@ -145,54 +116,9 @@
 <style>
 	.playground {
 		display: grid;
-		gap: var(--space-5);
-		min-inline-size: 0;
-	}
-	.playground.two-columns {
-		grid-template-columns: 18rem minmax(0, 1fr);
-		align-items: start;
-	}
-	.data {
-		min-inline-size: 0;
-		padding: var(--space-5);
-	}
-	aside.data {
-		display: grid;
 		gap: var(--space-4);
-	}
-	aside h3 {
-		font-size: var(--step-1);
-	}
-	details.data {
-		padding-block: var(--space-2);
-	}
-	summary {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		min-block-size: 2.75rem;
-		font-family: var(--font-heading);
-		font-weight: 600;
-		color: var(--ink-strong);
-		cursor: pointer;
-		list-style: none;
-	}
-	summary::-webkit-details-marker {
-		display: none;
-	}
-	summary :global(svg) {
-		transition: rotate calc(var(--dur) * var(--move)) var(--ease);
-	}
-	details[open] summary :global(svg) {
-		rotate: 180deg;
-	}
-	summary:focus-visible {
-		outline: 2px solid var(--primary);
-		outline-offset: 4px;
-		border-radius: var(--radius-small);
-	}
-	.details-body {
-		padding-block: var(--space-4) var(--space-3);
+		min-inline-size: 0;
+		container: playground / inline-size;
 	}
 	.tools {
 		min-inline-size: 0;

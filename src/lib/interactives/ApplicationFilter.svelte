@@ -1,6 +1,20 @@
 <script lang="ts">
 	import { flushSync } from 'svelte';
-	import { applications, type AppType } from '#lib/content/applications.ts';
+	import type { Component } from 'svelte';
+	import Mail from '@lucide/svelte/icons/mail';
+	import ScanFace from '@lucide/svelte/icons/scan-face';
+	import Users from '@lucide/svelte/icons/users';
+	import CreditCard from '@lucide/svelte/icons/credit-card';
+	import Stethoscope from '@lucide/svelte/icons/stethoscope';
+	import Route from '@lucide/svelte/icons/route';
+	import SlidersHorizontal from '@lucide/svelte/icons/sliders-horizontal';
+	import Dumbbell from '@lucide/svelte/icons/dumbbell';
+	import ScanSearch from '@lucide/svelte/icons/scan-search';
+	import Thermometer from '@lucide/svelte/icons/thermometer';
+	import Timer from '@lucide/svelte/icons/timer';
+	import Boxes from '@lucide/svelte/icons/boxes';
+	import WandSparkles from '@lucide/svelte/icons/wand-sparkles';
+	import { applications, typeNames, type AppType } from '#lib/content/applications.ts';
 	import { motionAllowed } from '#lib/client/settings.svelte.ts';
 
 	/**
@@ -8,13 +22,26 @@
 	 * type of task. Where the browser supports element-scoped view transitions, the cards slide
 	 * into place; elsewhere the list simply updates.
 	 */
-	type Filter = 'all' | Exclude<AppType, 'other'>;
+	type Filter = 'all' | AppType;
 	const filters: { id: Filter; label: string }[] = [
 		{ id: 'all', label: 'All' },
-		{ id: 'regression', label: 'Regression' },
-		{ id: 'classification', label: 'Classification' },
-		{ id: 'unsupervised', label: 'Unsupervised' }
+		...(Object.keys(typeNames) as AppType[]).map((t) => ({ id: t, label: typeNames[t] }))
 	];
+	const icons: Record<string, Component> = {
+		spam: Mail,
+		'face-unlock': ScanFace,
+		recommendations: Users,
+		fraud: CreditCard,
+		screening: Stethoscope,
+		'travel-time': Route,
+		parameters: SlidersHorizontal,
+		properties: Dumbbell,
+		defects: ScanSearch,
+		'sensor-anomalies': Thermometer,
+		'time-cost': Timer,
+		'job-groups': Boxes,
+		generative: WandSparkles
+	};
 	const groups = [
 		{ id: 'everyday', title: 'In everyday life' },
 		{ id: 'printing', title: 'In 3D printing' }
@@ -85,15 +112,12 @@
 				{#if items.length > 0}
 					<ul class="cards">
 						{#each items as app (app.id)}
-							<li class="card glass">
+							{@const Icon = icons[app.id]}
+							<li class="card glass type-{app.type}">
+								<span class="graphic" aria-hidden="true"><Icon size={28} /></span>
 								<h4>{app.title}</h4>
-								<dl class="io">
-									<dt>Input</dt>
-									<dd>{app.input}</dd>
-									<dt>Output</dt>
-									<dd>{app.output}</dd>
-								</dl>
-								<p class="type">{app.typeLabel}</p>
+								<p class="description">{app.description}</p>
+								<p class="tag"><span class="visually-hidden">Type: </span>{typeNames[app.type]}</p>
 							</li>
 						{/each}
 					</ul>
@@ -141,44 +165,71 @@
 		margin: 0;
 		padding: 0;
 		list-style: none;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
 	}
 	.card {
+		--tone: var(--tone-navy);
+		--tone-soft: var(--tone-navy-soft);
 		display: grid;
-		align-content: start;
+		grid-template-rows: auto auto 1fr auto;
+		justify-items: start;
 		gap: var(--space-2);
 		padding: var(--space-4);
+	}
+	.type-classification {
+		--tone: var(--tone-sky);
+		--tone-soft: var(--tone-sky-soft);
+	}
+	.type-regression {
+		--tone: var(--tone-green);
+		--tone-soft: var(--tone-green-soft);
+	}
+	.type-clustering {
+		--tone: var(--tone-purple);
+		--tone-soft: var(--tone-purple-soft);
+	}
+	.type-anomaly {
+		--tone: var(--tone-orange);
+		--tone-soft: var(--tone-orange-soft);
 	}
 	/* Each card moves on its own during a filter transition. */
 	.groups:global(.filtering) .card {
 		view-transition-name: match-element;
 		view-transition-class: app-card;
 	}
+	.graphic {
+		display: grid;
+		place-items: center;
+		inline-size: 3.25rem;
+		block-size: 3.25rem;
+		border-radius: 50%;
+		background: var(--tone-soft);
+		color: var(--tone);
+	}
 	.card h4 {
 		font-size: var(--step-0);
 	}
-	.io {
-		display: grid;
-		grid-template-columns: auto 1fr;
-		gap: var(--space-1) var(--space-3);
-		margin: 0;
+	.description {
 		font-size: var(--step--1);
 	}
-	.io dt {
-		color: var(--muted);
-		font-weight: 600;
-	}
-	.io dd {
-		margin: 0;
-	}
-	.type {
-		justify-self: start;
+	.tag {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-1);
 		padding: 0.125rem var(--space-2);
-		border-radius: var(--radius-small);
-		background: var(--primary-soft);
-		color: var(--ink-strong);
+		border: 1px solid color-mix(in srgb, var(--tone) 45%, transparent);
+		border-radius: 999px;
+		background: var(--tone-soft);
+		color: var(--tone);
 		font-size: 0.8125rem;
 		font-weight: 700;
+	}
+	.tag::before {
+		content: '';
+		inline-size: 0.5rem;
+		block-size: 0.5rem;
+		border-radius: 50%;
+		background: currentColor;
 	}
 	.empty {
 		color: var(--muted);

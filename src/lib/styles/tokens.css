@@ -23,6 +23,11 @@
 	--night-900: #0f1733;
 	--night-850: #141c3b;
 	--night-plum: #221a2e;
+	/* Colours from the KIOT logo */
+	--kiot-navy: #1d2a7a;
+	--kiot-sky: #0b7fb3;
+	--kiot-green: #0d7f3a;
+	--kiot-red: #c8202f;
 
 	/* Text */
 	--ink-strong: light-dark(var(--navy-900), #f5f7fc);
@@ -36,6 +41,25 @@
 	--accent: var(--orange-500);
 	--accent-text: light-dark(var(--orange-700), #ff9a73);
 	--accent-soft: light-dark(rgb(240 95 54 / 0.12), rgb(255 154 115 / 0.14));
+
+	/* Tones for icons, tags and accents. Each text colour meets 4.5:1 on its soft background. */
+	--tone-navy: light-dark(var(--kiot-navy), #a9b6ff);
+	--tone-navy-soft: light-dark(rgb(29 42 122 / 0.1), rgb(169 182 255 / 0.16));
+	--tone-sky: light-dark(#086a96, #6fd0ff);
+	--tone-sky-soft: light-dark(rgb(11 127 179 / 0.12), rgb(111 208 255 / 0.14));
+	--tone-green: light-dark(#0b6b31, #7be0a3);
+	--tone-green-soft: light-dark(rgb(13 127 58 / 0.12), rgb(123 224 163 / 0.14));
+	--tone-orange: light-dark(#a8400f, #ffab85);
+	--tone-orange-soft: light-dark(rgb(240 95 54 / 0.14), rgb(255 171 133 / 0.14));
+	--tone-purple: light-dark(#7b2390, #e3a6f5);
+	--tone-purple-soft: light-dark(rgb(123 35 144 / 0.1), rgb(227 166 245 / 0.14));
+	--brand-gradient: linear-gradient(
+		90deg,
+		var(--kiot-navy),
+		var(--kiot-sky) 45%,
+		var(--kiot-green) 75%,
+		var(--orange-500)
+	);
 
 	/* Feedback */
 	--success: light-dark(#15703d, #6ee7a0);
@@ -74,12 +98,13 @@
 	--font-heading: 'Poppins', 'Segoe UI', system-ui, sans-serif;
 	--font-body: 'Nunito', 'Segoe UI', system-ui, sans-serif;
 	--font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+	/* Body 16px, h3 20px, h2 24px, h1 32px (a little smaller on phones). */
 	--step--1: 0.875rem;
-	--step-0: 1.0625rem;
-	--step-1: 1.25rem;
-	--step-2: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem);
-	--step-3: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
-	--step-4: clamp(2.125rem, 1.6rem + 2vw, 3rem);
+	--step-0: 1rem;
+	--step-1: 1.125rem;
+	--step-2: 1.25rem;
+	--step-3: 1.5rem;
+	--step-4: clamp(1.75rem, 1.5rem + 1vw, 2rem);
 
 	/* Space and shape */
 	--space-1: 0.25rem;
@@ -93,7 +118,7 @@
 	--radius: 0.5rem;
 	--radius-small: 0.25rem;
 	--measure: 68ch;
-	--content-width: 47.5rem;
+	--content-width: 54rem;
 	--topbar-height: 3.75rem;
 
 	/*

@@ -72,8 +72,8 @@ test('clustering groups print jobs and lists the averages', async ({ page }) => 
 	await panel(page).getByRole('radio', { name: '4' }).check();
 	await panel(page).getByRole('button', { name: 'Run K-means' }).click();
 	await expect(panel(page).getByRole('cell', { name: 'Group D' })).toBeVisible();
-	// The data panel follows the tab.
-	await expect(page.getByText('First 10 rows of print_jobs.csv')).toHaveCount(1);
+	// The dataset follows the tab.
+	await expect(page.getByRole('radio', { name: 'print_jobs.csv' })).toBeChecked();
 });
 
 test('anomaly detection flags the chosen share of readings', async ({ page }) => {
@@ -85,10 +85,12 @@ test('anomaly detection flags the chosen share of readings', async ({ page }) =>
 	await expect(status(page)).toContainText('108 readings flagged');
 });
 
-test('on phones the data panel is a disclosure', async ({ page }) => {
-	await page.setViewportSize({ width: 390, height: 844 });
-	const summary = page.locator('summary', { hasText: 'The data' });
-	await expect(summary).toBeVisible();
-	await summary.click();
-	await expect(page.getByRole('radio', { name: 'prints.csv' })).toBeVisible();
+test('the data opens and closes under the dataset names', async ({ page }) => {
+	await expect(page.getByRole('radio', { name: 'prints.csv' })).toBeChecked();
+	const toggle = page.getByRole('button', { name: 'Show the data' });
+	await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+	await toggle.click();
+	await expect(page.getByRole('table', { name: 'First 10 rows of prints.csv' })).toBeVisible();
+	await page.getByRole('button', { name: 'Hide the data' }).click();
+	await expect(page.getByRole('table', { name: 'First 10 rows of prints.csv' })).toHaveCount(0);
 });

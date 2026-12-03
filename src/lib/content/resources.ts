@@ -11,10 +11,9 @@ export type Lab = {
 	id: string;
 	name: string;
 	title: string;
-	outcome?: string;
 	summary: string;
-	data: string;
-	steps: string[];
+	/** The notebook's own link. Until there is one, the shared folder. */
+	href: string;
 };
 
 export const labs: Lab[] = [
@@ -22,73 +21,36 @@ export const labs: Lab[] = [
 		id: 'lab-1',
 		name: 'Lab 1',
 		title: 'Prepare the data',
-		outcome: 'LO2',
 		summary: 'Load a print log, remove empty and repeated rows, and keep the useful columns.',
-		data: 'prints.csv',
-		steps: [
-			'Run the Setup check cell.',
-			'Load the print log and look at the first rows.',
-			'Count the empty cells and repeated rows.',
-			'Remove the empty and repeated rows.',
-			'Keep the columns a model can use: the settings and the results.'
-		]
+		href: DRIVE_FOLDER
 	},
 	{
 		id: 'lab-2',
 		name: 'Lab 2',
 		title: 'Regression and classification',
-		outcome: 'LO3',
 		summary: 'Predict the strength of a print, and whether it will pass or fail.',
-		data: 'prints.csv',
-		steps: [
-			'Run the Setup check cell.',
-			'Split the prints into a training set and a test set.',
-			'Train a linear regression on all four settings to predict strength.',
-			'Train a logistic regression to predict pass or fail.',
-			'Use both models to make predictions for new prints.'
-		]
+		href: DRIVE_FOLDER
 	},
 	{
 		id: 'lab-3',
 		name: 'Lab 3',
 		title: 'Clustering and anomaly detection',
-		outcome: 'LO4',
 		summary: 'Put print jobs into groups and find unusual nozzle temperatures.',
-		data: 'print_jobs.csv and nozzle_temperature_log.csv',
-		steps: [
-			'Run the Setup check cell.',
-			'Scale the print job settings.',
-			'Group the print jobs with K-means and name each group.',
-			'Plot the nozzle temperature log.',
-			'Flag unusual readings with an Isolation Forest and compare them with the real faults.'
-		]
+		href: DRIVE_FOLDER
 	},
 	{
 		id: 'lab-4',
 		name: 'Lab 4',
 		title: 'How good is the model?',
-		outcome: 'LO5',
 		summary: 'Measure the models with simple metrics, then make each one better.',
-		data: 'prints.csv',
-		steps: [
-			'Run the Setup check cell.',
-			'Measure the strength model with MAE and R².',
-			'Train a random forest and compare it with linear regression.',
-			'Read the confusion matrix of the pass or fail model.',
-			'Make missed failures count more, and see how precision and recall change.'
-		]
+		href: DRIVE_FOLDER
 	},
 	{
 		id: 'extra',
 		name: 'Extra material',
 		title: 'For self-study',
 		summary: 'A document and extended notebooks on more advanced topics, shared after the session.',
-		data: 'The same simulated datasets',
-		steps: [
-			'Find good print settings: ask the model what-if questions with sliders, then let it search about 27,000 combinations of settings.',
-			'Decision trees: see the yes or no questions a tree learns.',
-			'Defect detection from camera images.'
-		]
+		href: DRIVE_FOLDER
 	}
 ];
 

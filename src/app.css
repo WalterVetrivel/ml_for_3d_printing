@@ -367,7 +367,7 @@
 	.lead {
 		font-size: var(--step-1);
 		color: var(--ink);
-		max-inline-size: 60ch;
+		max-inline-size: 70ch;
 	}
 }
 
@@ -396,5 +396,26 @@
 		display: grid;
 		gap: var(--space-4);
 		grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--grid-min, 16rem)), 1fr));
+	}
+	/* Chart controls stay in view while the chart below them scrolls, on screens tall enough. */
+	@media (height >= 40rem) {
+		.sticky-controls {
+			position: sticky;
+			inset-block-start: calc(var(--topbar-height) + var(--space-2));
+			z-index: 2;
+			background: var(--glass-solid);
+			box-shadow: var(--shadow);
+		}
+	}
+	/* Three equal columns on wide screens, one column on phones. */
+	.grid-3 {
+		display: grid;
+		gap: var(--space-3);
+		grid-template-columns: minmax(0, 1fr);
+	}
+	@media (width >= 40rem) {
+		.grid-3 {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
 	}
 }

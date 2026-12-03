@@ -8,7 +8,9 @@
 	import Callout from '#lib/components/ui/Callout.svelte';
 	import Term from '#lib/components/ui/Term.svelte';
 	import QuizSet from '#lib/components/ui/QuizSet.svelte';
+	import KeyPoints from '#lib/components/ui/KeyPoints.svelte';
 	import AiRings from '#lib/interactives/AiRings.svelte';
+	import ChildLearningIllustration from '#lib/components/illustrations/ChildLearningIllustration.svelte';
 	import ProgramVsMl from '#lib/interactives/ProgramVsMl.svelte';
 	import WorkflowLoop from '#lib/interactives/WorkflowLoop.svelte';
 	import ApplicationFilter from '#lib/interactives/ApplicationFilter.svelte';
@@ -22,6 +24,7 @@
 		{ id: 'types', title: 'Three types of ML' },
 		{ id: 'workflow', title: 'The steps of an ML project' },
 		{ id: 'applications', title: 'Where ML is used' },
+		{ id: 'key-points', title: 'Key points', separator: true },
 		{ id: 'quiz', title: 'Check what you learned' }
 	];
 	const sectionTitles = Object.fromEntries(sections.map((s) => [s.id, s.title]));
@@ -49,7 +52,7 @@
 			and it finds the rules. <Term id="machine-learning" text="Machine learning" /> is one part of
 			<Term id="artificial-intelligence" />, and <Term id="deep-learning" /> is one part of machine learning.
 		</p>
-		<p>Point at a ring, or tap it, to see what it means.</p>
+		<p>Click a ring to see what it means.</p>
 		<AiRings />
 	</Section>
 
@@ -57,15 +60,33 @@
 		<p>
 			In normal programming, a person writes the rules. In machine learning, the computer works out
 			the rules from data and the right answers. The result of learning is a
-			<Term id="model" />. Choose a view, then press Play to go through it step by step.
+			<Term id="model" />.
 		</p>
 		<ProgramVsMl />
-		<Callout kind="tip" title="Think of how a child learns">
-			<p>
-				Nobody gives a child a rule book for colours and shapes. You show them many red things and
-				many round things, and they learn to spot new ones. Machine learning works the same way.
-			</p>
-		</Callout>
+		<div class="child glass">
+			<ChildLearningIllustration />
+			<div class="child-text">
+				<h3>A child learns from examples</h3>
+				<p>
+					Nobody gives a child a rule book for colours and shapes. They see many things and notice
+					what they share. Machine learning works the same way.
+				</p>
+				<dl class="child-map">
+					<div>
+						<dt>Objects seen</dt>
+						<dd>data (examples)</dd>
+					</div>
+					<div>
+						<dt>Colour, shape</dt>
+						<dd>features</dd>
+					</div>
+					<div>
+						<dt>“Red”, “circle”</dt>
+						<dd>patterns learned</dd>
+					</div>
+				</dl>
+			</div>
+		</div>
 	</Section>
 
 	<Section id="types" title="Three types of ML">
@@ -74,7 +95,7 @@
 			comes with the right answer, or whether the computer learns by trying things.
 		</p>
 		<div class="grid-auto types">
-			<GlassCard title="Supervised learning" icon={Tags} tone="primary">
+			<GlassCard title="Supervised learning" icon={Tags} iconTone="sky">
 				<p>
 					<Term id="supervised-learning" text="Learns from examples" /> that come with the right answer,
 					called a <Term id="label" />.
@@ -89,9 +110,8 @@
 					It has two kinds of task: <Term id="regression" /> predicts a number and
 					<Term id="classification" /> predicts a category.
 				</p>
-				{#snippet footer()}<p class="lab">Used in Labs 2 and 4.</p>{/snippet}
 			</GlassCard>
-			<GlassCard title="Unsupervised learning" icon={Shapes} tone="accent">
+			<GlassCard title="Unsupervised learning" icon={Shapes} iconTone="purple">
 				<p>
 					<Term id="unsupervised-learning" text="Finds patterns in data" /> that has no answers.
 				</p>
@@ -104,9 +124,8 @@
 				<p>
 					Common tasks are <Term id="clustering" /> and <Term id="anomaly-detection" />.
 				</p>
-				{#snippet footer()}<p class="lab">Used in Lab 3.</p>{/snippet}
 			</GlassCard>
-			<GlassCard title="Reinforcement learning" icon={Gamepad}>
+			<GlassCard title="Reinforcement learning" icon={Gamepad} iconTone="orange">
 				<p>
 					<Term id="reinforcement-learning" text="Learns by trial and error" />. It gets a reward
 					for good actions and a penalty for bad ones.
@@ -115,7 +134,6 @@
 					<li><strong>Everyday:</strong> game-playing programs, robots learning to walk.</li>
 					<li><strong>3D printing:</strong> adjusting settings during a print, in research.</li>
 				</ul>
-				{#snippet footer()}<p class="lab">Not covered in the labs.</p>{/snippet}
 			</GlassCard>
 		</div>
 		<p>
@@ -143,9 +161,22 @@
 
 	<Section id="applications" title="Where ML is used">
 		<p>
-			Each example below turns an input into an output. Use the buttons to show one type of task.
+			Each card shows one use of ML and the type of task it is. Use the buttons to show one type.
 		</p>
 		<ApplicationFilter />
+	</Section>
+
+	<Section id="key-points" title="Key points">
+		<KeyPoints
+			points={[
+				'Machine learning lets a computer learn patterns from examples instead of following rules written by a person.',
+				'In normal programming you give rules and data to get answers. In ML you give data and answers, and the computer finds the rules.',
+				'Deep learning is a part of machine learning, and machine learning is a part of AI.',
+				'The three types of ML are supervised (with labels), unsupervised (without labels) and reinforcement learning (with rewards).',
+				'An ML project goes from a question, to data, to a trained model, to testing, and then to use.',
+				'ML tasks include classification (a category), regression (a number) and clustering (groups).'
+			]}
+		/>
 	</Section>
 
 	<Section id="quiz" title="Check what you learned">
@@ -155,6 +186,38 @@
 </Page>
 
 <style>
+	.child {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+		align-items: center;
+		gap: var(--space-5);
+		padding: var(--space-5);
+	}
+	.child-text {
+		display: grid;
+		gap: var(--space-3);
+	}
+	.child-map {
+		display: grid;
+		gap: var(--space-1);
+		margin: 0;
+	}
+	.child-map div {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+	}
+	.child-map dt {
+		font-weight: 700;
+		color: var(--ink-strong);
+	}
+	.child-map dt::after {
+		content: ' →' / '';
+		color: var(--muted);
+	}
+	.child-map dd {
+		margin: 0;
+	}
 	.quote {
 		margin: 0;
 		padding: var(--space-4) var(--space-5);
@@ -175,9 +238,5 @@
 		display: grid;
 		gap: var(--space-1);
 		padding-inline-start: 1.25rem;
-	}
-	.lab {
-		color: var(--muted);
-		font-size: var(--step--1);
 	}
 </style>

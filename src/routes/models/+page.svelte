@@ -10,8 +10,11 @@
 	import Callout from '#lib/components/ui/Callout.svelte';
 	import Term from '#lib/components/ui/Term.svelte';
 	import QuizSet from '#lib/components/ui/QuizSet.svelte';
+	import Info from '@lucide/svelte/icons/info';
 	import TaskTag from '#lib/components/ui/TaskTag.svelte';
-	import type { AppType } from '#lib/content/applications.ts';
+	import Modal from '#lib/components/ui/Modal.svelte';
+	import AlgorithmIllustration from '#lib/components/illustrations/AlgorithmIllustration.svelte';
+	import { algorithms } from '#lib/content/algorithms.ts';
 	import KeyPoints from '#lib/components/ui/KeyPoints.svelte';
 	import ConfusionMatrix from '#lib/components/charts/ConfusionMatrix.svelte';
 	import FitTheLine from '#lib/interactives/FitTheLine.svelte';
@@ -41,57 +44,6 @@
 		{ house: 'B', actual: 75, predicted: 80 },
 		{ house: 'C', actual: 50, predicted: 49 },
 		{ house: 'D', actual: 90, predicted: 86 }
-	];
-
-	const algorithms: { name: string; tasks: AppType[]; what: string; example: string }[] = [
-		{
-			name: 'Linear regression',
-			tasks: ['regression'],
-			what: 'Fits the straight line (or flat surface) that best matches the data.',
-			example: 'Predict strength from the print settings.'
-		},
-		{
-			name: 'Logistic regression',
-			tasks: ['classification'],
-			what: 'An S-shaped curve turns the inputs into a probability from 0 to 1.',
-			example: 'Will this print pass or fail?'
-		},
-		{
-			name: 'Decision tree',
-			tasks: ['classification', 'regression'],
-			what: 'Asks a chain of yes or no questions about the features.',
-			example: 'Is the speed above 90 mm/s? Is the nozzle above 225 °C?'
-		},
-		{
-			name: 'Random forest',
-			tasks: ['classification', 'regression'],
-			what: 'Many trees, each trained on a random sample, vote. More reliable than one tree.',
-			example: 'Predict strength more accurately than a straight line.'
-		},
-		{
-			name: 'Support vector machine',
-			tasks: ['classification', 'regression'],
-			what: 'Draws the boundary with the widest gap between the classes.',
-			example: 'Recognising handwritten digits.'
-		},
-		{
-			name: 'K-nearest neighbours',
-			tasks: ['classification'],
-			what: 'Predicts from the k most similar known examples.',
-			example: 'Recommending products like ones you bought.'
-		},
-		{
-			name: 'K-means',
-			tasks: ['clustering'],
-			what: 'Groups points around k centres, moving the centres until they settle.',
-			example: 'Group print jobs into draft, standard and fine detail.'
-		},
-		{
-			name: 'Isolation Forest',
-			tasks: ['anomaly'],
-			what: 'Unusual points are cut off from the rest in very few random splits.',
-			example: 'Flag faults in a nozzle temperature log.'
-		}
 	];
 </script>
 
@@ -269,10 +221,22 @@
 				<li class="glass">
 					<div class="algo-head">
 						<h3>{a.name}</h3>
-						<p class="tags">
-							{#each a.tasks as t (t)}<TaskTag type={t} />{/each}
-						</p>
+						<Modal
+							title="How {a.name.toLowerCase()} works"
+							triggerClass="icon-button info"
+							triggerLabel="How {a.name} works"
+						>
+							{#snippet trigger()}<Info aria-hidden="true" size={18} />{/snippet}
+							<AlgorithmIllustration id={a.id} label={a.picture} />
+							<ol class="steps">
+								{#each a.steps as step (step)}<li>{step}</li>{/each}
+							</ol>
+							<p><strong>Example:</strong> {a.example}</p>
+						</Modal>
 					</div>
+					<p class="tags">
+						{#each a.tasks as t (t)}<TaskTag type={t} />{/each}
+					</p>
 					<p>{a.what}</p>
 					<p class="example"><strong>Example:</strong> {a.example}</p>
 				</li>
@@ -361,7 +325,7 @@
 		font-weight: 700;
 		color: var(--ink-strong);
 	}
-	/* Algorithm cards, three to a row on wide screens, with the task tags at the top right. */
+	/* Algorithm cards, three to a row on wide screens: name and info button, then the task tags. */
 	.algorithms {
 		display: grid;
 		gap: var(--space-3);
@@ -375,17 +339,28 @@
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 	}
-	.algorithms li {
+	.algorithms > li {
 		display: grid;
 		align-content: start;
 		gap: var(--space-2);
 		padding: var(--space-4);
 		font-size: var(--step--1);
 	}
-	/* Tags on their own line at the top right, then the name. */
 	.algo-head {
-		display: grid;
+		display: flex;
+		align-items: start;
+		justify-content: space-between;
 		gap: var(--space-2);
+	}
+	.algo-head :global(.info) {
+		flex: none;
+		min-inline-size: 2.75rem;
+		min-block-size: 2.75rem;
+		margin: calc(-1 * var(--space-2));
+	}
+	/* The dialog sits inside the card, so reset the card's smaller text. */
+	.algorithms :global(dialog) {
+		font-size: var(--step-0);
 	}
 	.algorithms h3 {
 		font-size: var(--step-0);
@@ -393,8 +368,12 @@
 	.tags {
 		display: flex;
 		flex-wrap: wrap;
-		justify-content: flex-end;
 		gap: var(--space-1);
-		order: -1;
+	}
+	.steps {
+		display: grid;
+		gap: var(--space-2);
+		margin-block: var(--space-4);
+		padding-inline-start: var(--space-5);
 	}
 </style>

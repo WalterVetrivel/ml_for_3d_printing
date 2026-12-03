@@ -1,3 +1,67 @@
 # ML for 3D Printing
 
-Companion website for the *Machine Learning for 3D Printing* FDP session. Work in progress.
+A small website that teaches the basics of machine learning, with examples from 3D printing. It is the companion site for the _Machine Learning for 3D Printing_ session of the 5-day FDP on 3D Printing and Additive Manufacturing with Data Science.
+
+The site is static: SvelteKit prerenders every page to plain HTML, and GitHub Pages serves the files. Models in the playground run in the visitor's browser. Nothing is sent to a server.
+
+Live site: <https://waltervetrivel.github.io/ml_for_3d_printing/>
+
+## Run it on your computer
+
+You need Node.js 22.17 or later (CI uses Node 24).
+
+```sh
+npm install
+npm run dev          # start a local server with live reload
+```
+
+Open the address it prints, usually <http://localhost:5173/>.
+
+## Build and preview
+
+```sh
+npm run build        # build the site into build/
+npm run preview      # serve the built site
+```
+
+To build exactly as GitHub Pages serves it, set the base path:
+
+```sh
+BASE_PATH=/ml_for_3d_printing npm run build
+BASE_PATH=/ml_for_3d_printing npm run preview
+```
+
+On Windows PowerShell, set the variable first: `$env:BASE_PATH="/ml_for_3d_printing"`.
+
+## Checks
+
+| Command                       | What it does                                                      |
+| ----------------------------- | ----------------------------------------------------------------- |
+| `npm run lint`                | Prettier formatting check and ESLint, including security rules    |
+| `npm run check`               | Type check with svelte-check                                      |
+| `npm run check:words`         | Warns about filler words in page text                             |
+| `npx vitest --run`            | Unit tests                                                        |
+| `npm run check:personal-data` | Fails if the built site contains an email address or phone number |
+| `npm run test:e2e`            | Builds the site and runs Playwright and axe tests on every page   |
+
+Before the first end-to-end run, install the browser: `npx playwright install chromium`.
+
+## Folders
+
+```
+data/              lab datasets (simulated), the source of truth for site data
+e2e/               Playwright end-to-end and accessibility tests
+scripts/           word check and personal data check
+src/routes/        one folder per page
+src/lib/           shared components, content and helpers
+static/            files copied as they are (robots.txt)
+.github/workflows/ CI for pull requests, deploy to GitHub Pages from main
+```
+
+## How the work is planned
+
+The site is built in eight phases, one pull request each. Each phase is merged before the next starts. The specification, design and task list are kept with the project; see `CONTRIBUTING.md` for the rules every change follows.
+
+## Licence
+
+Code: MIT (see `LICENSE`). Text and illustrations: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). All data on the site is simulated for teaching.

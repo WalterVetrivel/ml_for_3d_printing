@@ -1,0 +1,39 @@
+/* Phase 1 base styles only. The design system arrives in phase 2. */
+@layer reset, base;
+
+@layer reset {
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+	body {
+		margin: 0;
+	}
+}
+
+@layer base {
+	:root {
+		color-scheme: light;
+		font-family: system-ui, sans-serif;
+		font-size: 100%;
+		line-height: 1.6;
+		color: #2b3550;
+		background: #f9fafd;
+	}
+	.app {
+		display: contents;
+	}
+	a {
+		color: #22409a;
+	}
+	:focus-visible {
+		outline: 3px solid #22409a;
+		outline-offset: 2px;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		:root {
+			scroll-behavior: smooth;
+		}
+	}
+}

@@ -1,0 +1,50 @@
+/** The seven pages of the site, in menu order. Paths are relative to the base path. */
+export type PageLink = {
+	/** Path without a leading slash, for use with resolve(). Empty string is the home page. */
+	path: '' | `${string}/`;
+	title: string;
+	/** One-line description used in meta tags. */
+	description: string;
+};
+
+export const pages: readonly PageLink[] = [
+	{
+		path: '',
+		title: 'Home',
+		description: 'Learn the basics of machine learning with examples from 3D printing.'
+	},
+	{
+		path: 'what-is-ml/',
+		title: 'What is ML',
+		description:
+			'What machine learning is, how it differs from normal programming, and where it is used.'
+	},
+	{
+		path: 'data/',
+		title: 'Data for ML',
+		description: 'Why data matters, how to clean it, features and labels, bias, and splitting data.'
+	},
+	{
+		path: 'models/',
+		title: 'Training ML models',
+		description:
+			'Regression, classification, clustering and anomaly detection, with examples to try.'
+	},
+	{
+		path: 'playground/',
+		title: 'Playground',
+		description: 'Train small models on a simulated 3D printing dataset, in your browser.'
+	},
+	{
+		path: 'resources/',
+		title: 'Resources',
+		description: 'Lab notebooks, slides, further reading and a glossary.'
+	},
+	{
+		path: 'about/',
+		title: 'About',
+		description: 'Who made this site, and how and why it was built.'
+	}
+];
+
+export const siteName = 'ML for 3D Printing';

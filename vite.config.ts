@@ -38,7 +38,10 @@ export default defineConfig({
 					'base-uri': ['none'],
 					'form-action': ['none'],
 					'object-src': ['none'],
-					'upgrade-insecure-requests': true
+					'upgrade-insecure-requests': true,
+					'require-trusted-types-for': ['script'],
+					// Trusted Types: Svelte's own policy, and one that only allows the playground's worker file.
+					'trusted-types': ['svelte-trusted-html', 'ml-worker']
 				}
 			}
 		})

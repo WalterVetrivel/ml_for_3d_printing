@@ -1,6 +1,277 @@
 <script lang="ts">
-	import Placeholder from '#lib/components/Placeholder.svelte';
+	import Database from '@lucide/svelte/icons/database';
+	import Eraser from '@lucide/svelte/icons/eraser';
+	import ShieldCheck from '@lucide/svelte/icons/shield-check';
+	import Target from '@lucide/svelte/icons/target';
+	import CalendarClock from '@lucide/svelte/icons/calendar-clock';
+	import KeyRound from '@lucide/svelte/icons/key-round';
+	import Copy from '@lucide/svelte/icons/copy';
+	import Users from '@lucide/svelte/icons/users';
+	import TriangleAlert from '@lucide/svelte/icons/triangle-exclamation-point';
+	import History from '@lucide/svelte/icons/clock-arrow-left';
+	import Page from '#lib/components/shell/Page.svelte';
+	import Section from '#lib/components/shell/Section.svelte';
+	import GlassCard from '#lib/components/ui/GlassCard.svelte';
+	import Callout from '#lib/components/ui/Callout.svelte';
+	import Term from '#lib/components/ui/Term.svelte';
+	import QuizSet from '#lib/components/ui/QuizSet.svelte';
+	import CleanTheLog from '#lib/interactives/CleanTheLog.svelte';
+	import FeatureLabelPicker from '#lib/interactives/FeatureLabelPicker.svelte';
+	import SurvivorPlane from '#lib/interactives/SurvivorPlane.svelte';
+	import SplitGrid from '#lib/interactives/SplitGrid.svelte';
 	import { pages } from '#lib/content/pages.ts';
+	import { dataQuiz } from '#lib/content/quizzes.ts';
+
+	const link = pages[2];
+	const sections = [
+		{ id: 'why-data', title: 'Why data matters' },
+		{ id: 'cleaning', title: 'Cleaning data' },
+		{ id: 'features-labels', title: 'Features and labels' },
+		{ id: 'bias', title: 'Bias in data' },
+		{ id: 'splitting', title: 'Splitting data' },
+		{ id: 'quiz', title: 'Check what you learned' }
+	];
+	const sectionTitles = Object.fromEntries(sections.map((s) => [s.id, s.title]));
+
+	const goodFeatures = [
+		{
+			title: 'Relevant',
+			icon: Target,
+			text: 'It plausibly affects the label.',
+			house: 'Area affects price.',
+			printing: 'Infill affects strength.'
+		},
+		{
+			title: 'Known in advance',
+			icon: CalendarClock,
+			text: 'You have it when you predict, not afterwards.',
+			house: 'The number of bedrooms is known before the sale.',
+			printing: 'The settings are known before the print starts.'
+		},
+		{
+			title: 'No leaks',
+			icon: KeyRound,
+			text: 'It does not give away the answer.',
+			house: '"Stamp duty paid" is worked out from the price.',
+			printing: '"Load at break" is measured in the same test as strength.'
+		},
+		{
+			title: 'Not repeated',
+			icon: Copy,
+			text: 'It adds something the other features do not.',
+			house: 'Area in sq ft and in m² say the same thing.',
+			printing: 'Speed in mm/s and in mm/min say the same thing.'
+		}
+	];
+
+	const biasTypes = [
+		{
+			title: 'Unrepresentative sample',
+			icon: Users,
+			text: 'A face-recognition model trained mostly on one group of people works worse for others.',
+			printing: 'Data from one printer and one material may not hold for another.'
+		},
+		{
+			title: 'Missing cases',
+			icon: TriangleAlert,
+			text: 'A machine-health model trained only on healthy machines never learns what failure looks like.',
+			printing: 'Failed prints that are thrown away and never logged.'
+		},
+		{
+			title: 'Historical bias',
+			icon: History,
+			text: 'A loan model trained on past decisions repeats any unfairness in those decisions.',
+			printing: 'Settings chosen by habit, so other settings are never tried.'
+		}
+	];
 </script>
 
-<Placeholder link={pages[2]} />
+<Page {link} {sections}>
+	{#snippet lead()}
+		<p>
+			A model learns only from its data. This page covers how to check and clean data, how to choose
+			inputs and outputs, how bias creeps in, and how to split data for an honest test.
+		</p>
+	{/snippet}
+
+	<Section id="why-data" title="Why data matters">
+		<p>
+			Data is what a model learns from. How much data you have, and how good it is, set a limit on
+			how good any model can be. Most of the work in an ML project goes into the data.
+		</p>
+		<ol class="strip grid-auto">
+			<li>
+				<GlassCard title="1. Collect" icon={Database} level={3}>
+					<p>Gather relevant examples that look like real use: sensors, logs and records.</p>
+				</GlassCard>
+			</li>
+			<li>
+				<GlassCard title="2. Clean" icon={Eraser} level={3}>
+					<p>Fix errors and gaps before training, not after.</p>
+				</GlassCard>
+			</li>
+			<li>
+				<GlassCard title="3. Validate" icon={ShieldCheck} level={3}>
+					<p>Check quality and labels, so the data matches the real task.</p>
+				</GlassCard>
+			</li>
+		</ol>
+		<Callout kind="note" title="Garbage in, garbage out">
+			<p>A model is only as good as its data. A clever algorithm cannot fix wrong data.</p>
+		</Callout>
+	</Section>
+
+	<Section id="cleaning" title="Cleaning data">
+		<p>Common cleaning steps are:</p>
+		<ul class="list">
+			<li>Deal with missing values, by filling them in or removing the row.</li>
+			<li>Remove repeated rows, which make some examples count twice.</li>
+			<li>Use the same units and formats everywhere.</li>
+			<li>
+				Look for <Term id="outlier" text="outliers" /> and values that cannot be true, such as an infill
+				of 170 %.
+			</li>
+		</ul>
+		<p>
+			Try it on a small print log. Each button fixes one kind of problem. Lab 1 does the same on the
+			full log of 308 prints.
+		</p>
+		<CleanTheLog />
+	</Section>
+
+	<Section id="features-labels" title="Features and labels">
+		<p>
+			A <Term id="feature" /> is an input the model uses, such as the area of a house or the infill of
+			a print. The <Term id="label" /> is the answer we want the model to predict, such as the price or
+			the strength. Each row is one example.
+		</p>
+		<p>
+			The same table can support different tasks, depending on which column is the label. Try it
+			below.
+		</p>
+		<FeatureLabelPicker />
+		<h3>Choosing good features</h3>
+		<p>
+			Choosing features is where your own knowledge of the subject matters most. A good feature is:
+		</p>
+		<div class="grid-auto cards">
+			{#each goodFeatures as f (f.title)}
+				<GlassCard title={f.title} icon={f.icon} level={4}>
+					<p>{f.text}</p>
+					<dl class="examples">
+						<dt>House prices</dt>
+						<dd>{f.house}</dd>
+						<dt>3D printing</dt>
+						<dd>{f.printing}</dd>
+					</dl>
+				</GlassCard>
+			{/each}
+		</div>
+		<Callout kind="warning" title="Watch for leaks">
+			<p>
+				<Term id="data-leakage" text="A leak" /> is a feature you only know after the outcome. It makes
+				a model look excellent in testing and useless in practice.
+			</p>
+		</Callout>
+	</Section>
+
+	<Section id="bias" title="Bias in data">
+		<p>
+			<Term id="bias" text="Bias in data" /> means the data does not fairly represent the real world.
+			The model then learns a skewed picture and makes unfair or wrong predictions. A well-known story
+			from the Second World War, usually told about the statistician Abraham Wald, shows how easy it is
+			to miss.
+		</p>
+		<SurvivorPlane />
+		<Callout kind="printing">
+			<p>
+				The same thing happens when failed prints are thrown away and never logged. A model trained
+				only on prints that finished cannot learn what causes failure. Before you clean a log, ask
+				what it does not record.
+			</p>
+		</Callout>
+		<h3>Three common kinds of bias</h3>
+		<div class="grid-auto cards">
+			{#each biasTypes as b (b.title)}
+				<GlassCard title={b.title} icon={b.icon} level={4}>
+					<p>{b.text}</p>
+					<p><strong>In 3D printing:</strong> {b.printing}</p>
+				</GlassCard>
+			{/each}
+		</div>
+		<h3>How to reduce bias</h3>
+		<ul class="list">
+			<li>Collect data from different sources, machines and conditions.</li>
+			<li>Log failures and rare cases, not only successes.</li>
+			<li>Check how well the model works for each group separately.</li>
+			<li>Test on real, recent data before you use the model.</li>
+		</ul>
+		<p>
+			A model learns its data, not the truth. Ask who collected the data, how, and what is missing.
+		</p>
+	</Section>
+
+	<Section id="splitting" title="Splitting data">
+		<p>
+			Before training, split the data into two sets. The <Term id="training-set" /> is what the model
+			learns from. The <Term id="test-set" /> is kept aside and used only at the end, to give an honest
+			score on examples the model has not seen.
+		</p>
+		<p>
+			Each square below is one print. Move the slider to change the test share, and press Shuffle to
+			split again at random.
+		</p>
+		<SplitGrid />
+		<div class="grid-auto cards">
+			<GlassCard title="Shuffle first" level={3}>
+				<p>Split at random, so both sets hold a similar mix of prints.</p>
+			</GlassCard>
+			<GlassCard title="Why 80 and 20?" level={3}>
+				<p>It is a common default. With a very large dataset, a smaller test share is enough.</p>
+			</GlassCard>
+			<GlassCard title="Like an exam" level={3}>
+				<p>Questions that students have already seen tell you little about what they understand.</p>
+			</GlassCard>
+		</div>
+		<p>
+			To compare model settings, such as how deep a decision tree can grow, keep a third
+			<Term id="validation-set" />, or use <Term id="cross-validation" />. Cross-validation splits
+			the training data into, say, 5 parts, trains 5 times with a different part held back each
+			time, and averages the scores. Either way, the test set stays unseen until the end.
+		</p>
+	</Section>
+
+	<Section id="quiz" title="Check what you learned">
+		<p>Five short questions. Your answers stay in this browser.</p>
+		<QuizSet questions={dataQuiz} {sectionTitles} />
+	</Section>
+</Page>
+
+<style>
+	.strip {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.strip > li {
+		display: grid;
+	}
+	.list {
+		display: grid;
+		gap: var(--space-1);
+		padding-inline-start: 1.25rem;
+	}
+	.examples {
+		display: grid;
+		gap: var(--space-1);
+		margin: 0;
+		font-size: var(--step--1);
+	}
+	.examples dt {
+		font-weight: 700;
+		color: var(--ink-strong);
+	}
+	.examples dd {
+		margin: 0 0 var(--space-2);
+	}
+</style>

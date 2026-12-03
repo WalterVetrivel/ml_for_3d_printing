@@ -27,3 +27,6 @@ vite.config.ts.timestamp-*
 
 # Playwright
 /playwright-report/
+
+# Made from data/*.csv by scripts/build-data.ts
+/src/lib/data/generated/

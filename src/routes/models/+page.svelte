@@ -330,6 +330,7 @@
 		font-weight: 600;
 	}
 	.metrics {
+		--grid-min: 12rem;
 		margin: 0;
 	}
 	.metrics > div {

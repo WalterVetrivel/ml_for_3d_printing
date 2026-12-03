@@ -155,7 +155,7 @@
 		<p>
 			Choosing features is where your own knowledge of the subject matters most. A good feature is:
 		</p>
-		<div class="grid-auto cards">
+		<div class="grid-auto two-up">
 			{#each goodFeatures as f, i (f.title)}
 				<GlassCard title={f.title} icon={f.icon} iconTone={tones[i % tones.length]} level={4}>
 					<p>{f.text}</p>
@@ -275,6 +275,9 @@
 	}
 	.strip > li {
 		display: grid;
+	}
+	.two-up {
+		--grid-min: 20rem;
 	}
 	.list {
 		display: grid;

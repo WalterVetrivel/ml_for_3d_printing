@@ -223,15 +223,35 @@ export function startHints(): () => void {
 		cleanups.push(() => document.removeEventListener('beforetoggle', toAuto, true));
 	}
 
-	// Escape closes every open hint (WCAG 1.4.13), whichever way it was opened. Browsers differ
-	// on whether Escape closes a hint opened by a click while its trigger also has interest.
+	// Escape closes every open hint (WCAG 1.4.13), whichever way it was opened, and keeps it
+	// closed while focus stays on its trigger. Some Chrome versions give the focused trigger
+	// interest again right after Escape, which would reopen the hint.
+	const dismissed = new Set<HTMLElement>();
 	const onEscape = (event: KeyboardEvent) => {
 		if (event.key !== 'Escape') return;
-		for (const hint of document.querySelectorAll<HTMLElement>('[popover="hint"]:popover-open'))
+		for (const hint of document.querySelectorAll<HTMLElement>('[popover="hint"]:popover-open')) {
+			dismissed.add(hint);
 			hint.hidePopover();
+		}
 	};
+	const keepClosed = (event: Event) => {
+		const hint = event.target as HTMLElement;
+		if ((event as ToggleEvent).newState === 'open' && dismissed.has(hint)) event.preventDefault();
+	};
+	// Moving focus or the pointer, or clicking, is a new request: the hint may open again.
+	const reset = () => dismissed.clear();
 	document.addEventListener('keydown', onEscape, true);
-	cleanups.push(() => document.removeEventListener('keydown', onEscape, true));
+	document.addEventListener('beforetoggle', keepClosed, true);
+	document.addEventListener('focusin', reset, true);
+	document.addEventListener('pointerdown', reset, true);
+	document.addEventListener('pointerover', reset, true);
+	cleanups.push(() => {
+		document.removeEventListener('keydown', onEscape, true);
+		document.removeEventListener('beforetoggle', keepClosed, true);
+		document.removeEventListener('focusin', reset, true);
+		document.removeEventListener('pointerdown', reset, true);
+		document.removeEventListener('pointerover', reset, true);
+	});
 
 	if (!('interestForElement' in HTMLButtonElement.prototype)) cleanups.push(interestFallback());
 

@@ -1,4 +1,6 @@
 <script lang="ts">
+	import ListChecks from '@lucide/svelte/icons/list-checks';
+	import ClipboardCheck from '@lucide/svelte/icons/clipboard-check';
 	import Database from '@lucide/svelte/icons/database';
 	import Eraser from '@lucide/svelte/icons/eraser';
 	import ShieldCheck from '@lucide/svelte/icons/shield-check';
@@ -30,8 +32,8 @@
 		{ id: 'features-labels', title: 'Features and labels' },
 		{ id: 'bias', title: 'Bias in data' },
 		{ id: 'splitting', title: 'Splitting data' },
-		{ id: 'key-points', title: 'Key points', separator: true },
-		{ id: 'quiz', title: 'Check what you learned' }
+		{ id: 'key-points', title: 'Key points', revise: true, icon: ListChecks },
+		{ id: 'quiz', title: 'Check what you learned', revise: true, icon: ClipboardCheck }
 	];
 	const tones = ['sky', 'green', 'orange', 'purple'] as const;
 	const sectionTitles = Object.fromEntries(sections.map((s) => [s.id, s.title]));
@@ -248,7 +250,7 @@
 		</p>
 	</Section>
 
-	<Section id="key-points" title="Key points">
+	<Section id="key-points" title="Key points" icon={ListChecks}>
 		<KeyPoints
 			points={[
 				'A model can only be as good as the data it learns from.',
@@ -261,7 +263,7 @@
 		/>
 	</Section>
 
-	<Section id="quiz" title="Check what you learned">
+	<Section id="quiz" title="Check what you learned" icon={ClipboardCheck}>
 		<p>Five short questions. Your answers stay in this browser.</p>
 		<QuizSet questions={dataQuiz} {sectionTitles} />
 	</Section>

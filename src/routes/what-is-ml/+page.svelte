@@ -1,4 +1,6 @@
 <script lang="ts">
+	import ListChecks from '@lucide/svelte/icons/list-checks';
+	import ClipboardCheck from '@lucide/svelte/icons/clipboard-check';
 	import Tags from '@lucide/svelte/icons/tags';
 	import Shapes from '@lucide/svelte/icons/shapes';
 	import Gamepad from '@lucide/svelte/icons/gamepad-2';
@@ -24,8 +26,8 @@
 		{ id: 'types', title: 'Three types of ML' },
 		{ id: 'workflow', title: 'The steps of an ML project' },
 		{ id: 'applications', title: 'Where ML is used' },
-		{ id: 'key-points', title: 'Key points', separator: true },
-		{ id: 'quiz', title: 'Check what you learned' }
+		{ id: 'key-points', title: 'Key points', revise: true, icon: ListChecks },
+		{ id: 'quiz', title: 'Check what you learned', revise: true, icon: ClipboardCheck }
 	];
 	const sectionTitles = Object.fromEntries(sections.map((s) => [s.id, s.title]));
 </script>
@@ -54,6 +56,23 @@
 		</p>
 		<p>Click a ring to see what it means.</p>
 		<AiRings />
+		<Callout kind="note" title="Where do Gen AI, LLMs and agentic AI fit?">
+			<p>All three sit inside the deep learning ring.</p>
+			<ul class="list">
+				<li>
+					<strong>Generative AI (Gen AI)</strong> creates new content, such as text, images or code, instead
+					of only sorting or predicting.
+				</li>
+				<li>
+					<strong>Large language models (LLMs)</strong>, such as ChatGPT, Gemini and Claude, are
+					generative models trained on huge amounts of text to predict the next word.
+				</li>
+				<li>
+					<strong>Agentic AI</strong> uses an LLM to plan steps and use tools, such as search or a calculator,
+					to finish a task with less help from a person.
+				</li>
+			</ul>
+		</Callout>
 	</Section>
 
 	<Section id="ml-vs-programming" title="ML and normal programming">
@@ -166,7 +185,7 @@
 		<ApplicationFilter />
 	</Section>
 
-	<Section id="key-points" title="Key points">
+	<Section id="key-points" title="Key points" icon={ListChecks}>
 		<KeyPoints
 			points={[
 				'Machine learning lets a computer learn patterns from examples instead of following rules written by a person.',
@@ -179,13 +198,18 @@
 		/>
 	</Section>
 
-	<Section id="quiz" title="Check what you learned">
+	<Section id="quiz" title="Check what you learned" icon={ClipboardCheck}>
 		<p>Five short questions. Your answers stay in this browser.</p>
 		<QuizSet questions={whatIsMlQuiz} {sectionTitles} />
 	</Section>
 </Page>
 
 <style>
+	.list {
+		display: grid;
+		gap: var(--space-1);
+		padding-inline-start: 1.25rem;
+	}
 	.child {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));

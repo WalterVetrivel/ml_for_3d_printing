@@ -15,6 +15,7 @@
 	import Boxes from '@lucide/svelte/icons/boxes';
 	import WandSparkles from '@lucide/svelte/icons/wand-sparkles';
 	import { applications, typeNames, type AppType } from '#lib/content/applications.ts';
+	import TaskTag from '#lib/components/ui/TaskTag.svelte';
 	import { motionAllowed } from '#lib/client/settings.svelte.ts';
 
 	/**
@@ -117,7 +118,7 @@
 								<span class="graphic" aria-hidden="true"><Icon size={28} /></span>
 								<h4>{app.title}</h4>
 								<p class="description">{app.description}</p>
-								<p class="tag"><span class="visually-hidden">Type: </span>{typeNames[app.type]}</p>
+								<p class="tag"><TaskTag type={app.type} /></p>
 							</li>
 						{/each}
 					</ul>
@@ -171,10 +172,29 @@
 		--tone: var(--tone-navy);
 		--tone-soft: var(--tone-navy-soft);
 		display: grid;
-		grid-template-rows: auto auto 1fr auto;
+		grid-template-columns: auto 1fr;
+		grid-template-areas:
+			'graphic tag'
+			'title title'
+			'text text';
+		align-items: start;
 		justify-items: start;
 		gap: var(--space-2);
 		padding: var(--space-4);
+	}
+	.graphic {
+		grid-area: graphic;
+	}
+	.card h4 {
+		grid-area: title;
+	}
+	.description {
+		grid-area: text;
+	}
+	/* The task type sits at the top right of the card. */
+	.tag {
+		grid-area: tag;
+		justify-self: end;
 	}
 	.type-classification {
 		--tone: var(--tone-sky);
@@ -211,25 +231,6 @@
 	}
 	.description {
 		font-size: var(--step--1);
-	}
-	.tag {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-1);
-		padding: 0.125rem var(--space-2);
-		border: 1px solid color-mix(in srgb, var(--tone) 45%, transparent);
-		border-radius: 999px;
-		background: var(--tone-soft);
-		color: var(--tone);
-		font-size: 0.8125rem;
-		font-weight: 700;
-	}
-	.tag::before {
-		content: '';
-		inline-size: 0.5rem;
-		block-size: 0.5rem;
-		border-radius: 50%;
-		background: currentColor;
 	}
 	.empty {
 		color: var(--muted);

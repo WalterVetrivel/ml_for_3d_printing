@@ -77,80 +77,83 @@
 	}
 </script>
 
-<div class="fit-line">
-	<div class="panel glass sticky-controls">
-		<div class="sliders">
-			<div oninput={userMoved}>
-				<Slider
-					label="Slope"
-					bind:value={slope}
-					min={0}
-					max={0.6}
-					step={0.01}
-					format={(v: number) => v.toFixed(2)}
-					description="How much strength rises for each extra 1 % of infill."
-				/>
+<div class="fit-line chart-host">
+	<div class="chart-layout">
+		<div class="panel glass sticky-controls">
+			<div class="sliders">
+				<div oninput={userMoved}>
+					<Slider
+						label="Slope"
+						bind:value={slope}
+						min={0}
+						max={0.6}
+						step={0.01}
+						format={(v: number) => v.toFixed(2)}
+						description="How much strength rises for each extra 1 % of infill."
+					/>
+				</div>
+				<div oninput={userMoved}>
+					<Slider
+						label="Starting point"
+						bind:value={intercept}
+						min={0}
+						max={45}
+						step={0.5}
+						format={(v: number) => `${v.toFixed(1)} MPa`}
+						description="The strength the line gives at 0 % infill."
+					/>
+				</div>
 			</div>
-			<div oninput={userMoved}>
+			<p class="score">
+				Average miss (MAE): <strong>{fmt(mae)} MPa</strong>
+				{#if !fitted}<span class="muted">(the best possible is {fmt(bestMae)} MPa)</span>{/if}
+			</p>
+			<button type="button" class="button button-primary" onclick={letModelFit}>
+				<Sparkles aria-hidden="true" size={18} /> Let the model fit
+			</button>
+			<p class="visually-hidden" role="status">{status}</p>
+		</div>
+		<div class="chart-side">
+			<XYChart
+				title="Infill and strength of {rows.length} simulated prints"
+				summary="Strength tends to rise with infill, but the points are spread out. The dashed line is your line."
+				xLabel="Infill (%)"
+				yLabel="Strength (MPa)"
+				series={[{ name: 'Prints', points }]}
+				xDomain={[0, 100]}
+				yDomain={[0, 60]}
+				lines={[
+					{
+						name: fitted ? "Model's line" : 'Your line',
+						from: [0, intercept],
+						to: [100, intercept + slope * 100]
+					}
+				]}
+			>
+				{#snippet overlay(s: Scales)}
+					<g class="prediction" aria-hidden="true">
+						<line x1={s.x(infill)} x2={s.x(infill)} y1={s.bottom} y2={s.y(predicted)} />
+						<line x1={s.left} x2={s.x(infill)} y1={s.y(predicted)} y2={s.y(predicted)} />
+						<circle cx={s.x(infill)} cy={s.y(predicted)} r="7" />
+					</g>
+				{/snippet}
+			</XYChart>
+
+			<div class="panel glass">
 				<Slider
-					label="Starting point"
-					bind:value={intercept}
-					min={0}
-					max={45}
-					step={0.5}
-					format={(v: number) => `${v.toFixed(1)} MPa`}
-					description="The strength the line gives at 0 % infill."
+					label="Predict for an infill of"
+					bind:value={infill}
+					min={10}
+					max={90}
+					step={5}
+					format={(v) => `${v} %`}
 				/>
+				<p class="answer" aria-live="polite">
+					Predicted strength at {infill} % infill: <strong>{fmt(predicted)} MPa</strong>
+					{#if !fitted}<span class="muted">(using your line)</span>{/if}
+				</p>
 			</div>
 		</div>
-		<p class="score">
-			Average miss (MAE): <strong>{fmt(mae)} MPa</strong>
-			{#if !fitted}<span class="muted">(the best possible is {fmt(bestMae)} MPa)</span>{/if}
-		</p>
-		<button type="button" class="button button-primary" onclick={letModelFit}>
-			<Sparkles aria-hidden="true" size={18} /> Let the model fit
-		</button>
-		<p class="visually-hidden" role="status">{status}</p>
-	</div>
-
-	<XYChart
-		title="Infill and strength of {rows.length} simulated prints"
-		summary="Strength tends to rise with infill, but the points are spread out. The dashed line is your line."
-		xLabel="Infill (%)"
-		yLabel="Strength (MPa)"
-		series={[{ name: 'Prints', points }]}
-		xDomain={[0, 100]}
-		yDomain={[0, 60]}
-		lines={[
-			{
-				name: fitted ? "Model's line" : 'Your line',
-				from: [0, intercept],
-				to: [100, intercept + slope * 100]
-			}
-		]}
-	>
-		{#snippet overlay(s: Scales)}
-			<g class="prediction" aria-hidden="true">
-				<line x1={s.x(infill)} x2={s.x(infill)} y1={s.bottom} y2={s.y(predicted)} />
-				<line x1={s.left} x2={s.x(infill)} y1={s.y(predicted)} y2={s.y(predicted)} />
-				<circle cx={s.x(infill)} cy={s.y(predicted)} r="7" />
-			</g>
-		{/snippet}
-	</XYChart>
-
-	<div class="panel glass">
-		<Slider
-			label="Predict for an infill of"
-			bind:value={infill}
-			min={10}
-			max={90}
-			step={5}
-			format={(v) => `${v} %`}
-		/>
-		<p class="answer" aria-live="polite">
-			Predicted strength at {infill} % infill: <strong>{fmt(predicted)} MPa</strong>
-			{#if !fitted}<span class="muted">(using your line)</span>{/if}
-		</p>
 	</div>
 </div>
 

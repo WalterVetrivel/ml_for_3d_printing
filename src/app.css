@@ -17,7 +17,9 @@
 	figure,
 	blockquote,
 	dl,
-	dd {
+	dd,
+	ul,
+	ol {
 		margin: 0;
 	}
 	img,
@@ -364,10 +366,9 @@
 			margin-block-start: var(--space-2);
 		}
 	}
+	/* The short introduction under a page title: normal size, full width. */
 	.lead {
-		font-size: var(--step-1);
 		color: var(--ink);
-		max-inline-size: 70ch;
 	}
 }
 
@@ -397,16 +398,6 @@
 		gap: var(--space-4);
 		grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--grid-min, 16rem)), 1fr));
 	}
-	/* Chart controls stay in view while the chart below them scrolls, on screens tall enough. */
-	@media (height >= 40rem) {
-		.sticky-controls {
-			position: sticky;
-			inset-block-start: calc(var(--topbar-height) + var(--space-2));
-			z-index: 2;
-			background: var(--glass-solid);
-			box-shadow: var(--shadow);
-		}
-	}
 	/* Three equal columns on wide screens, one column on phones. */
 	.grid-3 {
 		display: grid;
@@ -417,5 +408,38 @@
 		.grid-3 {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
+	}
+}
+
+/* Not in a layer, so it can adjust the chart components' own panel styles. */
+/*
+ * Charts with controls (Training ML models page): the controls sit in a narrow column on the
+ * left and stay in view while the chart scrolls; on narrow screens they sit above the chart.
+ */
+.chart-layout,
+.chart-side {
+	display: grid;
+	gap: var(--space-4);
+	min-inline-size: 0;
+}
+.chart-layout > .panel.sticky-controls {
+	gap: var(--space-3);
+	padding: var(--space-4);
+	font-size: var(--step--1);
+}
+/* A media query, not a container query: many containers make style checks slow on phones. */
+@media (width >= 64rem) {
+	.chart-layout {
+		grid-template-columns: 15rem minmax(0, 1fr);
+		align-items: start;
+	}
+	.chart-layout > .panel.sticky-controls {
+		position: sticky;
+		inset-block-start: calc(var(--topbar-height) + var(--space-3));
+		z-index: 2;
+	}
+	/* Stack the sliders in the narrow column. */
+	.chart-layout > .panel.sticky-controls .sliders.sliders {
+		grid-template-columns: minmax(0, 1fr);
 	}
 }

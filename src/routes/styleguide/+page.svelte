@@ -50,6 +50,7 @@
 	import { pageHref } from '#lib/paths.ts';
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import KeyPoints from '#lib/components/ui/KeyPoints.svelte';
+	import TaskTag from '#lib/components/ui/TaskTag.svelte';
 	import Toast from '#lib/components/ui/Toast.svelte';
 	import ChildLearningIllustration from '#lib/components/illustrations/ChildLearningIllustration.svelte';
 	import DisplaySettings from '#lib/components/shell/DisplaySettings.svelte';
@@ -68,6 +69,7 @@
 		{ id: 'buttons', title: 'Buttons' },
 		{ id: 'cards', title: 'Cards' },
 		{ id: 'extra-info', title: 'Tooltips and pop-ups' },
+		{ id: 'task-tags', title: 'Task tags' },
 		{ id: 'toast', title: 'Toast' },
 		{ id: 'notes', title: 'Notes and comparisons' },
 		{ id: 'controls', title: 'Controls' },
@@ -242,7 +244,7 @@
 
 	<Section id="cards" title="Cards">
 		<div class="grid-auto">
-			<GlassCard title="What is ML" icon={Brain} href={pageHref('what-is-ml/')} tone="primary">
+			<GlassCard title="What is ML?" icon={Brain} href={pageHref('what-is-ml/')} tone="primary">
 				<p>A card that links to a page. The whole card is clickable.</p>
 			</GlassCard>
 			<GlassCard title="Data for ML" icon={Database}>
@@ -295,6 +297,20 @@
 			</ExternalLink>
 			opens in a new tab.
 		</p>
+	</Section>
+
+	<Section id="task-tags" title="Task tags">
+		<p>
+			Each kind of ML task has its own colour. The name is always shown, so colour is not the only
+			cue.
+		</p>
+		<div class="cluster">
+			<TaskTag type="classification" />
+			<TaskTag type="regression" />
+			<TaskTag type="clustering" />
+			<TaskTag type="anomaly" />
+			<TaskTag type="generative" />
+		</div>
 	</Section>
 
 	<Section id="toast" title="Toast">

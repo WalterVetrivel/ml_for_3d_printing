@@ -5,7 +5,7 @@ describe('pages', () => {
 	it('lists the seven pages in menu order', () => {
 		expect(pages.map((p) => p.title)).toEqual([
 			'Home',
-			'What is ML',
+			'What is ML?',
 			'Data for ML',
 			'Training ML models',
 			'Playground',

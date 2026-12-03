@@ -1,4 +1,6 @@
 <script lang="ts">
+	import ListChecks from '@lucide/svelte/icons/list-checks';
+	import ClipboardCheck from '@lucide/svelte/icons/clipboard-check';
 	import Database from '@lucide/svelte/icons/database';
 	import Cog from '@lucide/svelte/icons/cog';
 	import Sparkles from '@lucide/svelte/icons/sparkles';
@@ -8,6 +10,8 @@
 	import Callout from '#lib/components/ui/Callout.svelte';
 	import Term from '#lib/components/ui/Term.svelte';
 	import QuizSet from '#lib/components/ui/QuizSet.svelte';
+	import TaskTag from '#lib/components/ui/TaskTag.svelte';
+	import type { AppType } from '#lib/content/applications.ts';
 	import KeyPoints from '#lib/components/ui/KeyPoints.svelte';
 	import ConfusionMatrix from '#lib/components/charts/ConfusionMatrix.svelte';
 	import FitTheLine from '#lib/interactives/FitTheLine.svelte';
@@ -27,8 +31,8 @@
 		{ id: 'anomaly-detection', title: 'Anomaly detection' },
 		{ id: 'fitting', title: 'Underfitting and overfitting' },
 		{ id: 'algorithms', title: 'Common algorithms' },
-		{ id: 'key-points', title: 'Key points', separator: true },
-		{ id: 'quiz', title: 'Check what you learned' }
+		{ id: 'key-points', title: 'Key points', revise: true, icon: ListChecks },
+		{ id: 'quiz', title: 'Check what you learned', revise: true, icon: ClipboardCheck }
 	];
 	const sectionTitles = Object.fromEntries(sections.map((s) => [s.id, s.title]));
 
@@ -39,52 +43,52 @@
 		{ house: 'D', actual: 90, predicted: 86 }
 	];
 
-	const algorithms = [
+	const algorithms: { name: string; tasks: AppType[]; what: string; example: string }[] = [
 		{
 			name: 'Linear regression',
-			task: 'Regression',
+			tasks: ['regression'],
 			what: 'Fits the straight line (or flat surface) that best matches the data.',
 			example: 'Predict strength from the print settings.'
 		},
 		{
 			name: 'Logistic regression',
-			task: 'Classification',
+			tasks: ['classification'],
 			what: 'An S-shaped curve turns the inputs into a probability from 0 to 1.',
 			example: 'Will this print pass or fail?'
 		},
 		{
 			name: 'Decision tree',
-			task: 'Classification and regression',
+			tasks: ['classification', 'regression'],
 			what: 'Asks a chain of yes or no questions about the features.',
 			example: 'Is the speed above 90 mm/s? Is the nozzle above 225 °C?'
 		},
 		{
 			name: 'Random forest',
-			task: 'Classification and regression',
+			tasks: ['classification', 'regression'],
 			what: 'Many trees, each trained on a random sample, vote. More reliable than one tree.',
 			example: 'Predict strength more accurately than a straight line.'
 		},
 		{
 			name: 'Support vector machine',
-			task: 'Classification and regression',
+			tasks: ['classification', 'regression'],
 			what: 'Draws the boundary with the widest gap between the classes.',
 			example: 'Recognising handwritten digits.'
 		},
 		{
 			name: 'K-nearest neighbours',
-			task: 'Classification',
+			tasks: ['classification'],
 			what: 'Predicts from the k most similar known examples.',
 			example: 'Recommending products like ones you bought.'
 		},
 		{
 			name: 'K-means',
-			task: 'Clustering',
+			tasks: ['clustering'],
 			what: 'Groups points around k centres, moving the centres until they settle.',
 			example: 'Group print jobs into draft, standard and fine detail.'
 		},
 		{
 			name: 'Isolation Forest',
-			task: 'Anomaly detection',
+			tasks: ['anomaly'],
 			what: 'Unusual points are cut off from the rest in very few random splits.',
 			example: 'Flag faults in a nozzle temperature log.'
 		}
@@ -260,19 +264,23 @@
 
 	<Section id="algorithms" title="Common algorithms">
 		<p>The Python library scikit-learn provides all of these with almost the same code.</p>
-		<ul class="algorithms glass">
+		<ul class="algorithms">
 			{#each algorithms as a (a.name)}
-				<li>
-					<h3>{a.name}</h3>
-					<p class="task">{a.task}</p>
-					<p class="what">{a.what}</p>
+				<li class="glass">
+					<div class="algo-head">
+						<h3>{a.name}</h3>
+						<p class="tags">
+							{#each a.tasks as t (t)}<TaskTag type={t} />{/each}
+						</p>
+					</div>
+					<p>{a.what}</p>
 					<p class="example"><strong>Example:</strong> {a.example}</p>
 				</li>
 			{/each}
 		</ul>
 	</Section>
 
-	<Section id="key-points" title="Key points">
+	<Section id="key-points" title="Key points" icon={ListChecks}>
 		<KeyPoints
 			points={[
 				'A model learns by making a guess, measuring the error and adjusting itself to reduce that error.',
@@ -285,7 +293,7 @@
 		/>
 	</Section>
 
-	<Section id="quiz" title="Check what you learned">
+	<Section id="quiz" title="Check what you learned" icon={ClipboardCheck}>
 		<p>Six short questions. Your answers stay in this browser.</p>
 		<QuizSet questions={modelsQuiz} {sectionTitles} />
 	</Section>
@@ -353,32 +361,40 @@
 		font-weight: 700;
 		color: var(--ink-strong);
 	}
-	/* A plain two-column grid of algorithms, split by thin lines. */
+	/* Algorithm cards, three to a row on wide screens, with the task tags at the top right. */
 	.algorithms {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+		gap: var(--space-3);
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
 		margin: 0;
 		padding: 0;
 		list-style: none;
-		overflow: clip;
+	}
+	@media (width >= 60rem) {
+		.algorithms {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
 	}
 	.algorithms li {
 		display: grid;
 		align-content: start;
-		gap: var(--space-1);
-		padding: var(--space-3) var(--space-4);
-		border-block-end: 1px solid var(--line);
-		border-inline-end: 1px solid var(--line);
-		margin-block-end: -1px;
-		margin-inline-end: -1px;
+		gap: var(--space-2);
+		padding: var(--space-4);
 		font-size: var(--step--1);
+	}
+	/* Tags on their own line at the top right, then the name. */
+	.algo-head {
+		display: grid;
+		gap: var(--space-2);
 	}
 	.algorithms h3 {
 		font-size: var(--step-0);
 	}
-	.task {
-		font-size: var(--step--1);
-		font-weight: 700;
-		color: var(--tone-sky);
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: var(--space-1);
+		order: -1;
 	}
 </style>

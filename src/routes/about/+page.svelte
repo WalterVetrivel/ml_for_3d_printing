@@ -4,7 +4,7 @@
 	import LinkButton from '#lib/components/ui/LinkButton.svelte';
 	import ExternalLink from '#lib/components/ui/ExternalLink.svelte';
 	import { pages } from '#lib/content/pages.ts';
-	import { GITHUB, LINKEDIN, REPOSITORY } from '#lib/content/resources.ts';
+	import { DEPARTMENT, GITHUB, LINKEDIN, REPOSITORY } from '#lib/content/resources.ts';
 	import avif320 from '#lib/assets/images/walter-320.avif';
 	import avif640 from '#lib/assets/images/walter-640.avif';
 	import webp320 from '#lib/assets/images/walter-320.webp';
@@ -52,38 +52,46 @@
 			</div>
 		</div>
 		<p>
-			Walter teaches Computer Science and Engineering at Knowledge Institute of Technology, Salem.
-			His subjects include Foundations of AI and ML, Database Management System, and Object-oriented
+			Walter teaches <strong>Computer Science and Engineering</strong> at
+			<strong>Knowledge Institute of Technology, Salem</strong>. His subjects include
+			<strong>Foundations of AI and ML</strong>, Database Management System, and Object-oriented
 			Programming using C++.
 		</p>
 		<p>
-			He has completed NPTEL's Cybersecurity and Privacy and Introduction to Machine Learning
-			courses from IIT Madras, in the top 1 % of candidates.
+			He has completed NPTEL's <strong>Cybersecurity and Privacy</strong> and
+			<strong>Introduction to Machine Learning</strong> courses from IIT Madras, in the
+			<strong>top 1 %</strong> of candidates.
 		</p>
 		<p>
-			Before joining KIOT, he taught IT and management subjects at the University of Canberra,
-			Australia. There he earned a Master of IT and Systems and the WIPRO Outstanding Graduate
-			award.
+			Before joining KIOT, he taught IT and management subjects at the
+			<strong>University of Canberra</strong>, Australia. There he earned a
+			<strong>Master of IT and Systems</strong> and the <strong>WIPRO Outstanding Graduate</strong> award.
 		</p>
 		<p>
-			He is interested in AI and cybersecurity, and he enjoys UI design and building web
-			applications. His main passions are theology, technology and teaching.
+			He is interested in <strong>AI</strong> and <strong>cybersecurity</strong>, and he enjoys UI
+			design and building web applications. His main passions are <strong>theology</strong>,
+			<strong>technology</strong> and <strong>teaching</strong>.
 		</p>
 	</Section>
 
 	<Section id="site" title="About this site">
 		<p>
-			This site goes with the machine learning session of the Faculty Development Programme on 3D
-			Printing and Additive Manufacturing with Data Science. It covers the same ideas as the slides,
-			in more depth, with examples you can try.
+			This site goes with the <strong>machine learning</strong> session of the Faculty Development
+			Programme on <strong>3D Printing and Additive Manufacturing with Data Science</strong>. It
+			covers the same ideas as the slides, in more depth, with examples you can try.
 		</p>
 		<p>
-			It is for teachers who are new to machine learning. You do not need to know how to code to use
-			it.
+			The programme is organised by the
+			<ExternalLink href={DEPARTMENT}>Department of Computer Science and Engineering</ExternalLink>,
+			Knowledge Institute of Technology, Salem.
 		</p>
 		<p>
-			All data on this site is simulated. It comes from the same notebooks as the labs, and no real
-			print was measured.
+			It is for <strong>teachers who are new to machine learning</strong>. You do not need to know
+			how to code to use it.
+		</p>
+		<p>
+			All data on this site is <strong>simulated</strong>. It comes from the same notebooks as the
+			labs, and no real print was measured.
 		</p>
 	</Section>
 

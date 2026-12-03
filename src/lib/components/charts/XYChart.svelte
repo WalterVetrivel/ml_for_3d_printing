@@ -21,6 +21,8 @@
 		decimals?: number;
 		/** Extra drawing on top of the points, given the scales from data to SVG units. */
 		overlay?: Snippet<[Scales]>;
+		/** Drawing under the grid and points, such as shaded decision regions. */
+		underlay?: Snippet<[Scales]>;
 		/** Called with data coordinates when the plot is clicked or tapped. */
 		onpick?: (x: number, y: number) => void;
 	};
@@ -36,6 +38,7 @@
 		yDomain,
 		decimals = 1,
 		overlay,
+		underlay,
 		onpick
 	}: Props = $props();
 
@@ -117,6 +120,9 @@
 			onpointerleave={() => (tooltip = null)}
 			onclick={pick}
 		>
+			{#if underlay}
+				{@render underlay(scales)}
+			{/if}
 			<g class="grid" aria-hidden="true">
 				{#each yTicks as t (t)}
 					<line x1={m.left} x2={width - m.right} y1={y(t)} y2={y(t)} />

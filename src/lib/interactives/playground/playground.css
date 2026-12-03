@@ -1,0 +1,48 @@
+/* Shared layout for the playground's tab panels. Imported once by the playground page. */
+.playground .panel {
+	display: grid;
+	gap: var(--space-5);
+	min-inline-size: 0;
+}
+.playground .card {
+	display: grid;
+	gap: var(--space-4);
+	min-inline-size: 0;
+	padding: var(--space-5);
+}
+.playground .card h3 {
+	font-size: var(--step-1);
+}
+.playground .results {
+	transition: opacity calc(var(--dur) * var(--move)) var(--ease);
+}
+.playground .results.busy {
+	opacity: 0.6;
+}
+.playground .status,
+.playground .hint {
+	color: var(--muted);
+	font-size: var(--step--1);
+}
+.playground .error {
+	color: var(--danger);
+	font-weight: 700;
+}
+.playground .tiles {
+	display: grid;
+	gap: var(--space-3);
+	margin: 0;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+}
+.playground .sliders {
+	display: grid;
+	gap: var(--space-4);
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+.playground .answer {
+	min-block-size: 1.65em;
+}
+.playground .answer strong {
+	font-family: var(--font-heading);
+	color: var(--ink-strong);
+}

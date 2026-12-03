@@ -18,6 +18,8 @@
 	};
 	let { title, summary, legend = [], slots, plot, table, tooltip = null }: Props = $props();
 	const id = $props.id();
+	// The table is built the first time it is opened: a long series can have thousands of rows.
+	let numbersOpen = $state(false);
 
 	function place(el: HTMLElement) {
 		$effect(() => {
@@ -60,12 +62,12 @@
 			<div class="chart-tip" aria-hidden="true">{tooltip.text}</div>
 		{/if}
 	</div>
-	<details class="numbers">
+	<details class="numbers" ontoggle={(e) => (numbersOpen ||= e.currentTarget.open)}>
 		<summary>Show the numbers</summary>
 		<!-- Focusable so keyboard users can scroll it. -->
 		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 		<div class="table-scroll" role="region" aria-label="{title}: numbers" tabindex="0">
-			{@render table()}
+			{#if numbersOpen}{@render table()}{/if}
 		</div>
 	</details>
 </figure>

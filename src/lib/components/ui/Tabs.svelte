@@ -6,8 +6,15 @@
 	 * (focusgroup, polyfilled where missing) and selection follows focus. Hidden panels use
 	 * hidden="until-found", so find-in-page can still reach their text.
 	 */
-	type Props = { label: string; tabs: T[]; selected?: string; panel: Snippet<[T]> };
-	let { label, tabs, selected = $bindable(tabs[0]?.id), panel }: Props = $props();
+	type Props = {
+		label: string;
+		tabs: T[];
+		selected?: string;
+		/** Keeps the tab row in view under the top bar while the panel scrolls. */
+		sticky?: boolean;
+		panel: Snippet<[T]>;
+	};
+	let { label, tabs, selected = $bindable(tabs[0]?.id), sticky = false, panel }: Props = $props();
 	const id = $props.id();
 
 	function setup(list: HTMLElement) {
@@ -25,7 +32,7 @@
 
 <div class="tabs">
 	<div
-		class="tablist"
+		class={['tablist', sticky && 'sticky']}
 		role="tablist"
 		focusgroup="tablist nomemory"
 		aria-label={label}
@@ -68,6 +75,14 @@
 		overflow-x: auto;
 		border-block-end: 1px solid var(--line);
 		scrollbar-width: thin;
+	}
+	/* A solid bar, so the panel does not show through as it scrolls under. */
+	.tablist.sticky {
+		position: sticky;
+		inset-block-start: var(--topbar-height);
+		z-index: 3;
+		background: var(--glass-solid);
+		box-shadow: 0 6px 8px -8px rgb(0 0 0 / 0.25);
 	}
 	[role='tab'] {
 		position: relative;

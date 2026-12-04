@@ -72,8 +72,10 @@ test('clustering groups print jobs and lists the averages', async ({ page }) => 
 	await panel(page).getByRole('radio', { name: '4' }).check();
 	await panel(page).getByRole('button', { name: 'Run K-means' }).click();
 	await expect(panel(page).getByRole('cell', { name: 'Group D' })).toBeVisible();
-	// The dataset follows the tab.
+	// The dataset follows the tab, and the other datasets cannot be chosen.
 	await expect(page.getByRole('radio', { name: 'print_jobs.csv' })).toBeChecked();
+	await expect(page.getByRole('radio', { name: 'prints.csv' })).toBeDisabled();
+	await expect(page.getByRole('radio', { name: 'nozzle_temperature_log.csv' })).toBeDisabled();
 });
 
 test('anomaly detection flags the chosen share of readings', async ({ page }) => {

@@ -135,10 +135,33 @@
 		display: grid;
 		gap: var(--space-3);
 	}
+	/* The filters stay in view under the top bar while the cards scroll. */
 	.filters {
+		position: sticky;
+		inset-block-start: calc(var(--topbar-height) + var(--space-2));
+		z-index: 3;
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--space-2);
+		inline-size: fit-content;
+		max-inline-size: 100%;
+		padding: var(--space-2);
+		border: 1px solid var(--glass-border);
+		border-radius: var(--radius);
+		background: var(--glass-solid);
+		box-shadow: var(--shadow);
+	}
+	/* On phones, one row that scrolls sideways, so the bar stays small. */
+	@media (width < 40rem) {
+		.filters {
+			flex-wrap: nowrap;
+			overflow-x: auto;
+			overscroll-behavior-x: contain;
+			scrollbar-width: thin;
+		}
+		.filters :global(.button) {
+			flex: none;
+		}
 	}
 	.filters :global(.button[aria-pressed='true']) {
 		border-color: var(--primary);
@@ -168,10 +191,15 @@
 		list-style: none;
 		grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
 	}
+	/* Each card spans three rows of the list and shares them with its row (subgrid), so the
+	   icons, titles and descriptions line up across a row. */
 	.card {
 		--tone: var(--tone-navy);
 		--tone-soft: var(--tone-navy-soft);
 		display: grid;
+		grid-row: span 3;
+		grid-template-rows: subgrid;
+		row-gap: var(--space-2);
 		grid-template-columns: auto 1fr;
 		grid-template-areas:
 			'graphic tag'
@@ -179,7 +207,7 @@
 			'text text';
 		align-items: start;
 		justify-items: start;
-		gap: var(--space-2);
+		column-gap: var(--space-2);
 		padding: var(--space-4);
 	}
 	.graphic {

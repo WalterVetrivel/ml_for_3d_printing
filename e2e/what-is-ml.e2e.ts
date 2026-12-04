@@ -44,22 +44,21 @@ test.describe('Program and ML comparison', () => {
 });
 
 test.describe('Workflow loop', () => {
-	test('wide screens: click, arrow keys and Escape', async ({ page, isMobile }) => {
+	test('wide screens: step 1 to start, then click and arrow keys', async ({ page, isMobile }) => {
 		test.skip(isMobile, 'Phones get the accordion.');
 		const loop = page.getByRole('group', { name: /Steps of an ML project/ });
 		const first = loop.getByRole('button', { name: /Define the problem/ });
-		await first.click();
 		await expect(first).toHaveAttribute('aria-pressed', 'true');
 		await expect(page.locator('#workflow h3')).toHaveText('1. Define the problem');
+		await loop.getByRole('button', { name: /Collect data/ }).click();
+		await expect(page.locator('#workflow h3')).toHaveText('2. Collect data');
+		await first.click();
 
 		await page.keyboard.press('ArrowLeft');
 		const last = loop.getByRole('button', { name: /Deploy and monitor/ });
 		await expect(last).toBeFocused();
 		await page.keyboard.press('Enter');
 		await expect(page.locator('#workflow h3')).toHaveText('8. Deploy and monitor');
-
-		await page.keyboard.press('Escape');
-		await expect(page.getByText('Choose a step to see what happens in it.')).toBeVisible();
 	});
 
 	test('the More button opens a dialog', async ({ page, isMobile }) => {

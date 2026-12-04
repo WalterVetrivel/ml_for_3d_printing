@@ -17,6 +17,8 @@
 		triggerTip?: string;
 		/** A picture shown on its own panel above the title. */
 		media?: Snippet;
+		/** Puts the body on a white panel inset from the edges of the dialog. */
+		panel?: boolean;
 		children: Snippet;
 	};
 	let {
@@ -26,6 +28,7 @@
 		triggerLabel,
 		triggerTip,
 		media,
+		panel = false,
 		children
 	}: Props = $props();
 	const id = $props.id();
@@ -65,7 +68,7 @@
 
 <dialog
 	bind:this={dialog}
-	class="modal glass"
+	class={['modal glass', panel && 'with-panel']}
 	aria-labelledby="{id}-title"
 	closedby="any"
 	{@attach lightDismiss}
@@ -80,8 +83,10 @@
 			</button>
 		</form>
 	</div>
-	<div class="body prose">
-		{@render children()}
+	<div class="body">
+		<div class={['prose', panel && 'panel']}>
+			{@render children()}
+		</div>
 	</div>
 </dialog>
 
@@ -116,6 +121,27 @@
 	h1 {
 		font-size: var(--step-2);
 		padding-block-start: var(--space-1);
+	}
+	/* The same gradient underline as the section headings. */
+	h1::after {
+		content: '';
+		display: block;
+		inline-size: 3rem;
+		block-size: 3px;
+		margin-block-start: var(--space-2);
+		border-radius: 2px;
+		background: var(--brand-gradient);
+	}
+	/* With a panel: a tinted dialog, and the body on a white panel inset from its edges. */
+	.with-panel,
+	.with-panel .head {
+		background: light-dark(#eef2f9, var(--night-850));
+	}
+	.panel {
+		padding: var(--space-4) var(--space-5);
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		background: light-dark(#fff, var(--glass-solid));
 	}
 	/* With a picture: the picture on a light panel inset from the edges, the title below it. */
 	.head.over-media {

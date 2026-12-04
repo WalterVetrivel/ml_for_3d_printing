@@ -291,6 +291,10 @@
 				</p>
 				<p>Press Escape, click outside, or use the close button to go back.</p>
 			</Modal>
+			<Modal title="With the body on a panel" panel>
+				{#snippet trigger()}Pop-up with a panel{/snippet}
+				<p>The body sits on a white panel, inset from the edges of the pop-up.</p>
+			</Modal>
 			<Modal
 				title="With a picture above the title"
 				triggerClass="icon-button"

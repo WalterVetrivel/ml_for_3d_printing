@@ -5,11 +5,11 @@
 
 	/**
 	 * The eight steps of an ML project, drawn as a loop (deck slide 12). On wide screens the steps
-	 * sit on a circle: choose one to see its details below. Arrow keys move between steps and
-	 * Escape clears the choice. On narrow screens the same steps are an accordion.
+	 * sit on a circle: choose one to see its details below. Step 1 is chosen at the start.
+	 * Arrow keys move between steps. On narrow screens the same steps are an accordion.
 	 */
 	const id = $props.id();
-	let selected = $state<string | null>(null);
+	let selected = $state(workflow[0].id);
 	/** The step that takes part in the tab order (roving tab index). */
 	let focusIndex = $state(0);
 	let current = $derived(workflow.find((s) => s.id === selected));
@@ -45,12 +45,6 @@
 			case 'End':
 				next = last;
 				break;
-			case 'Escape':
-				if (selected !== null) {
-					selected = null;
-					event.preventDefault();
-				}
-				return;
 			default:
 				return;
 		}
@@ -79,7 +73,7 @@
 		</p>
 	{/if}
 	<div>
-		<Modal title={step.title} triggerClass="button button-secondary button-small">
+		<Modal title={step.title} triggerClass="button button-secondary button-small" panel>
 			{#snippet trigger()}More about this step<span class="visually-hidden">
 					: {step.title}
 				</span>{/snippet}
@@ -122,7 +116,7 @@
 					/>
 				{/each}
 			</svg>
-			<p class="hub">It is a loop,<br />not a line</p>
+			<p class="hub" aria-hidden="true">Click any box<br />to reveal more</p>
 			{#each workflow as step, i (step.id)}
 				<button
 					type="button"
@@ -145,8 +139,6 @@
 			{#if current}
 				<h3>{workflow.indexOf(current) + 1}. {current.title}</h3>
 				{@render details(current)}
-			{:else}
-				<p class="hint">Choose a step to see what happens in it.</p>
 			{/if}
 		</div>
 	</div>
@@ -263,9 +255,10 @@
 		border-color: var(--primary);
 		box-shadow: var(--shadow-raised);
 	}
+	/* Solid, so the ring's arrows do not show through. */
 	.step[aria-pressed='true'] {
 		border-color: var(--primary);
-		background: var(--primary-soft);
+		background: color-mix(in srgb, var(--primary) 14%, var(--glass-solid));
 		outline: 2px solid var(--primary);
 	}
 	.step:focus-visible {
@@ -290,9 +283,6 @@
 		padding: var(--space-5);
 		min-block-size: 12rem;
 		align-content: start;
-	}
-	.hint {
-		color: var(--muted);
 	}
 
 	/* Shared details */

@@ -36,7 +36,7 @@
 		{ id: 'fitting', title: 'Underfitting and overfitting' },
 		{ id: 'algorithms', title: 'Common algorithms' },
 		{ id: 'key-points', title: 'Key points', revise: true, icon: ListChecks },
-		{ id: 'quiz', title: 'Check what you learned', revise: true, icon: ClipboardCheck }
+		{ id: 'quiz', title: 'Quiz', revise: true, icon: ClipboardCheck }
 	];
 	const sectionTitles = Object.fromEntries(sections.map((s) => [s.id, s.title]));
 
@@ -256,8 +256,8 @@
 		/>
 	</Section>
 
-	<Section id="quiz" title="Check what you learned" icon={ClipboardCheck}>
-		<p>Six short questions. Your answers stay in this browser.</p>
+	<Section id="quiz" title="Quiz" icon={ClipboardCheck}>
+		<p>Check what you've learned.</p>
 		<QuizSet questions={modelsQuiz} {sectionTitles} />
 	</Section>
 </Page>

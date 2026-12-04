@@ -33,7 +33,7 @@
 		{ id: 'bias', title: 'Bias in data' },
 		{ id: 'splitting', title: 'Splitting data' },
 		{ id: 'key-points', title: 'Key points', revise: true, icon: ListChecks },
-		{ id: 'quiz', title: 'Check what you learned', revise: true, icon: ClipboardCheck }
+		{ id: 'quiz', title: 'Quiz', revise: true, icon: ClipboardCheck }
 	];
 	const tones = ['sky', 'green', 'orange', 'purple'] as const;
 	const sectionTitles = Object.fromEntries(sections.map((s) => [s.id, s.title]));
@@ -256,8 +256,8 @@
 		/>
 	</Section>
 
-	<Section id="quiz" title="Check what you learned" icon={ClipboardCheck}>
-		<p>Five short questions. Your answers stay in this browser.</p>
+	<Section id="quiz" title="Quiz" icon={ClipboardCheck}>
+		<p>Check what you've learned.</p>
 		<QuizSet questions={dataQuiz} {sectionTitles} />
 	</Section>
 </Page>

@@ -7,9 +7,10 @@
 
 	/**
 	 * The playground's data: the dataset names in one row, and a button that opens the first
-	 * 10 rows of the chosen one. Choosing a tab picks the dataset that tab uses.
+	 * 10 rows of the one in use. Each kind of model has its own dataset, so the names only show
+	 * which one is loaded: the others are turned off.
 	 */
-	let { dataset = $bindable('prints') }: { dataset?: DatasetId } = $props();
+	let { dataset = 'prints' }: { dataset?: DatasetId } = $props();
 
 	type Row = Record<string, string | number | null>;
 	const clean = cleanPrints();
@@ -26,10 +27,13 @@
 			size: `${nozzleLog.length.toLocaleString('en')} readings, one every 5 seconds`
 		}
 	};
-	const options = (Object.keys(sets) as DatasetId[]).map((id) => ({
-		value: id,
-		label: sets[id].file
-	}));
+	let options = $derived(
+		(Object.keys(sets) as DatasetId[]).map((id) => ({
+			value: id,
+			label: sets[id].file,
+			disabled: id !== dataset
+		}))
+	);
 
 	const id = $props.id();
 	let open = $state(false);
@@ -45,7 +49,7 @@
 
 <div class="dataset glass">
 	<div class="bar">
-		<ChoiceGroup legend="Dataset" {options} bind:value={dataset} />
+		<ChoiceGroup legend="Dataset in use" {options} value={dataset} />
 		<button
 			type="button"
 			class="button button-secondary button-small"

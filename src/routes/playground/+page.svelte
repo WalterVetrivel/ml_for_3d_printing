@@ -30,7 +30,7 @@
 	};
 
 	let tab = $state<Tab['id']>('regression');
-	// Shows the dataset the chosen tab uses; the visitor can still pick another to look at.
+	// Each kind of model uses its own dataset; the dataset names only show which one.
 	let dataset = $derived<DatasetId>(datasetFor[tab]);
 	let worker = $state<ModelWorker | null>(null);
 	let workerError = $state('');
@@ -66,7 +66,7 @@
 			<p class="error" role="alert">{workerError}</p>
 		{/if}
 		<div class="playground">
-			<DatasetPanel bind:dataset />
+			<DatasetPanel {dataset} />
 			<div class="tools">
 				<Tabs label="Kind of model" {tabs} bind:selected={tab}>
 					{#snippet panel(t: Tab)}
